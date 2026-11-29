@@ -66,15 +66,15 @@ def installer():
     os.makedirs(br.DIST)
     try:
         exe, _zip = br.build_setup()
-        shutil.copy2(exe, os.path.join(REL, "GameMaster-Setup.exe"))
+        shutil.copy2(exe, os.path.join(REL, "Sofarium-Setup.exe"))
     finally:
         br.APP, br.DIST = keep
-    shutil.copy2(os.path.join(APP, "gamemaster.apk"), os.path.join(REL, "GameMaster.apk"))
+    shutil.copy2(os.path.join(APP, "gamemaster.apk"), os.path.join(REL, "Sofarium.apk"))
     for f in os.listdir(os.path.join(br.DIST, "github")):
         shutil.copy2(os.path.join(br.DIST, "github", f), os.path.join(REL, f))
     ver = br.version()
     notes = open(os.path.join(ROOT, "tools", "public", "RELEASE.md"), encoding="utf-8").read().replace("@VERSION@", ver)
-    for n in ("GameMaster-Setup.exe", "GameMaster.apk"):
+    for n in ("Sofarium-Setup.exe", "Sofarium.apk"):
         notes = notes.replace(f"@SHA:{n}@", hashlib.sha256(open(os.path.join(REL, n), "rb").read()).hexdigest())
     open(os.path.join(PUB, "release-notes.md"), "w", encoding="utf-8", newline="\n").write(notes)
 

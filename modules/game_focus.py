@@ -1,9 +1,9 @@
 """
-«Всё для игры»: игру запустили через GameMaster — остальные программы пользователя (браузер, Spotify, мессенджеры,
+«Всё для игры»: игру запустили через Sofarium — остальные программы пользователя (браузер, Spotify, мессенджеры,
 чат-приложения…) ставятся на паузу и отдают оперативную память игре. Игра закрыта — программы продолжают работу
 с того же места: ничего не закрывается и не теряется.
 
-Что НЕ трогаем никогда: Windows и всё из папки Windows, чужие учётные записи и службы, сам GameMaster и его экран,
+Что НЕ трогаем никогда: Windows и всё из папки Windows, чужие учётные записи и службы, сам Sofarium и его экран,
 игру, Steam и другие лаунчеры (со всем, что они запустили), античиты, драйверы и утилиты железа (NVIDIA / AMD / звук /
 мыши / геймпады), JuicyAudio, антивирусы, VPN и обходы блокировок, программы записи. Свой список исключений —
 config.json "game_focus_keep": ["часть имени или пути", ...].
@@ -76,7 +76,7 @@ KEEP_NAMES = (
 KEEP_PATHS = ("\\steamapps\\", "\\xboxgames\\", "\\epic games\\", "\\gog galaxy\\", "\\gog games\\", "\\riot games\\",
               "\\ubisoft game launcher\\", "\\ea games\\", "\\battle.net\\", "\\rockstar games\\",
               "\\nvidia", "\\amd\\", "\\realtek", "\\juicy", "\\equalizer apo\\", "\\gamemaster\\")
-# Экран GameMaster — отдельный профиль браузера
+# Экран Sofarium — отдельный профиль браузера
 KEEP_CMDLINE = ("couch_profile", "gamemaster\\main.py", "mouse_guard_hook")
 MIN_TRIM_MB = 20
 
@@ -315,7 +315,7 @@ class GameFocus:
         self.frozen = []            # [{pid, name, ct, mb}] — заморожено нами прямо сейчас
         self.folder = ""            # папка игры, ради которой заморозили (пусто — игровой сессии нет)
         self.grace_until = 0.0      # до этого времени ждём появления процессов игры
-        self.paused = False         # игрок ушёл в GameMaster / открыл программу — разморожено до возврата в игру
+        self.paused = False         # игрок ушёл в Sofarium / открыл программу — разморожено до возврата в игру
         self.power_prev = ""        # схема питания, которая была до игры (вернём, когда игра закроется)
         self._fg_hits = 0
         self._lock = threading.RLock()
@@ -379,7 +379,7 @@ class GameFocus:
 
     # ------------------------------------------------------------------ события
     def game_starting(self, folder: str, grace: float = 150.0):
-        """Игру запускают (или возвращаются в неё) через GameMaster."""
+        """Игру запускают (или возвращаются в неё) через Sofarium."""
         if not psutil or not folder or not self.enabled():
             return
         with self._lock:
@@ -401,7 +401,7 @@ class GameFocus:
                 print(f"[Focus] не удалось заморозить: {e}")
 
     def release(self, reason: str = "по просьбе", keep_session: bool = True):
-        """Игрок открыл что-то другое из GameMaster — размораживаем. Вернётся в игру — заморозим снова."""
+        """Игрок открыл что-то другое из Sofarium — размораживаем. Вернётся в игру — заморозим снова."""
         with self._lock:
             if not self.folder and not self.frozen:
                 return

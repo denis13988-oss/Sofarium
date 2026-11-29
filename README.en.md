@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🎮 GameMaster
+# 🎮 Sofarium
 
 **A PC that is comfortable to use from the couch.**
 Your phone becomes a remote, and your monitor or TV becomes a game screen made for a gamepad.
 
-<img src="docs/en/hero.jpg" alt="GameMaster on a monitor and the phone app" width="900">
+<img src="docs/en/hero.jpg" alt="Sofarium on a monitor and the phone app" width="900">
 
-[![Download](https://img.shields.io/badge/Download-GameMaster-1a9fff?style=for-the-badge)](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/releases/latest)
+[![Download](https://img.shields.io/badge/Download-Sofarium-1a9fff?style=for-the-badge)](https://github.com/denis13988-oss/Sofarium/releases/latest)
 &nbsp;![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0b2a4d?style=for-the-badge)
 &nbsp;![Android](https://img.shields.io/badge/Android-7%2B-0c3a14?style=for-the-badge)
 &nbsp;[![MIT](https://img.shields.io/badge/license-MIT-4b2a8a?style=for-the-badge)](LICENSE)
@@ -30,22 +30,22 @@ The interface is available in English, Ukrainian and Russian and follows your sy
 
 ## What to download
 
-Open the **[latest release](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/releases/latest)** and look under **Assets**.
+Open the **[latest release](https://github.com/denis13988-oss/Sofarium/releases/latest)** and look under **Assets**.
 
 | File | Who needs it |
 |---|---|
-| 💻 **`GameMaster-Setup.exe`** | **You.** The installer for your Windows PC |
-| 📱 **`GameMaster.apk`** | **You.** The app for your Android phone |
+| 💻 **`Sofarium-Setup.exe`** | **You.** The installer for your Windows PC |
+| 📱 **`Sofarium.apk`** | **You.** The app for your Android phone |
 | `update.zip`, `update-full.zip`, `update.json`, `update.json.sig` | Nobody. The program downloads these itself to update |
 | `Source code` | Developers |
 
 ## Install in 3 minutes
 
-**1. PC.** Run `GameMaster-Setup.exe`. Windows may show a blue "Windows protected your PC" window, because the program has no paid Microsoft signature. Click **More info → Run anyway**. Answer Yes to the network access question, otherwise the phone will not find the PC. Nothing else needs to be installed.
+**1. PC.** Run `Sofarium-Setup.exe`. Windows may show a blue "Windows protected your PC" window, because the program has no paid Microsoft signature. Click **More info → Run anyway**. Answer Yes to the network access question, otherwise the phone will not find the PC. Nothing else needs to be installed.
 
-**2. Phone.** Open `GameMaster.apk` and allow installing from this source. The phone and the PC must be on the same Wi-Fi network.
+**2. Phone.** Open `Sofarium.apk` and allow installing from this source. The phone and the PC must be on the same Wi-Fi network.
 
-**3. Pair.** Open the app, and it finds the PC by itself. Enter the PIN shown on the PC in **GameMaster → ⚙ Settings → Phone**. You only do this once per PC.
+**3. Pair.** Open the app, and it finds the PC by itself. Enter the PIN shown on the PC in **Sofarium → ⚙ Settings → Phone**. You only do this once per PC.
 
 ## Features
 
@@ -93,7 +93,7 @@ Hide tiles, change their order and add **any website**. It opens full screen and
 
 <details><summary><b>The phone doesn't find the PC</b></summary>
 
-Check that GameMaster is running on the PC and that the phone is on the same Wi-Fi (not a guest network, no VPN). If it doesn't help, run the installer again and allow network access. You can also type the address: it is shown in **⚙ Settings → Phone**.
+Check that Sofarium is running on the PC and that the phone is on the same Wi-Fi (not a guest network, no VPN). If it doesn't help, run the installer again and allow network access. You can also type the address: it is shown in **⚙ Settings → Phone**.
 </details>
 
 <details><summary><b>The cursor stutters or the sound crackles</b></summary>
@@ -126,14 +126,14 @@ The PC part is for Windows only and the app is for Android only. On an iPhone yo
 The code is under the [MIT license](LICENSE): change it, share it, build your own product on it, even a commercial one. Just keep the license text.
 
 ```powershell
-git clone https://github.com/denis13988-oss/GameMaster-MultimediaCombine.git
-cd GameMaster-MultimediaCombine
+git clone https://github.com/denis13988-oss/Sofarium.git
+cd Sofarium
 py -3.11 -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python main.py
 ```
 
-Then open `http://localhost:5050/couch`. See [CONTRIBUTING.md](CONTRIBUTING.md) (in Russian) for the code layout and builds. Ideas and bugs go to [Issues](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/issues).
+Then open `http://localhost:5050/couch`. See [CONTRIBUTING.md](CONTRIBUTING.md) (in Russian) for the code layout and builds. Ideas and bugs go to [Issues](https://github.com/denis13988-oss/Sofarium/issues).
 
 ---
 

@@ -4,7 +4,7 @@
 <script src="/i18n.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GameMaster — Диван</title>
+<title translate="no">Sofarium · Couch</title>
 <style>
 :root {
   --bg: #05080f;
@@ -917,7 +917,7 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
       <div class="who">
         <h1 id="nick">Игрок</h1>
         <div class="sub"><span id="greeting">Добро пожаловать</span> · <i>в сети</i></div>
-        <div class="brand">GAMEMASTER <span>PC to console edition</span></div>
+        <div class="brand">SOFARIUM <span>PC to console edition</span></div>
       </div>
       <div class="feed" id="feed"></div>
     </div>
@@ -925,7 +925,7 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
       <button class="ibtn" id="helpBtn" onclick="openHelp()" title="Управление (Y)">ⓘ</button>
       <!-- Счётчик FPS в правом верхнем углу экрана (поверх игр): A — вкл / выкл -->
       <button class="ibtn fpsb" id="fpsBtn" onclick="toggleFps()" title="Счётчик FPS в углу экрана">FPS</button>
-      <!-- Настройки: стиль интерфейса (GameMaster / Xbox / PlayStation) и т. п. -->
+      <!-- Настройки: стиль интерфейса (Sofarium / Xbox / PlayStation) и т. п. -->
       <button class="ibtn setb0" id="setBtn" onclick="openSettings()" title="Настройки">⚙</button>
       <!-- HDR на мониторе: A — вкл / выкл (горит, когда включён) -->
       <button class="ibtn hdrb" id="hdrBtn" onclick="toggleAutoHdr()" title="HDR в играх: включён или выключен">HDR</button>
@@ -1013,7 +1013,7 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
     <h3>⚙ Настройки</h3>
     <div class="srow"><span class="slab">Стиль интерфейса<small>как выглядит диванный экран</small></span>
       <div class="sopts">
-        <button class="mbtn2 setb" data-pick="classic"><span class="sw classic"></span>GameMaster</button>
+        <button class="mbtn2 setb" data-pick="classic"><span class="sw classic"></span>Sofarium</button>
         <button class="mbtn2 setb" data-pick="xbox"><span class="sw xbox"></span>Xbox</button>
         <button class="mbtn2 setb" data-pick="ps5"><span class="sw ps"></span>PS5</button>
         <button class="mbtn2 setb" data-pick="ps4"><span class="sw ps4"></span>PS4</button>
@@ -1030,7 +1030,7 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
         <button class="mbtn2 setb" data-pick="updnow" id="updBtn">Проверить сейчас</button></div></div>
     <div class="srow"><span class="slab">Панель<small>какие плитки показывать, их порядок и свои сайты</small></span>
       <div class="sopts"><button class="mbtn2 setb" data-pick="tiles">🧩 Изменить</button></div></div>
-    <div class="srow"><span class="slab">Открывать GameMaster сам<small>выключи «при включении ПК», если сел работать</small></span>
+    <div class="srow"><span class="slab">Открывать Sofarium сам<small>выключи «при включении ПК», если сел работать</small></span>
       <div class="sopts"><button class="mbtn2 setb" data-pick="tog:open_on_boot">При включении ПК</button>
         <button class="mbtn2 setb" data-pick="tog:autostart">Когда берёшь геймпад</button></div></div>
     <div class="srow"><span class="slab">Мышь и геймпад в играх<small>чтобы игра не теряла геймпад (автодоводка в Call of Duty)</small></span>
@@ -1059,7 +1059,7 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
     <h3>📱 Телефон</h3>
     <p class="gsub">Телефон и компьютер должны быть в одной сети Wi-Fi</p>
     <ol class="phsteps">
-      <li>Поставь на телефон приложение <b>GameMaster</b> (файл APK). Нет файла — открой в браузере телефона адрес ниже, скачается с этого компьютера.</li>
+      <li>Поставь на телефон приложение <b>Sofarium</b> (файл APK). Нет файла — открой в браузере телефона адрес ниже, скачается с этого компьютера.</li>
       <li>Открой приложение: компьютер найдётся сам. Не нашёлся — введи адрес вручную во вкладке «Настройки».</li>
       <li>Введи PIN — и готово: пульт, тачпад, клавиатура и звук компьютера на телефон.</li>
     </ol>
@@ -1123,7 +1123,7 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
       <button class="mbtn2 pwb" data-act="sleep">💤 Сон</button>
       <button class="mbtn2 pwb" data-act="reboot">🔄 Перезагрузка</button>
       <button class="mbtn2 pwb" data-act="shutdown">⏻ Выключение</button>
-      <button class="mbtn2 pwb" data-act="exit">🚪 Выйти из GameMaster</button>
+      <button class="mbtn2 pwb" data-act="exit">🚪 Выйти из Sofarium</button>
       <button class="mbtn2 pwb" data-act="close">Отмена</button>
     </div>
     <p class="powhint"><b class="kb">≡</b> Start или <b class="kb">B</b> — закрыть</p>
@@ -1160,21 +1160,21 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
   <div class="mbox hbox">
     <h3>🎮 Управление</h3>
     <div class="hgrid">
-      <div class="hcol"><h4>GameMaster (это меню)</h4>
+      <div class="hcol"><h4>Sofarium (это меню)</h4>
         <p><b>✚ / стик</b>выбор</p><p><b>A</b>выбрать</p><p><b>B</b>назад</p><p><b>Y</b>эта подсказка</p>
         <p><b>↑</b>верхний ряд: настройки, HDR, звук, ⏻</p><p><b>A на звуке</b>← → громкость, A — готово</p>
         <p><b>LB / RB</b>трек назад / вперёд</p><p><b>⧉ View</b>пауза музыки</p><p><b>≡ Start</b>меню питания: сон, перезагрузка, выключение</p></div>
       <div class="hcol"><h4>YouTube и сайты</h4>
         <p><b>RT</b>меню: музыка, в главное меню, свернуть</p><p><b>✚</b>выбор (голубая рамка)</p>
-        <p><b>A</b>выбрать (это ЛКМ)</p><p><b>B</b>назад · <i>держать</i> — в GameMaster</p>
+        <p><b>A</b>выбрать (это ЛКМ)</p><p><b>B</b>назад · <i>держать</i> — в Sofarium</p>
         <p><b>Левый стик</b>курсор: <i>A</i> — ЛКМ, <i>B</i> — ПКМ</p><p><b>Правый стик</b>прокрутка</p>
         <p><b>X</b>назад · <b>LB / RB</b>трек</p><p><b>≡ Start</b>пауза · <b>Y</b>весь экран</p>
         <p><b>A на поиске</b>клавиатура на экране</p></div>
       <div class="hcol"><h4>Spotify</h4>
         <p><b>✚</b>выбор (голубая рамка)</p><p><b>A</b>открыть / включить трек</p>
-        <p><b>B</b>назад · <i>держать</i> — в GameMaster</p><p><b>Левый стик</b>курсор: <i>A</i> — ЛКМ, <i>B</i> — меню трека</p>
+        <p><b>B</b>назад · <i>держать</i> — в Sofarium</p><p><b>Левый стик</b>курсор: <i>A</i> — ЛКМ, <i>B</i> — меню трека</p>
         <p><b>≡ Start</b>пауза · <b>Y</b>лайк</p><p><b>LB / RB</b>трек назад / вперёд</p><p><b>LT / RT</b>громкость</p>
-        <h4 style="margin-top:14px">Игры, Steam, Xbox</h4><p>управление самой игры / Steam / Xbox</p><p><b>LB+RB+Start</b>держать 1 с — мини-экран: в игру, GameMaster, музыка, закрыть игру</p><p><b>Лаунчер игры</b>стик — медленный курсор, <i>A</i> — клик, <i>B</i> — ПКМ, <i>X</i> — назад</p></div>
+        <h4 style="margin-top:14px">Игры, Steam, Xbox</h4><p>управление самой игры / Steam / Xbox</p><p><b>LB+RB+Start</b>держать 1 с — мини-экран: в игру, Sofarium, музыка, закрыть игру</p><p><b>Лаунчер игры</b>стик — медленный курсор, <i>A</i> — клик, <i>B</i> — ПКМ, <i>X</i> — назад</p></div>
     </div>
     <p class="hfoot"><b>LB + RB + Start</b> держать 1 секунду — мини-экран поверх игры (как Xbox Game Bar), на сайте — его меню.  B — закрыть</p>
   </div>
@@ -1183,7 +1183,7 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
 <div class="ovl" id="ovl">
   <div class="oshot" id="oshot"></div>
   <div class="opanel">
-    <div class="ohead"><span class="obrand">GAMEMASTER</span><span class="otitle" id="otitle"></span><span class="ometa" id="ometa"></span></div>
+    <div class="ohead"><span class="obrand">SOFARIUM</span><span class="otitle" id="otitle"></span><span class="ometa" id="ometa"></span></div>
     <div class="ovbs" id="obtns"></div>
     <div class="ohint" id="ohint">← → выбрать · <b>A</b> выбрать · <b>B</b> вернуться в игру</div>
   </div>
@@ -1192,7 +1192,7 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
 <div class="lcard" id="lcard">
   <div class="lbg" id="lbg"></div>
   <div class="lbox">
-    <div class="lbrand">GAMEMASTER</div>
+    <div class="lbrand">SOFARIUM</div>
     <img class="llogo" id="llogo" alt="">
     <div class="lname" id="lname"></div>
     <div class="lspin" id="lspin"></div>
@@ -1200,11 +1200,11 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
     <div class="lhint" id="lhint"></div>
   </div>
 </div>
-<div class="welcome" id="welcome"><div class="wb">GAMEMASTER</div></div>
+<div class="welcome" id="welcome"><div class="wb">SOFARIUM</div></div>
 <div class="splash" id="splash"><img id="splashImg" alt=""></div>
 <div class="toast" id="toast"></div>
 <div class="osd" id="osd"><span id="osdIcon">🔊</span><div class="bar"><i id="osdBar"></i></div><span id="osdVal">0%</span></div>
-<div class="offline" id="offline">Нет связи с GameMaster — переподключаюсь...</div>
+<div class="offline" id="offline">Нет связи с Sofarium — переподключаюсь...</div>
 
 <script>
 'use strict';
@@ -1283,8 +1283,8 @@ async function loadFps() {
   } catch (e) {}
 }
 
-// ---------------------------------------------------------------- стиль интерфейса: GameMaster / Xbox / PlayStation
-// classic — GameMaster; xbox / ps5 / ps4 — «два этажа» (главный экран + ниже листается всё остальное);
+// ---------------------------------------------------------------- стиль интерфейса: Sofarium / Xbox / PlayStation
+// classic — Sofarium; xbox / ps5 / ps4 — «два этажа» (главный экран + ниже листается всё остальное);
 // ps — «PlayStation, всё на виду» (одним экраном). ps4/ps5 используют оформление ps + свою раскладку (data-variant)
 const THEMES = ['classic', 'xbox', 'ps5', 'ps4', 'ps'];
 let themeName = 'xbox';
@@ -1346,7 +1346,7 @@ function applyTheme(name) {
     if (THEMES.includes(b.dataset.pick)) b.classList.toggle('cur', b.dataset.pick === name);
   });
   relabelKeys();
-  // в стиле GameMaster новостей нет — не оставляем рамку на спрятанной карточке
+  // в стиле Sofarium новостей нет — не оставляем рамку на спрятанной карточке
   // (при самом первом вызове переменных навигации ещё нет — typeof тут не спасает, поэтому try)
   try { if (name === 'classic' && onNews) select(sel); } catch (e) {}
   // у каждого стиля своё число игр в ряду — перестраиваем ряд
@@ -1356,7 +1356,7 @@ async function pickTheme(name) {
   applyTheme(name);
   SFX('select'); sfxDone = true;
   try { await fetch('/api/couch/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ theme: name }) }); }
-  catch (e) { toast('Стиль включён, но не сохранился — нет связи с GameMaster'); }
+  catch (e) { toast('Стиль включён, но не сохранился — нет связи с Sofarium'); }
 }
 // цвет подсветки: '' — как у стиля (Xbox зелёный, PlayStation синий…), иначе свой
 const ACCENTS = [['', 'Как у стиля'], ['#2ec35c', 'Зелёный'], ['#1a9fff', 'Синий'], ['#8b5cf6', 'Фиолетовый'],
@@ -1380,7 +1380,7 @@ function applyAccent(c) {
 async function pickAccent(c) {
   applyAccent(c);
   try { await fetch('/api/couch/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accent: c }) }); }
-  catch (e) { toast('Цвет включён, но не сохранился — нет связи с GameMaster'); }
+  catch (e) { toast('Цвет включён, но не сохранился — нет связи с Sofarium'); }
 }
 let autoHdr = false, hdrInfo = { supported: true, on: false };
 function paintHdr() {
@@ -1403,7 +1403,7 @@ async function toggleHdr() {
     const r = await (await fetch('/api/couch/hdr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ on: 'toggle' }) })).json();
     if (r.ok === false) toast(r.message || 'Не получилось');
     else { hdrInfo = { supported: r.supported, on: r.on }; paintHdr(); toast(r.on ? 'HDR включён' : 'HDR выключен'); }
-  } catch (e) { toast('Нет связи с GameMaster'); }
+  } catch (e) { toast('Нет связи с Sofarium'); }
   hdrBusy = false;
 }
 async function refreshHdr() {
@@ -1422,7 +1422,7 @@ async function toggleAutoHdr() {
     if (r.hdr) hdrInfo = r.hdr;
     if ('auto_hdr' in r) autoHdr = !!r.auto_hdr;
     paintHdr();
-  } catch (e) { toast('Не сохранилось — нет связи с GameMaster'); }
+  } catch (e) { toast('Не сохранилось — нет связи с Sofarium'); }
   hdrBusy = false;
 }
 applyAccent(document.body.dataset.accent || '');
@@ -1451,8 +1451,8 @@ async function openPhone() {
     $('phApk').textContent = lan ? 'приложение: http://' + p.ip + ':' + p.port + '/download/gamemaster.apk' : '';
     $('phNote').textContent = !lan ? 'Компьютер сейчас не подключён к сети — телефон его не увидит.'
       : p.phones ? 'Сейчас подключено телефонов: ' + p.phones + '.'
-      : 'Если телефон не находит компьютер — проверь, что Windows разрешила GameMaster доступ в сеть (брандмауэр).';
-  } catch (e) { $('phNote').textContent = 'Не удалось узнать адрес — нет связи с GameMaster.'; }
+      : 'Если телефон не находит компьютер — проверь, что Windows разрешила Sofarium доступ в сеть (брандмауэр).';
+  } catch (e) { $('phNote').textContent = 'Не удалось узнать адрес — нет связи с Sofarium.'; }
 }
 function paintSet(i) { const bs = setBtns(); setSel = (i + bs.length) % bs.length; bs.forEach((b, k) => b.classList.toggle('sel', k === setSel));  if (bs[setSel]) bs[setSel].scrollIntoView({ block: 'nearest' }); }
 function pressSet(b) {
@@ -1563,7 +1563,7 @@ async function saveProfile(upd) {
     const r = await (await fetch('/api/couch/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' },
                                                          body: JSON.stringify(upd) })).json();
     if (r.profile) { profile = r.profile; paintProfile(); }
-  } catch (e) { toast('Не сохранилось — нет связи с GameMaster'); }
+  } catch (e) { toast('Не сохранилось — нет связи с Sofarium'); }
 }
 function pressProf(b) {
   if (b.dataset.k !== undefined) { oskKey(b.dataset.k); return; }
@@ -1591,7 +1591,7 @@ $('pFile').addEventListener('change', async () => {
   try {
     const r = await (await fetch('/api/couch/avatar', { method: 'POST', headers: { 'Content-Type': f.type || 'application/octet-stream' }, body: f })).json();
     if (r.ok) { await loadFps(); toast('Аватар обновлён'); } else toast(r.message || 'Не получилось');
-  } catch (e) { toast('Нет связи с GameMaster'); }
+  } catch (e) { toast('Нет связи с Sofarium'); }
 });
 // ближайшая кнопка в направлении стрелки (сетка аватаров, экранная клавиатура)
 function spatialNext(list, cur, dir) {
@@ -1876,7 +1876,7 @@ async function setOutput(mode) {
     const r = await (await fetch('/api/audio/output', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode, toggle: true }) })).json();
     if (r.outputs) paintOutputs(r.outputs);
     toast(r.message);
-  } catch (e) { toast('Нет связи с GameMaster'); }
+  } catch (e) { toast('Нет связи с Sofarium'); }
 }
 let phonePendingUntil = 0;  // нажали «Телефон» — ждём, пока телефон подключится
 function paintOutputs(o) {
@@ -1914,7 +1914,7 @@ async function launch(id) {
   if (el) { el.classList.add('launching'); setTimeout(() => el.classList.remove('launching'), 4000); }
   toast(id === 'exit' ? 'Выхожу на рабочий стол...' : 'Запускаю ' + (tiles[idx] ? tiles[idx].title : '') + '...');
   try { await fetch('/api/couch/launch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) }); }
-  catch (e) { toast('Нет связи с GameMaster'); }
+  catch (e) { toast('Нет связи с Sofarium'); }
 }
 
 // ---------------------------------------------------------------- витрина «Недавно играли»
@@ -1945,7 +1945,7 @@ async function loadGames(force) {
   allGames = items;
   renderGames();
 }
-// сколько последних игр показывать: GameMaster — 6, Xbox — 8, PlayStation — 12
+// сколько последних игр показывать: Sofarium — 6, Xbox — 8, PlayStation — 12
 const GAMES_PER_THEME = { classic: 6, xbox: 8, ps: 12 };
 let allGames = [];
 function renderGames() {
@@ -2007,7 +2007,7 @@ function startArtCycle(g) {
   }, 9000);
 }
 // ---------------------------------------------------------------- игровые новости (стили Xbox / PlayStation)
-// раскладка консолей: сверху игры, под ними приложения, ниже новости; в стиле GameMaster — как раньше
+// раскладка консолей: сверху игры, под ними приложения, ниже новости; в стиле Sofarium — как раньше
 function consoleLayout() { return document.body.dataset.theme !== 'classic'; }
 let news = [], nsel = 0, onNews = false;
 function buildNews() {
@@ -2050,7 +2050,7 @@ async function openNews(i) {
   try {
     const r = await (await fetch('/api/couch/open_news', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: g.key }) })).json();
     if (r && r.ok === false) toast(r.message || 'Не получилось открыть новость');
-  } catch (e) { toast('Нет связи с GameMaster'); }
+  } catch (e) { toast('Нет связи с Sofarium'); }
 }
 // ---------------------------------------------------------------- прокрутка ряда игр (как на консолях)
 let gamesX = 0;
@@ -2123,7 +2123,7 @@ async function launchGame(i) {
     const r = await (await fetch('/api/couch/game', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: g.key }) })).json();
     if (r && r.ok === false) showLaunch(g.key, 'failed', r.message || 'Не получилось запустить', g);
     else if (r && /^Возвращаю/.test(r.message || '')) { showLaunch(g.key, 'starting', r.message, g); setTimeout(hideLaunch, 1500); }
-  } catch (e) { showLaunch(g.key, 'failed', 'Нет связи с GameMaster', g); }
+  } catch (e) { showLaunch(g.key, 'failed', 'Нет связи с Sofarium', g); }
 }
 
 // ---------------------------------------------------------------- карточка запуска игры
@@ -2180,7 +2180,7 @@ async function confirmSleep(action) {
   closeSleep();
   toast(action === 'sleep' ? '💤 Ухожу в сон... (разбудить — мышью)' : '🌙 Гашу экран... (разбудить — Home на геймпаде)');
   try { await fetch('/api/power/' + action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); }
-  catch (e) { toast('Нет связи с GameMaster'); }
+  catch (e) { toast('Нет связи с Sofarium'); }
 }
 
 // ---------------------------------------------------------------- меню питания: ≡ Start в главном меню (как на Xbox)
@@ -2216,7 +2216,7 @@ async function pressPow(b) {
   try {
     const r = await (await fetch('/api/power/' + a, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
     if (r.ok === false) { toast(r.message || 'Не получилось'); return; }
-  } catch (e) { toast('Нет связи с GameMaster'); return; }
+  } catch (e) { toast('Нет связи с Sofarium'); return; }
   if (a === 'cancel') { shutdownUntil = 0; toast('Выключение отменено'); return; }
   shutdownUntil = Date.now() + 15000;
   toast((a === 'reboot' ? '🔄 Перезагрузка' : '⏻ Выключение') + ' через 15 секунд · передумал — ≡ Start → «Отменить»');
@@ -2289,10 +2289,10 @@ function guideSteps(pad) {
       text: k ? 'Стрелки на клавиатуре. Мышкой тоже можно — наведи и кликни.' : 'Левый стик или крестовина — по играм, приложениям и кнопкам.' },
     { need: 0, key: 'enter', title: 'Выбрать', text: 'Запустить игру, открыть приложение, нажать кнопку.' },
     { need: 1, key: 'escape', title: 'Назад', text: 'Закрыть окно, вернуться назад, отменить.' },
-    { need: m.menu, key: 'p', title: 'Меню питания', text: 'Сон, перезагрузка, выключение и выход из GameMaster — как на консоли.' },
+    { need: m.menu, key: 'p', title: 'Меню питания', text: 'Сон, перезагрузка, выключение и выход из Sofarium — как на консоли.' },
   ];
   if (!k) S.push({ need: m.overlay, combo: true, title: 'Меню поверх игры',
-    text: 'Прямо в игре зажми вместе и подержи секунду: вернуться в GameMaster, музыка, HDR, закрыть игру.' });
+    text: 'Прямо в игре зажми вместе и подержи секунду: вернуться в Sofarium, музыка, HDR, закрыть игру.' });
   S.push({ need: m.music, key: 'm', title: 'Музыка', text: `Пауза Spotify. Переключать треки — ${glyph(m.prev, pad)} / ${glyph(m.next, pad)}.` });
   S.push({ need: m.guide, key: 'i', title: 'Этот гайд', text: 'Забыл, что где? Жми в любой момент — гайд откроется снова.' });
   return S;
@@ -2307,7 +2307,7 @@ function renderGuide() {
   const pad = guide.pad || PAD_LIST[guide.pick], box = $('gStage'), foot = $('gFoot');
   const kb = pad === 'kbm';
   if (guide.stage === 'pick') {
-    box.innerHTML = `<div class="gtop">Добро пожаловать в GameMaster</div><h3>Чем ты играешь?</h3>
+    box.innerHTML = `<div class="gtop">Добро пожаловать в Sofarium</div><h3>Чем ты играешь?</h3>
       <p class="gsub">Подстрою значки кнопок и подсказки под твой контроллер</p>
       <div class="gpads">${PAD_LIST.map((p, i) => `<button class="gpad${i === guide.pick ? ' sel' : ''}" data-i="${i}">${PAD_SVG[p]}
         <b>${PAD_NAMES[p]}</b><small>${p === guide.detected && p !== 'kbm' ? 'похоже, он у тебя' : '&nbsp;'}</small></button>`).join('')}</div>`;
@@ -2470,9 +2470,9 @@ function bindPadInput(p, prev) {
 // ---------------------------------------------------------------- тумблеры в ⚙: автооткрытие, мышь и геймпад
 const TOGGLES = {
   open_on_boot: { on: true, hint: ['Не открывается при включении ПК', 'Откроется сам при включении ПК'] },
-  autostart: { on: true, hint: ['Геймпад больше не открывает GameMaster', 'Взял геймпад — GameMaster откроется сам'] },
+  autostart: { on: true, hint: ['Геймпад больше не открывает Sofarium', 'Взял геймпад — Sofarium откроется сам'] },
   mouse_guard: { on: true, hint: ['Мышь в играх — как обычно', 'Пока играешь на геймпаде, случайная мышь не мешает игре'] },
-  gamepad_as_mouse: { on: false, hint: ['Геймпад — только геймпад (кроме GameMaster)', 'В браузере и лаунчерах геймпад управляет мышью'] },
+  gamepad_as_mouse: { on: false, hint: ['Геймпад — только геймпад (кроме Sofarium)', 'В браузере и лаунчерах геймпад управляет мышью'] },
   auto_update: { on: true, hint: ['Обновления — только кнопкой «Проверить сейчас»', 'Новые версии будут ставиться сами'] },
   game_focus: { on: false, hint: ['Программы работают во время игры как обычно', 'Запустил игру — остальные программы на паузе, после игры продолжат сами'] },
 };
@@ -2503,7 +2503,7 @@ function paintTiles(i) {
 }
 async function openTiles() {
   $('tileModal').classList.add('show'); tileFormHide(); SFX('open'); sfxDone = true;
-  try { tileTake(await (await fetch('/api/couch/tiles')).json()); } catch (e) { toast('Нет связи с GameMaster'); }
+  try { tileTake(await (await fetch('/api/couch/tiles')).json()); } catch (e) { toast('Нет связи с Sofarium'); }
   paintTiles(0);
 }
 function closeTiles() { $('tileModal').classList.remove('show'); tileForm = null; }
@@ -2530,7 +2530,7 @@ async function tileSave(next, focus) {
     const r = await (await fetch('/api/couch/tiles', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tiles: next }) })).json();
     if (r.ok === false) { toast(r.message || 'Не получилось'); SFX('error'); sfxDone = true; return false; }
     tileItems = r.tiles; renderTiles(focus); return true;
-  } catch (e) { toast('Нет связи с GameMaster'); return false; }
+  } catch (e) { toast('Нет связи с Sofarium'); return false; }
 }
 function tileFormShow(t) {
   tileForm = t || {}; $('tfTitle').value = t ? t.title : ''; $('tfUrl').value = t ? t.url : '';
@@ -2586,7 +2586,7 @@ function paintUpdate(u) {
 async function pickLang(l) {
   SFX('select'); sfxDone = true;
   try { await fetch('/api/couch/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: l }) }); location.reload(); }
-  catch (e) { toast('Нет связи с GameMaster'); }
+  catch (e) { toast('Нет связи с Sofarium'); }
 }
 let updTimer = null;
 async function updateNow() {
@@ -2663,7 +2663,7 @@ $('wallFile').addEventListener('change', async () => {
     const r = await (await fetch('/api/couch/wallpaper', { method: 'POST', headers: { 'Content-Type': f.type || 'application/octet-stream' }, body: f })).json();
     if (r.ok) { await loadFps(); applyWallpaper(r.file); if (wallOpen()) renderWall(); toast('Фон обновлён'); }
     else toast(r.message || 'Не получилось');
-  } catch (e) { toast('Нет связи с GameMaster'); }
+  } catch (e) { toast('Нет связи с Sofarium'); }
 });
 
 // ---------------------------------------------------------------- «Управление»: какая кнопка что делает
@@ -2729,7 +2729,7 @@ async function resumeGame() {
   try {
     const r = await (await fetch('/api/couch/resume_game', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
     if (r && r.ok === false) toast(r.message);
-  } catch (e) { toast('Нет связи с GameMaster'); }
+  } catch (e) { toast('Нет связи с Sofarium'); }
 }
 // закрыть игру: 1-е нажатие — «Точно?», 2-е — закрываем; не закрылась — 3-е — принудительно
 async function closeGame(labelEl) {
@@ -2750,7 +2750,7 @@ async function closeGame(labelEl) {
     closeStage = 2; SFX('error');
     labelEl.textContent = 'Не закрылась. A — принудительно';
     closeTimer = setTimeout(resetClose, 8000);
-  } catch (e) { toast('Нет связи с GameMaster'); resetClose(); }
+  } catch (e) { toast('Нет связи с Sofarium'); resetClose(); }
 }
 function heroAction(i) {
   selectHero(i);
@@ -2770,7 +2770,7 @@ function showOverlay(o) {
   if (o.session_min != null) meta.push('в игре ' + fmtMin(o.session_min));
   if (o.ach_total) meta.push('достижения ' + o.ach + ' / ' + o.ach_total);
   $('ometa').textContent = meta.join(' · ');
-  const B = [['resume', '▶', 'В игру', ''], ['home', '🏠', 'GameMaster', '']];
+  const B = [['resume', '▶', 'В игру', ''], ['home', '🏠', 'Sofarium', '']];
   if (music) B.push(['prev', '⏮', '', 'small music'], ['playpause', music.playing ? '⏸' : '▶', music.playing ? 'Пауза' : 'Музыка', 'small music'], ['next', '⏭', '', 'small music']);
   B.push(['fps', '📈', fpsOn ? 'FPS: вкл' : 'FPS', 'small']);
   if (hdrInfo.supported !== false) B.push(['hdr', '🌈', autoHdr ? 'HDR: вкл' : 'HDR: выкл', 'small']);
@@ -3219,7 +3219,7 @@ async function musicCmd(cmd) {
   try {
     const r = await (await fetch('/api/music/' + cmd, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
     if (r.music) paintMusic(r.music);
-  } catch (e) { toast('Нет связи с GameMaster'); }
+  } catch (e) { toast('Нет связи с Sofarium'); }
   musicBusy = false;
 }
 let osdTimer = null;

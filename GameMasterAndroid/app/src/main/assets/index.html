@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#06090f">
-<title>GameMaster</title>
+<title>Sofarium</title>
 <style>
 :root {
   --bg: #06090f;
@@ -314,7 +314,7 @@ body.kb-open .toast { bottom: 12px; }
   <header>
     <div class="logo"><svg class="ic" style="width:24px;height:24px;stroke-width:2.2"><use href="#i-game"/></svg></div>
     <div class="who">
-      <b>GameMaster</b>
+      <b>Sofarium</b>
       <div class="brand-sub">PC to console edition</div>
     </div>
     <button class="conn-chip tap" onclick="showTab('more')"><i class="dot" id="dot"></i><span id="connText">Поиск…</span></button>
@@ -536,10 +536,10 @@ body.kb-open .toast { bottom: 12px; }
           <button class="sbtn tap" id="appUpd" style="display:none;width:100%" onclick="openAppUpdate()">Обновить приложение</button>
           <div class="muted" id="findHelp" style="display:none;font-size:13px;line-height:1.45">
             <b>Компьютер не нашёлся.</b> Проверь по порядку:<br>
-            1. На ПК запущен GameMaster (ярлык на рабочем столе).<br>
+            1. На ПК запущен Sofarium (ярлык на рабочем столе).<br>
             2. Телефон и ПК в <b>одной</b> сети Wi-Fi — не в гостевой и без VPN на телефоне.<br>
-            3. Брандмауэр Windows: если при первом запуске было окно про «python» — нужно было нажать «Разрешить». Проще всего переустановить GameMaster и согласиться на вопрос про доступ из сети.<br>
-            4. Адрес можно ввести вручную: на ПК открой GameMaster → ⚙ Настройки → «Телефон» — там адрес и PIN.<br>
+            3. Брандмауэр Windows: если при первом запуске было окно про «python» — нужно было нажать «Разрешить». Проще всего переустановить Sofarium и согласиться на вопрос про доступ из сети.<br>
+            4. Адрес можно ввести вручную: на ПК открой Sofarium → ⚙ Настройки → «Телефон» — там адрес и PIN.<br>
             5. Или подключи телефон кабелем (см. ниже).
           </div>
         </div>
@@ -657,7 +657,7 @@ body.kb-open .toast { bottom: 12px; }
           <div class="lt"><b>Разбудить ПК</b><small>Wake-on-LAN, если сетевая карта умеет</small></div></button>
       </div>
 
-      <div class="group-t">Команда GameMaster</div>
+      <div class="group-t">Команда Sofarium</div>
       <div class="list">
         <div class="li">
           <input class="inp" id="cmdInput" type="text" placeholder="например: найди на ютубе лофи" enterkeyhint="send"
@@ -666,7 +666,7 @@ body.kb-open .toast { bottom: 12px; }
         </div>
       </div>
 
-      <div class="muted" id="aboutInfo" style="text-align:center;padding:6px 0 4px">GameMaster</div>
+      <div class="muted" id="aboutInfo" style="text-align:center;padding:6px 0 4px">Sofarium</div>
     </section>
   </main>
 
@@ -803,7 +803,7 @@ function apiGet(path) { return fetchT(path, { method: 'GET' }, 5000).then(r => r
 function onAuthFail() {
   authorized = false;
   updateConnUi();
-  toast(pinLocked ? 'Слишком много неверных PIN — подожди минуту' : 'Введите PIN: на ПК открой GameMaster → ⚙ Настройки → Телефон', true);
+  toast(pinLocked ? 'Слишком много неверных PIN — подожди минуту' : 'Введите PIN: на ПК открой Sofarium → ⚙ Настройки → Телефон', true);
   showTab('more');
   setTimeout(() => $('pinInput').focus(), 200);
 }
@@ -848,8 +848,8 @@ async function checkConnection() {
     if (st.mac) { S.mac = st.mac; LS.set('mac', st.mac); }
     $('pcName').textContent = st.pc || 'Компьютер';
     if (st.pc && authorized) LS.set('pcName', st.pc);
-    $('connInfo').innerHTML = `${esc(st.ip || hostIp())} · GameMaster ${esc(st.version || '?')}` +
-      (!authorized && st.auth_required ? '<br><b style="color:#ff8e9b">' + (pinLocked ? 'Слишком много неверных PIN — подожди минуту' : 'Нужен PIN: на ПК GameMaster → ⚙ → Телефон') + '</b>' : '');
+    $('connInfo').innerHTML = `${esc(st.ip || hostIp())} · Sofarium ${esc(st.version || '?')}` +
+      (!authorized && st.auth_required ? '<br><b style="color:#ff8e9b">' + (pinLocked ? 'Слишком много неверных PIN — подожди минуту' : 'Нужен PIN: на ПК Sofarium → ⚙ → Телефон') + '</b>' : '');
     $('usbInfo').innerHTML = usbStatusText(st.usb);
     if (st.couch) renderCouch(!!st.couch.open);
     if (st.tiles) paintApps(st.tiles);
@@ -923,7 +923,7 @@ window.onDiscovered = function (list) {
     discoverMisses++;
     // подсказку показываем только когда компьютер вообще не настроен или искали кнопкой
     if (manual || !wifiHostPort()) $('findHelp').style.display = '';
-    if (manual) toast('Компьютер с GameMaster не найден в этой сети Wi-Fi', true);
+    if (manual) toast('Компьютер с Sofarium не найден в этой сети Wi-Fi', true);
     return;
   }
   discoverMisses = 0;
@@ -968,7 +968,7 @@ function saveConn() {
   toast('Проверяю...');
   fetchT('/api/status', { method: 'GET' }, 4000).then(r => r.json()).then(st => {
     if (st.locked) toast('Слишком много неверных PIN — подожди минуту и попробуй снова', true);
-    else if (st.authorized === false) toast('PIN не подошёл. Он на ПК: GameMaster → ⚙ Настройки → Телефон', true);
+    else if (st.authorized === false) toast('PIN не подошёл. Он на ПК: Sofarium → ⚙ Настройки → Телефон', true);
     else toast('Подключено: ' + (st.pc || 'компьютер'));
     reconnectAll();
   }).catch(() => { toast('Компьютер по этому адресу не отвечает', true); reconnectAll(); });
@@ -1038,11 +1038,11 @@ function renderCouch(open) {
 }
 async function couchMode() {
   vib(25);
-  // только открываем GameMaster на ПК: звук остаётся там, где выбран (на телефон — только своей кнопкой «Телефон»)
+  // только открываем Sofarium на ПК: звук остаётся там, где выбран (на телефон — только своей кнопкой «Телефон»)
   const d = await api('/api/couch/screen/open', S.couchScale === 'pc' ? {} : { scale: S.couchScale }, 'Открываю экран на мониторе...');
   if (d && d.ok) renderCouch(true);
 }
-// «В меню»: закрыть открытые сайты (YouTube и другие) и вывести GameMaster на монитор
+// «В меню»: закрыть открытые сайты (YouTube и другие) и вывести Sofarium на монитор
 async function couchHome() {
   await api('/api/couch/home', {});
   api('/api/couch/screen/open', S.couchScale === 'pc' ? {} : { scale: S.couchScale });
@@ -1158,13 +1158,13 @@ $('volSlider').addEventListener('input', (e) => setVolume(+e.target.value));
 // ====================================================================== звук на телефоне
 function audioOn() { if (!NATIVE) return false; try { return JSON.parse(window.Android.getAudioState()).running; } catch (e) { return false; } }
 function startAudio() {
-  if (!NATIVE) { toast('Звук на телефон работает в приложении GameMaster для Android', true); return; }
+  if (!NATIVE) { toast('Звук на телефон работает в приложении Sofarium для Android', true); return; }
   if (!wifiHostPort() && !usbOk) { toast('Сначала найдите компьютер или подключите кабель', true); return; }
   try { window.Android.startAudio(wifiIp(), S.pin || '', S.audioMode, S.audioBuf); }   // сервис сам выберет кабель или Wi-Fi
   catch (e) { toast('Не удалось включить звук', true); }
 }
 // Android не дал запустить звук из свёрнутого приложения
-window.onAudioStartFailed = function () { toast('Открой GameMaster на телефоне и нажми «Телефон» ещё раз', true); updateAudioUi(); };
+window.onAudioStartFailed = function () { toast('Открой Sofarium на телефоне и нажми «Телефон» ещё раз', true); updateAudioUi(); };
 function stopAudio() { if (NATIVE) window.Android.stopAudio(); }
 
 // куда идёт звук ПК: наушники / телефон / колонки (повторное нажатие на «Телефон» — выключить)
@@ -1602,7 +1602,7 @@ function initSettings() {
   };
   setKbMode(S.kbMode);
   applyKeepOn();
-  let ver = 'GameMaster · PC to console edition';
+  let ver = 'Sofarium · PC to console edition';
   if (NATIVE && window.Android.getAppVersion) ver += ' · ' + window.Android.getAppVersion();
   $('aboutInfo').textContent = ver + (NATIVE ? '' : ' (браузер)');
   if (!NATIVE || !window.Android.isBatteryOptimized || !window.Android.isBatteryOptimized()) $('battBtn').style.display = 'none';

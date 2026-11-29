@@ -53,7 +53,7 @@
 
   const ATTR = ['placeholder', 'title', 'aria-label'];
   const done = new WeakMap();          // узел -> то, что мы в него записали: второй раз не переводим
-  const skip = el => !el || /^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName) || (el.closest && el.closest('[translate="no"]'));
+  const skip = el => !el || /^(SCRIPT|STYLE|TEXTAREA|TITLE)$/.test(el.tagName) || (el.closest && el.closest('[translate="no"]'));
   function text(n) {
     const v = n.nodeValue;
     if (!v || done.get(n) === v || !CYR.test(v) || skip(n.parentElement)) return;

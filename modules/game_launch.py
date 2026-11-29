@@ -108,20 +108,20 @@ _home = {"at": 0.0}
 
 
 def user_went_home():
-    """Игрок сам ушёл в GameMaster (LB+RB+Start, кнопка «Диван» на телефоне) — игру больше не выталкиваем вперёд."""
+    """Игрок сам ушёл в Sofarium (LB+RB+Start, кнопка «Диван» на телефоне) — игру больше не выталкиваем вперёд."""
     _home["at"] = time.time()
 
 
 def _keep_front(h: int, pids: set, token: int):
     """Минуту присматриваем: лаунчер / приложение Xbox / рабочий стол / сам диван оказались поверх игры —
-    игру обратно. Диван отпускаем, только если игрок сам ушёл в GameMaster (user_went_home)."""
+    игру обратно. Диван отпускаем, только если игрок сам ушёл в Sofarium (user_went_home)."""
     from modules import couch
     start = time.time()
     end = start + KEEP_FRONT
     while time.time() < end and _current["token"] == token:
         time.sleep(0.5)
         if _home["at"] >= start:
-            return               # сам ушёл в GameMaster — это его выбор
+            return               # сам ушёл в Sofarium — это его выбор
         if not user32.IsWindow(h):
             return
         fg = user32.GetForegroundWindow()

@@ -28,7 +28,7 @@ from modules import couch
 
 ART_DIR = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "GameMaster", "art")
 CACHE_PATH = os.path.join(ART_DIR, "showcase_cache.json")
-MAX_ITEMS = 12   # диван сам показывает сколько нужно: GameMaster — 6, Xbox — 8, PlayStation — 12
+MAX_ITEMS = 12   # диван сам показывает сколько нужно: Sofarium — 6, Xbox — 8, PlayStation — 12
 NEWS_TTL = 3 * 3600
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GameMaster/1.0"
 

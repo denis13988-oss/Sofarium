@@ -41,7 +41,7 @@ def _set_scheme(guid: str) -> bool:
 import json
 import os
 
-# Что поменяли на время «умного сна» — на диске, чтобы вернуть даже после падения/перезапуска GameMaster
+# Что поменяли на время «умного сна» — на диске, чтобы вернуть даже после падения/перезапуска Sofarium
 STATE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "doze_state.json")
 
 
@@ -70,7 +70,7 @@ class Doze:
         self.prev_scheme = ""
         self.was_phone = False
         self._lock = threading.Lock()
-        # GameMaster упал/перезапустился во время «умного сна» — возвращаем схему питания
+        # Sofarium упал/перезапустился во время «умного сна» — возвращаем схему питания
         try:
             with open(STATE_PATH, "r", encoding="utf-8") as f:
                 prev = json.load(f).get("prev_scheme", "")

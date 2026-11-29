@@ -1,4 +1,4 @@
-"""Скриншоты для страницы проекта: настоящие экраны GameMaster на вымышленных данных (ни ПК, ни игр, ни PIN владельца).
+"""Скриншоты для страницы проекта: настоящие экраны Sofarium на вымышленных данных (ни ПК, ни игр, ни PIN владельца).
     python tools\\screenshots.py <куда>"""
 import base64
 import http.server
@@ -14,6 +14,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, ".venv", "Lib", "site-packages"))
+import numpy as np  # noqa: E402
 import websocket  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
 
@@ -128,6 +129,14 @@ try { localStorage.setItem('jarvis_lang', '"' + (window.name || 'ru') + '"'); lo
                   "doze": False, "music": None, "playing": None, "overlay": None}, ensure_ascii=False)
 
 
+def tiled(path) -> bool:
+    """Кадр «нарезан» из одного куска? Тогда он совпадает сам с собой при сдвиге на шаг плитки."""
+    a = np.asarray(Image.open(path).convert("L").resize((480, 270)), dtype=np.float32)
+    base = float(np.abs(a - a.mean()).mean()) + 1e-3
+    d = [float(np.abs(a[:, k:] - a[:, :-k]).mean()) for k in range(60, 260)] + [float(np.abs(a[k:] - a[:-k]).mean()) for k in range(40, 150)]
+    return min(d) / base < 0.12
+
+
 class Page:
     def __init__(self):
         edge = os.path.expandvars(r"%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe")
@@ -169,7 +178,13 @@ class Page:
         return r.get("result", {}).get("value")
 
     def shot(self, path):
-        open(path, "wb").write(base64.b64decode(self.call("Page.captureScreenshot", format="png")["data"]))
+        for _ in range(6):
+            open(path, "wb").write(base64.b64decode(self.call("Page.captureScreenshot", format="png")["data"]))
+            if not tiled(path):
+                break
+            time.sleep(1.5)               # скрытый Edge иногда отдаёт кадр, нарезанный из одного куска
+        else:
+            raise SystemExit(f"{os.path.basename(path)}: кадр испорчен, публиковать нельзя")
         print(os.path.basename(path), os.path.getsize(path) // 1024, "КБ")
 
 
@@ -189,7 +204,7 @@ def phone_frame(src):
 
 
 def hero(out, pc, phone):
-    """Главная картинка: монитор с экраном GameMaster и телефон-пульт рядом."""
+    """Главная картинка: монитор с экраном Sofarium и телефон-пульт рядом."""
     W, H = 1800, 960
     bg = Image.new("RGB", (W, H), (9, 13, 24))
     g = Image.new("RGB", (W, H), (9, 13, 24))

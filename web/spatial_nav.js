@@ -1,5 +1,5 @@
 /*GM-PREFETCH-START*/
-/* GameMaster: докачка видео наперёд для плееров на hls.js (и flowplayer).
+/* Sofarium: докачка видео наперёд для плееров на hls.js (и flowplayer).
  *
  * Сервер с видео отдаёт одно соединение медленно (~2–3 Мбит/с — впритык к битрейту 720p, отсюда вечное
  * «подгружается»), но несколько соединений сразу — в разы быстрее. Встраиваемся в hls.js своим загрузчиком
@@ -133,7 +133,7 @@
         return { wantFrom, cached: cache.size, readyInARow: ready, MB: Math.round(bytes() / 1e6), inflight };
       },
     });
-    console.log('[GameMaster] докачка наперёд включена');
+    console.log('[Sofarium] докачка наперёд включена');
   }
 
   window.__gmPFOff = () => all.forEach(x => x.off());
@@ -176,8 +176,8 @@
 /*GM-PREFETCH-END*/
 
 /*
- * GameMaster «по квадратикам»: навигация по сайту стрелками, как на телевизоре.
- * Встраивается GameMaster в страницы сайтов в диванном браузере.
+ * Sofarium «по квадратикам»: навигация по сайту стрелками, как на телевизоре.
+ * Встраивается Sofarium в страницы сайтов в диванном браузере.
  *   ← ↑ → ↓  — перейти к ближайшей кнопке/карточке/ссылке в этом направлении
  *   Enter    — нажать выделенное
  *   Esc / Backspace — назад
@@ -627,7 +627,7 @@
     else if (k === 'Enter') { if (current) { e.preventDefault(); e.stopPropagation(); activate(); } }
     else if (k === 'Escape' || k === 'Backspace') {
       e.preventDefault();
-      // назад некуда (это первая страница окна) — «назад» значит обратно в GameMaster
+      // назад некуда (это первая страница окна) — «назад» значит обратно в Sofarium
       const cantBack = window.navigation ? !window.navigation.canGoBack : history.length <= 1;
       if (cantBack && window.__gmGoHome) window.__gmGoHome('back'); else history.back();
     }

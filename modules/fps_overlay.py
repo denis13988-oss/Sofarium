@@ -21,7 +21,7 @@ from ctypes import wintypes
 
 import psutil
 
-SESSION = "GameMaster FPS"
+SESSION = "Sofarium FPS"
 SETUP_HINT = "Нужно один раз разрешить: на ПК запусти GameMaster\\tools\\setup_fps.cmd и перезагрузи ПК."
 
 advapi32 = ctypes.WinDLL("advapi32")
@@ -334,7 +334,7 @@ WS_POPUP = 0x80000000
 WS_EX = 0x00000008 | 0x00000020 | 0x00000080 | 0x00080000 | 0x08000000   # TOPMOST TRANSPARENT TOOLWINDOW LAYERED NOACTIVATE
 SWP_NOACTIVATE, SWP_SHOWWINDOW = 0x0010, 0x0040
 HWND_TOPMOST = wintypes.HWND(-1)
-CLASS_NAME = "GameMasterFps"
+CLASS_NAME = "SofariumFps"
 
 
 def _rgb(r, g, b):
@@ -501,7 +501,7 @@ class FpsOverlay:
         wc.hInstance = hinst
         wc.lpszClassName = CLASS_NAME
         user32.RegisterClassW(ctypes.byref(wc))    # повторно — просто ошибка «уже есть», это нормально
-        hwnd = user32.CreateWindowExW(WS_EX, CLASS_NAME, "GameMaster FPS", WS_POPUP,
+        hwnd = user32.CreateWindowExW(WS_EX, CLASS_NAME, "Sofarium FPS", WS_POPUP,
                                       0, 0, 10, 10, None, None, hinst, None)
         if not hwnd:
             print(f"[FPS] Окно не создалось: {kernel32.GetLastError()}")

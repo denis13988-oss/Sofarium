@@ -1,6 +1,6 @@
 ﻿# Ждёт окно приложения Xbox и нажимает кнопку «XBOX mode» (справа сверху).
 # Если режим уже включён (видна кнопка «Exit XBOX mode»), ничего не делает.
-# Запускается GameMaster в фоне после открытия Xbox.
+# Запускается Sofarium в фоне после открытия Xbox.
 param([int]$TimeoutSec = 30)
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes

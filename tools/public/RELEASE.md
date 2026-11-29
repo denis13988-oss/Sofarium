@@ -1,11 +1,11 @@
-**GameMaster** превращает телефон в пульт для компьютера, а монитор или телевизор — в игровой экран под геймпад. [Что это и как выглядит →](https://github.com/denis13988-oss/GameMaster-MultimediaCombine#readme)
+**Sofarium** превращает телефон в пульт для компьютера, а монитор или телевизор — в игровой экран под геймпад. [Что это и как выглядит →](https://github.com/denis13988-oss/Sofarium#readme)
 
 ## Что скачать
 
 | Файл | Зачем |
 |---|---|
-| 💻 **GameMaster-Setup.exe** | Программа для компьютера, Windows 10 / 11 |
-| 📱 **GameMaster.apk** | Приложение для телефона, Android 7 и новее |
+| 💻 **Sofarium-Setup.exe** | Программа для компьютера, Windows 10 / 11 |
+| 📱 **Sofarium.apk** | Приложение для телефона, Android 7 и новее |
 | update.*, update-full.zip | **Не скачивай.** Файлы автообновления, программа берёт их сама |
 | Source code | Исходный код для разработчиков |
 
@@ -13,11 +13,17 @@
 
 ## Как установить
 
-1. Запусти **GameMaster-Setup.exe**. На синее окно Windows ответь «Подробнее → Выполнить в любом случае»: у программы нет платной подписи Microsoft.
-2. Установи **GameMaster.apk** на телефон в той же сети Wi-Fi.
-3. Введи в приложении PIN: на компьютере **GameMaster → ⚙ Настройки → Телефон**.
+1. Запусти **Sofarium-Setup.exe**. На синее окно Windows ответь «Подробнее → Выполнить в любом случае»: у программы нет платной подписи Microsoft.
+2. Установи **Sofarium.apk** на телефон в той же сети Wi-Fi.
+3. Введи в приложении PIN: на компьютере **Sofarium → ⚙ Настройки → Телефон**.
 
 ## Что нового в @VERSION@
+
+- Новое имя: программа называлась GameMaster, теперь **Sofarium**. Настройки, PIN и обновления сохраняются
+- Исправлено: на английской и украинской Windows программа не узнавала своё окно
+- Исправлено: если новая версия запускалась и сразу падала, вернуться на прежнюю было нельзя
+
+## Что нового в 3.3
 
 - **Своя панель**: добавь любой сайт, скрой лишние плитки, поменяй порядок — с компьютера или телефона
 - **Украинский и английский**: язык берётся из Windows и Android, его можно выбрать и вручную
@@ -29,14 +35,14 @@
 ## Проверка файлов (SHA-256)
 
 ```
-@SHA:GameMaster-Setup.exe@  GameMaster-Setup.exe
-@SHA:GameMaster.apk@  GameMaster.apk
+@SHA:Sofarium-Setup.exe@  Sofarium-Setup.exe
+@SHA:Sofarium.apk@  Sofarium.apk
 ```
 
 Связь телефона с компьютером не шифруется: пользуйся в сети, которой доверяешь.
 
 ---
 
-**Українська.** Для комп'ютера — **GameMaster-Setup.exe**, для телефона — **GameMaster.apk**. Решта файлів потрібна лише для автооновлення. PIN: GameMaster → ⚙ Налаштування → Телефон. [Докладніше](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/blob/main/README.uk.md)
+**Українська.** Для комп'ютера — **Sofarium-Setup.exe**, для телефона — **Sofarium.apk**. Решта файлів потрібна лише для автооновлення. PIN: Sofarium → ⚙ Налаштування → Телефон. [Докладніше](https://github.com/denis13988-oss/Sofarium/blob/main/README.uk.md)
 
-**English.** Get **GameMaster-Setup.exe** for the PC and **GameMaster.apk** for the phone. The other files are only used by the auto-updater. PIN: GameMaster → ⚙ Settings → Phone. [Read more](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/blob/main/README.en.md)
+**English.** Get **Sofarium-Setup.exe** for the PC and **Sofarium.apk** for the phone. The other files are only used by the auto-updater. PIN: Sofarium → ⚙ Settings → Phone. [Read more](https://github.com/denis13988-oss/Sofarium/blob/main/README.en.md)

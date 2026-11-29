@@ -14,7 +14,7 @@ STOP_AFTER — всё снова качается на полную (уснул 
     Поэтому её загрузчик (gamingservicesnet.exe) ставится на «стоп-кадр», пока фильму не хватает запаса:
     запас < LOW_AHEAD с (или видео встало) → пауза; запас ≥ HIGH_AHEAD с → Xbox снова качает. Так Xbox
     качает бóльшую часть времени, а фильм рывками набирает себе 7 минут вперёд.
-    Делает это задача планировщика «GameMaster XboxLimit» (от SYSTEM, ставится один раз
+    Делает это задача планировщика «Sofarium XboxLimit» (от SYSTEM, ставится один раз
     tools/setup_xbox_limit.cmd): сервер пишет команду в xbox_limit.txt и запускает задачу; пауза живёт,
     только пока сервер обновляет файл (сервер упал → через 20 с Xbox отпускается сам).
     Для фильма в обычном браузере (запас не виден) — «duty 50»: Xbox половину времени на паузе.
@@ -32,7 +32,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE_FILE = os.path.join(ROOT, "download_priority_state.json")
 XBOX_CMD_FILE = os.path.join(ROOT, "xbox_limit.txt")
-XBOX_TASK = "GameMaster XboxLimit"
+XBOX_TASK = "Sofarium XboxLimit"
 STEAM_CDP = "http://127.0.0.1:8080"
 COUCH_CDP = "http://127.0.0.1:9223"
 STEAM_THROTTLE_FIELD = 8012          # CMsgClientSettings.download_throttle_rate (int32, Кбит/с; 0 = без лимита)

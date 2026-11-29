@@ -1,5 +1,5 @@
 """
-Ярлык «GameMaster» на рабочем столе: запускает сервер (если он не работает) и открывает экран GameMaster.
+Ярлык «Sofarium» на рабочем столе: запускает сервер (если он не работает) и открывает экран Sofarium.
 Работает и без интернета, и без телефона.
 """
 import ctypes
@@ -22,7 +22,7 @@ def alive() -> bool:
 
 
 def scale():
-    """Масштаб экрана GameMaster, который выбран в настройках (config.json → couch_scale).
+    """Масштаб экрана Sofarium, который выбран в настройках (config.json → couch_scale).
     Если его там нет — None: сервер сам возьмёт значение по умолчанию."""
     try:
         with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as f:
@@ -41,10 +41,10 @@ def main():
                 break
         else:
             lang = ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3FF
-            msg = {0x19: "GameMaster не запустился. Попробуй ещё раз через минуту.", 0x22: "GameMaster не запустився. Спробуй ще раз за хвилину."}.get(
-                lang, "GameMaster did not start. Try again in a minute.")
+            msg = {0x19: "Sofarium не запустился. Попробуй ещё раз через минуту.", 0x22: "Sofarium не запустився. Спробуй ще раз за хвилину."}.get(
+                lang, "Sofarium did not start. Try again in a minute.")
             ctypes.windll.user32.MessageBoxW(0, msg,
-                                             "GameMaster", 0x30)
+                                             "Sofarium", 0x30)
             return
     s = scale()
     req = urllib.request.Request(URL + "/api/couch/screen/open", data=json.dumps({"scale": s} if s else {}).encode(),

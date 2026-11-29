@@ -1,9 +1,9 @@
 """
 «Диванный браузер»: YouTube и свои сайты на весь экран с управлением стрелками (геймпадом).
 
-Работает поверх того же Edge, что и диванный экран (отдельный профиль GameMaster), через протокол
+Работает поверх того же Edge, что и диванный экран (отдельный профиль Sofarium), через протокол
 отладки Chrome (CDP) — только на 127.0.0.1:
-  • YouTube открывается в TV-версии (youtube.com/tv) — GameMaster представляется телевизором;
+  • YouTube открывается в TV-версии (youtube.com/tv) — Sofarium представляется телевизором;
   • на остальных сайтах в каждую страницу встраивается web/spatial_nav.js
     (рамка прыгает по карточкам стрелками, Enter — открыть, Esc — назад);
   • окно сразу на весь экран.
@@ -45,10 +45,10 @@ SITES = {
 }
 
 
-# Меню GameMaster на каждом сайте — по кнопке RT на геймпаде (GameMaster зовёт window.__gmMenu.toggle()).
+# Меню Sofarium на каждом сайте — по кнопке RT на геймпаде (Sofarium зовёт window.__gmMenu.toggle()).
 # Панель снизу: «В главное меню» (закрыть сайт) · «Свернуть» (сайт остаётся, видео на паузе) ·
 # «Управление» (какая кнопка что делает) · «Продолжить». Пока меню открыто, стрелки/Enter/Esc — только ему.
-# Действия → window.__gmHome('menu' | 'minimize') (привязка CDP) → GameMaster показывает диван.
+# Действия → window.__gmHome('menu' | 'minimize') (привязка CDP) → Sofarium показывает диван.
 # Без innerHTML: YouTube включает Trusted Types и запрещает вставку HTML строкой.
 PILL_JS = r"""
 (function () {
@@ -59,7 +59,7 @@ PILL_JS = r"""
   function E(tag, css, text) { var e = document.createElement(tag); e.style.cssText = 'all:initial;box-sizing:border-box;font-family:' + FONT + ';' + (css || ''); if (text != null) e.textContent = text; return e; }
   function pauseMedia() { try { document.querySelectorAll('video,audio').forEach(function (m) { m.pause(); }); } catch (e) {} }
 
-  // звуки меню — те же, что на экране GameMaster (синтез Web Audio, без файлов)
+  // звуки меню — те же, что на экране Sofarium (синтез Web Audio, без файлов)
   var SFX = (function () {
     var ctx = null, out = null;
     function tone(f, t0, dur, type, vol, to) {
@@ -89,17 +89,17 @@ PILL_JS = r"""
   var root = null, panel = null, helpBox = null, musicRow = null, mTrack = null, mSub = null, mEq = null, mPP = null;
   var rows = [[], []], r = 1, c = 0, open = false, helpOn = false, leaving = false, music = null;
   var ITEMS = [
-    ['🏠', 'В главное меню', 'Закрыть и вернуться в GameMaster', 'home'],
-    ['⏸', 'Свернуть', 'В GameMaster, сайт останется открытым', 'min'],
+    ['🏠', 'В главное меню', 'Закрыть и вернуться в Sofarium', 'home'],
+    ['⏸', 'Свернуть', 'В Sofarium, сайт останется открытым', 'min'],
     ['🎮', 'Управление', 'Какая кнопка что делает', 'help'],
     ['▶', 'Продолжить', 'Закрыть это меню', 'close']
   ];
   var HELP = yt ? [
-    ['✚ / стик', 'Выбор'], ['A', 'Открыть'], ['B', 'Назад · держать — в GameMaster'], ['RT', 'Это меню'],
+    ['✚ / стик', 'Выбор'], ['A', 'Открыть'], ['B', 'Назад · держать — в Sofarium'], ['RT', 'Это меню'],
     ['≡ Start', 'Пауза видео'], ['LB / RB', 'Трек Spotify назад / вперёд'], ['LB+RB+Start', 'Держать 1 с — это же меню'],
     ['Поиск', 'Клавиатура YouTube на экране']
   ] : [
-    ['✚ Крестовина', 'Выбор — голубая рамка'], ['A', 'Выбрать (это ЛКМ)'], ['B', 'Назад · держать — в GameMaster'],
+    ['✚ Крестовина', 'Выбор — голубая рамка'], ['A', 'Выбрать (это ЛКМ)'], ['B', 'Назад · держать — в Sofarium'],
     ['Левый стик', 'Курсор: A — ЛКМ, B — ПКМ'], ['Правый стик', 'Прокрутка'], ['RT', 'Это меню'],
     ['X', 'Назад'], ['≡ Start', 'Пауза видео · Y — весь экран'], ['LB / RB', 'Трек Spotify назад / вперёд'],
     ['A на поиске', 'Экранная клавиатура'], ['LB+RB+Start', 'Держать 1 с — это же меню']
@@ -115,7 +115,7 @@ PILL_JS = r"""
       'background:linear-gradient(180deg,rgba(2,4,10,.1) 0%,rgba(2,4,10,.5) 50%,rgba(2,4,10,.93) 100%)');
     panel = E('div', 'position:absolute;left:50%;bottom:2.5vh;transform:translate(-50%,30px);transition:transform .22s cubic-bezier(.2,.8,.2,1.1);' +
       'display:flex;flex-direction:column;align-items:center;gap:14px;width:min(1100px,92vw)');
-    var brand = E('div', 'color:#1a9fff;font-weight:800;font-size:15px;letter-spacing:5px', 'GAMEMASTER');
+    var brand = E('div', 'color:#1a9fff;font-weight:800;font-size:15px;letter-spacing:5px', 'SOFARIUM');
 
     // ---- музыка (Spotify): что играет + ⏮ ⏯ ⏭
     musicRow = E('div', 'display:none;align-items:center;gap:14px;width:100%;padding:12px 14px 12px 18px;border-radius:22px;' +
@@ -213,7 +213,7 @@ PILL_JS = r"""
     while (root.firstChild) root.removeChild(root.firstChild);
     root.style.background = '#05080f'; root.style.display = 'flex'; root.style.opacity = '1';
     root.style.alignItems = 'center'; root.style.justifyContent = 'center'; root.style.flexDirection = 'column'; root.style.gap = '22px';
-    root.appendChild(E('div', 'color:#1a9fff;font-weight:800;font-size:16px;letter-spacing:5px', 'GAMEMASTER'));
+    root.appendChild(E('div', 'color:#1a9fff;font-weight:800;font-size:16px;letter-spacing:5px', 'SOFARIUM'));
     root.appendChild(E('div', 'color:#f2f6ff;font-weight:800;font-size:44px', kind === 'min' ? 'Сворачиваю…' : 'Возвращаюсь в меню…'));
     setTimeout(function () { bind(kind === 'min' ? 'minimize' : 'menu'); }, 220);
     if (kind === 'min') setTimeout(function () {   // сайт остался открытым — убираем заставку к возвращению
@@ -475,7 +475,7 @@ class CouchBrowser:
                 await self.call("Target.activateTarget", {"targetId": t["targetId"]})
                 print(f"[CouchBrowser] {key} уже открыт — вывожу вперёд")
                 return True
-        # Плавно: окно сразу на весь экран и сразу с тёмной заставкой GameMaster (а не белое about:blank),
+        # Плавно: окно сразу на весь экран и сразу с тёмной заставкой Sofarium (а не белое about:blank),
         # сайт грузится под заставкой — без белых вспышек, рамок окна и мелькания рабочего стола
         loading = f"http://localhost:5050/loading?s={quote(key)}"
         res = await self.call("Target.createTarget", {"url": loading, "newWindow": True, "windowState": "fullscreen"})
@@ -530,7 +530,7 @@ class CouchBrowser:
                 if t.get("type") == "page" and "5050/couch" not in t.get("url", "")]
 
     async def go_home(self, target_id=None) -> int:
-        """Закрыть окно сайта (или все сайты, если target_id не задан) и вернуть экран GameMaster."""
+        """Закрыть окно сайта (или все сайты, если target_id не задан) и вернуть экран Sofarium."""
         targets = [target_id] if target_id else [t["targetId"] for t in await self.site_targets()]
         # Сначала диван — вперёд (он накрывает сайт), потом закрываем сайт: так между ними
         # не мелькает рабочий стол или другие окна
@@ -579,7 +579,7 @@ class CouchBrowser:
             await asyncio.get_running_loop().run_in_executor(None, self.on_home)
 
     async def toggle_menu(self, fg_title: str = "") -> bool:
-        """RT на геймпаде: открыть/закрыть меню GameMaster на сайте, который сейчас на экране."""
+        """RT на геймпаде: открыть/закрыть меню Sofarium на сайте, который сейчас на экране."""
         if not await self.connect():
             return False
         res = await self.call("Target.getTargets")

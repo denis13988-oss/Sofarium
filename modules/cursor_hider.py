@@ -3,9 +3,9 @@
 
 Как: временно подменяем стандартные курсоры Windows прозрачной картинкой (SetSystemCursor).
 Ничего не сохраняется в настройках — вернуть обычные курсоры можно в любой момент
-(SystemParametersInfo SPI_SETCURSORS), и GameMaster делает это:
+(SystemParametersInfo SPI_SETCURSORS), и Sofarium делает это:
   • как только мышь двигается (с телефона или настоящая);
-  • при старте и при выходе GameMaster (на случай, если он упал с невидимым курсором).
+  • при старте и при выходе Sofarium (на случай, если он упал с невидимым курсором).
 """
 import atexit
 import ctypes
@@ -55,7 +55,7 @@ def show():
 
 
 def force_restore():
-    """Вернуть обычные курсоры безусловно (старт/выход GameMaster)."""
+    """Вернуть обычные курсоры безусловно (старт/выход Sofarium)."""
     global _hidden
     with _lock:
         user32.SystemParametersInfoW(SPI_SETCURSORS, 0, None, 0)
@@ -69,7 +69,7 @@ def is_hidden() -> bool:
 atexit.register(force_restore)
 
 
-# ---------- «ожидаемые» перемещения курсора самим GameMaster (парковка у края) не считаются движением мыши
+# ---------- «ожидаемые» перемещения курсора самим Sofarium (парковка у края) не считаются движением мыши
 _expected = {"pos": None, "until": 0.0}
 
 

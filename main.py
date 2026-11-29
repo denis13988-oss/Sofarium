@@ -106,7 +106,7 @@ def ensure_pin(config: dict) -> str:
     # короткий PIN (раньше был из 4 цифр) меняем на 6 цифр; список знакомых телефонов чистим — тогда при
     # подключении телефона новый PIN сам покажется на мониторе
     if old:
-        print("[Main] PIN был короче 6 цифр — создан новый (экран GameMaster: ⚙ Настройки → Телефон).")
+        print("[Main] PIN был короче 6 цифр — создан новый (экран Sofarium: ⚙ Настройки → Телефон).")
         appconfig.update(trusted_phones=[])
     pin = f"{secrets.randbelow(1_000_000):06d}"     # 6 цифр, из криптографического генератора
     config["remote_pin"] = pin
@@ -140,12 +140,12 @@ def main():
     import ctypes
     _mutex = ctypes.windll.kernel32.CreateMutexW(None, False, "Local\\GameMasterServer")
     if ctypes.windll.kernel32.GetLastError() == 183:      # ERROR_ALREADY_EXISTS
-        print("[Main] GameMaster уже запущен — второй экземпляр не нужен, выхожу.")
+        print("[Main] Sofarium уже запущен — второй экземпляр не нужен, выхожу.")
         return
     main._mutex = _mutex                                   # держим ссылку до конца работы
 
     print("=" * 50)
-    print("      GAMEMASTER — PC TO CONSOLE EDITION        ")
+    print("      SOFARIUM — PC TO CONSOLE EDITION        ")
     print("=" * 50)
 
     # 1. Защита от залипания мыши и блокировки панели задач Windows
@@ -244,9 +244,12 @@ def main():
     from modules.auto_hdr import AUTO as _auto_hdr
     _auto_hdr.start()
 
-    # «Всё для игры»: игра запущена через GameMaster — остальные программы на паузе и отдают ей память (⚙ дивана)
+    # «Всё для игры»: игра запущена через Sofarium — остальные программы на паузе и отдают ей память (⚙ дивана)
     from modules.game_focus import FOCUS as _game_focus
     _game_focus.start()
+
+    from modules import renamed
+    renamed.run()
 
     # Автообновление через GitHub (работает только в установленной версии; папку разработки не трогает)
     from modules.updater import Updater
@@ -274,11 +277,11 @@ def main():
     gamepad_mouse.GamepadMouse(on_wake=on_gamepad_wake).start()
 
     ip = get_local_ip()
-    print(f"[Main] GameMaster {VERSION} запущен для пользователя: {user_name}")
+    print(f"[Main] Sofarium {VERSION} запущен для пользователя: {user_name}")
     print(f"[Main] Локальный адрес (ПК):       http://localhost:5050")
     print(f"[Main] Адрес для телефона (Wi-Fi): http://{ip}:5050")
     print(f"[Main] Скачать APK на телефон:     http://{ip}:5050/download/gamemaster.apk")
-    print(f"[Main] PIN для телефона:           {'на экране GameMaster: ⚙ Настройки → Телефон' if pin else '(отключён)'}")
+    print(f"[Main] PIN для телефона:           {'на экране Sofarium: ⚙ Настройки → Телефон' if pin else '(отключён)'}")
     print(f"[Main] Функции: Диван, звук на телефон, живая клавиатура, тачпад, ТВ, YouTube, Steam.")
     print("=" * 50)
 

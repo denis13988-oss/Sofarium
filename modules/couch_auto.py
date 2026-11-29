@@ -1,6 +1,6 @@
 """
 Диванный экран открывается сам:
-  • при включении компьютера (когда GameMaster стартует после входа в Windows);
+  • при включении компьютера (когда Sofarium стартует после входа в Windows);
   • после выхода из сна (как только экран разблокирован);
   • когда включаешь геймпад или жмёшь на нём кнопку после долгого простоя —
     монитор просыпается, и сразу открывается диванный экран.
@@ -33,10 +33,10 @@ DEFAULTS = {"couch_autostart": True, "couch_scale": "auto", "doze_sleep_minutes"
             "couch_pad": "", "couch_binds": {}, "couch_guide_seen": False,
             # фон главного экрана: "" — как раньше (фото плиток), иначе файл из web/wallpapers
             "couch_wallpaper": "",
-            # геймпад как мышь вне GameMaster (браузер, лаунчеры) — по умолчанию выкл (мешал автодоводке в играх);
+            # геймпад как мышь вне Sofarium (браузер, лаунчеры) — по умолчанию выкл (мешал автодоводке в играх);
             # «мышь не сбивает геймпад в играх» — случайные движения мыши не доходят до игры, пока играешь с геймпада
             "gamepad_as_mouse": False, "mouse_guard": True,
-            # «всё для игры»: пока идёт игра, запущенная через GameMaster, остальные программы на паузе (modules/game_focus.py)
+            # «всё для игры»: пока идёт игра, запущенная через Sofarium, остальные программы на паузе (modules/game_focus.py)
             "couch_game_focus": False,
             # открывать экран сам при включении ПК (couch_autostart — общий: ещё после сна и когда берёшь геймпад).
             # По умолчанию выключено: на чужом компьютере экран во весь монитор при каждом включении — сюрприз.
@@ -63,7 +63,7 @@ def load_binds() -> dict:
 
 
 def resolve_scale(value=None) -> int:
-    """Масштаб Windows на время, пока открыт экран GameMaster. value=None — взять из настроек.
+    """Масштаб Windows на время, пока открыт экран Sofarium. value=None — взять из настроек.
     "auto": экран рассчитан на картинку высотой ~720 точек (как у консолей на телевизоре):
     Full HD → 150 %, 2K → 200 %, 4K → 300 %. 0 — масштаб не трогать."""
     if value is None:
@@ -82,7 +82,7 @@ def resolve_scale(value=None) -> int:
         return max(0, int(value))
     except (TypeError, ValueError):
         return 0
-THEMES = ("classic", "xbox", "ps5", "ps4", "ps")   # ps — «PlayStation, всё на виду» (одноэкранный)   # оформление диванного экрана: GameMaster / в стиле Xbox / в стиле PlayStation
+THEMES = ("classic", "xbox", "ps5", "ps4", "ps")   # ps — «PlayStation, всё на виду» (одноэкранный)   # оформление диванного экрана: Sofarium / в стиле Xbox / в стиле PlayStation
 
 user32 = ctypes.WinDLL("user32")
 kernel32 = ctypes.WinDLL("kernel32")
@@ -216,7 +216,7 @@ class CouchAuto:
         """
         Пока открыт диван — компьютер не засыпает сам по таймеру (из настоящего сна геймпад не будит).
         Монитор при этом может гаснуть как обычно — его разбудит кнопка Home на геймпаде.
-        Это не настройка Windows: запрет действует, только пока работает GameMaster и открыт диван.
+        Это не настройка Windows: запрет действует, только пока работает Sofarium и открыт диван.
         """
         ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
         kernel32.SetThreadExecutionState.argtypes = (wintypes.DWORD,)
@@ -300,8 +300,8 @@ class CouchAuto:
         threading.Thread(target=self._open_when_ready, args=(reason,), daemon=True).start()
 
     def _loop(self):
-        # 1) Включение компьютера: GameMaster стартует после входа в Windows.
-        #    Только если ПК включён недавно — иначе экран выскакивал бы при каждом перезапуске GameMaster.
+        # 1) Включение компьютера: Sofarium стартует после входа в Windows.
+        #    Только если ПК включён недавно — иначе экран выскакивал бы при каждом перезапуске Sofarium.
         kernel32.GetTickCount64.restype = ctypes.c_uint64
         uptime = kernel32.GetTickCount64() / 1000.0
         if uptime < 600 or _session_age() < 600:

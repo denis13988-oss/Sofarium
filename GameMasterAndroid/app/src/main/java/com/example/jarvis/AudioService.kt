@@ -125,7 +125,7 @@ class AudioService : Service() {
                     startForegroundNow(h)
                 } catch (e: Exception) {
                     // Android 12+ не даёт запустить звук, пока приложение не на экране
-                    lastError = Lang.t("Открой GameMaster на телефоне, чтобы включить звук", "Open GameMaster on the phone to turn the sound on", "Відкрий GameMaster на телефоні, щоб увімкнути звук")
+                    lastError = Lang.t("Открой Sofarium на телефоне, чтобы включить звук", "Open Sofarium on the phone to turn the sound on", "Відкрий Sofarium на телефоні, щоб увімкнути звук")
                     state = "error"
                     stopSelf()
                     return START_NOT_STICKY
@@ -163,7 +163,7 @@ class AudioService : Service() {
             .setAction(ACTION_STOP), piFlags)
         val notif: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_silent_mode_off)
-            .setContentTitle(Lang.t("GameMaster: звук с ПК", "GameMaster: PC sound", "GameMaster: звук з ПК"))
+            .setContentTitle(Lang.t("Sofarium: звук с ПК", "Sofarium: PC sound", "Sofarium: звук з ПК"))
             .setContentText(Lang.t("Телефон работает как колонки", "The phone works as speakers", "Телефон працює як колонки") + " ($h)")
             .setOngoing(true)
             .setContentIntent(openApp)

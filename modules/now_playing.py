@@ -100,7 +100,7 @@ def _steam_stats(appid: str) -> dict:
 
 
 def current(max_age: float = 3.0):
-    """Что сейчас запущено — для экрана GameMaster (с кэшем на пару секунд)."""
+    """Что сейчас запущено — для экрана Sofarium (с кэшем на пару секунд)."""
     if time.time() - _cache["at"] < max_age:
         return _cache["game"]
     g = None

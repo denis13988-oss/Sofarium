@@ -1,7 +1,7 @@
 """Процесс-фильтр мыши для «мышь не сбивает геймпад в играх» (запускает modules/mouse_guard.py).
 Ничего не делает, кроме перехвата мыши: байт в общей памяти «GameMasterMouseGuard» = 1 → движения и колёсико
 физической мыши в игру не пропускаем; клик или заметное движение — мышь сразу работает 20 с.
-Сам завершается, когда закрывается сервер GameMaster (pid в аргументе)."""
+Сам завершается, когда закрывается сервер Sofarium (pid в аргументе)."""
 import ctypes
 import mmap
 import sys
@@ -91,7 +91,7 @@ def parent_watch(pid):
         import os
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         from modules import game_focus
-        game_focus.thaw_from_state("сервер GameMaster остановлен")
+        game_focus.thaw_from_state("сервер Sofarium остановлен")
     except Exception:
         pass
     kernel32.ExitProcess(0)

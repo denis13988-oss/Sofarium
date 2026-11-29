@@ -1,6 +1,6 @@
-"""Сборка GameMaster для других людей.
+"""Сборка Sofarium для других людей.
 
-    python tools\\build_release.py              — папка dist\\GameMaster + GameMaster-<версия>-Setup.exe + zip
+    python tools\\build_release.py              — папка dist\\Sofarium + Sofarium-<версия>-Setup.exe + zip
     python tools\\build_release.py --no-setup   — только папка (для проверки)
 
 В сборку попадает только то, что в белом списке ниже. Личное (config.json с PIN, логи, свои аватарки и обои, backups,
@@ -299,7 +299,7 @@ def build_setup():
         '@echo off\r\nset "PS=%WINDIR%\\Sysnative\\WindowsPowerShell\\v1.0\\powershell.exe"\r\n'
         'if not exist "%PS%" set "PS=%WINDIR%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"\r\n'
         '"%PS%" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%~dp0install.ps1"\r\n')
-    exe = os.path.join(DIST, f"GameMaster-{ver}-Setup.exe")
+    exe = os.path.join(DIST, f"Sofarium-{ver}-Setup.exe")
     if os.path.exists(exe):
         os.remove(exe)
     sed = os.path.join(work, "setup.sed")
@@ -319,7 +319,7 @@ InstallPrompt=
 DisplayLicense=
 FinishMessage=
 TargetName={exe}
-FriendlyName=GameMaster {ver}
+FriendlyName=Sofarium {ver}
 AppLaunched=cmd /c install.cmd
 PostInstallCmd=<None>
 AdminQuietInstCmd=
@@ -345,7 +345,7 @@ payload.zip=
     shutil.copy2(os.path.join(work, "install.ps1"), port)
     open(os.path.join(port, "Установить.cmd"), "w", encoding="cp866", newline="").write(
         '@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%~dp0install.ps1"\r\n')
-    z = os.path.join(DIST, f"GameMaster-{ver}-PC.zip")
+    z = os.path.join(DIST, f"Sofarium-{ver}-PC.zip")
     mb = make_zip(port, z)
     log(f"  {os.path.basename(z)}: {mb:.0f} МБ")
     shutil.rmtree(port, ignore_errors=True)
@@ -357,7 +357,7 @@ def main():
     if os.path.isdir(APP):
         shutil.rmtree(APP)
     os.makedirs(APP)
-    log(f"GameMaster {version()} → {APP}")
+    log(f"Sofarium {version()} → {APP}")
     build_runtime()
     build_app()
     rel = write_release()

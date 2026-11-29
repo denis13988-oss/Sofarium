@@ -1,8 +1,4 @@
 {
-"GameMaster — Диван": [
-"GameMaster — Couch",
-"GameMaster — Диван"
-],
 "Профиль: аватар и ник": [
 "Profile: avatar and nickname",
 "Профіль: аватар і нік"
@@ -215,9 +211,9 @@
 "🧩 Edit",
 "🧩 Змінити"
 ],
-"Открывать GameMaster сам": [
-"Open GameMaster automatically",
-"Відкривати GameMaster автоматично"
+"Открывать Sofarium сам": [
+"Open Sofarium automatically",
+"Відкривати Sofarium автоматично"
 ],
 "выключи «при включении ПК», если сел работать": [
 "turn off “When the PC starts” if you sat down to work",
@@ -407,9 +403,9 @@
 "⏻ Shut down",
 "⏻ Вимкнення"
 ],
-"🚪 Выйти из GameMaster": [
-"🚪 Exit GameMaster",
-"🚪 Вийти з GameMaster"
+"🚪 Выйти из Sofarium": [
+"🚪 Exit Sofarium",
+"🚪 Вийти з Sofarium"
 ],
 "Start или": [
 "Start or",
@@ -467,9 +463,9 @@
 "🎮 Controls",
 "🎮 Керування"
 ],
-"GameMaster (это меню)": [
-"GameMaster (this menu)",
-"GameMaster (це меню)"
+"Sofarium (это меню)": [
+"Sofarium (this menu)",
+"Sofarium (це меню)"
 ],
 "✚ / стик": [
 "✚ / stick",
@@ -539,9 +535,9 @@
 "hold",
 "тримати"
 ],
-"— в GameMaster": [
-"— to GameMaster",
-"— у GameMaster"
+"— в Sofarium": [
+"— to Sofarium",
+"— у Sofarium"
 ],
 "Левый стик": [
 "Left stick",
@@ -611,9 +607,9 @@
 "the game's / Steam / Xbox own controls",
 "керування самої гри / Steam / Xbox"
 ],
-"держать 1 с — мини-экран: в игру, GameMaster, музыка, закрыть игру": [
-"hold 1 s — mini screen: to game, GameMaster, music, close game",
-"тримати 1 с — мініекран: у гру, GameMaster, музика, закрити гру"
+"держать 1 с — мини-экран: в игру, Sofarium, музыка, закрыть игру": [
+"hold 1 s — mini screen: to game, Sofarium, music, close game",
+"тримати 1 с — мініекран: у гру, Sofarium, музика, закрити гру"
 ],
 "Лаунчер игры": [
 "Game launcher",
@@ -651,9 +647,9 @@
 "back to game",
 "повернутися в гру"
 ],
-"Нет связи с GameMaster — переподключаюсь...": [
-"No connection to GameMaster — reconnecting...",
-"Немає зв'язку з GameMaster — перепідключаюся..."
+"Нет связи с Sofarium — переподключаюсь...": [
+"No connection to Sofarium — reconnecting...",
+"Немає зв'язку з Sofarium — перепідключаюся..."
 ],
 "Включён": [
 "On",
@@ -671,9 +667,9 @@
 "Keyboard and mouse",
 "Клавіатура й миша"
 ],
-"Стиль включён, но не сохранился — нет связи с GameMaster": [
-"Style applied but not saved — no connection to GameMaster",
-"Стиль увімкнено, але не збережено — немає зв'язку з GameMaster"
+"Стиль включён, но не сохранился — нет связи с Sofarium": [
+"Style applied but not saved — no connection to Sofarium",
+"Стиль увімкнено, але не збережено — немає зв'язку з Sofarium"
 ],
 "Как у стиля": [
 "Style default",
@@ -715,9 +711,9 @@
 "White",
 "Білий"
 ],
-"Цвет включён, но не сохранился — нет связи с GameMaster": [
-"Color applied but not saved — no connection to GameMaster",
-"Колір увімкнено, але не збережено — немає зв'язку з GameMaster"
+"Цвет включён, но не сохранился — нет связи с Sofarium": [
+"Color applied but not saved — no connection to Sofarium",
+"Колір увімкнено, але не збережено — немає зв'язку з Sofarium"
 ],
 "Монитор без HDR": [
 "Monitor without HDR",
@@ -755,9 +751,9 @@
 "HDR is off",
 "HDR вимкнено"
 ],
-"Нет связи с GameMaster": [
-"No connection to GameMaster",
-"Немає зв'язку з GameMaster"
+"Нет связи с Sofarium": [
+"No connection to Sofarium",
+"Немає зв'язку з Sofarium"
 ],
 "Монитор не поддерживает HDR": [
 "Monitor doesn't support HDR",
@@ -771,9 +767,9 @@
 "HDR in games is off",
 "HDR в іграх вимкнено"
 ],
-"Не сохранилось — нет связи с GameMaster": [
-"Not saved — no connection to GameMaster",
-"Не збережено — немає зв'язку з GameMaster"
+"Не сохранилось — нет связи с Sofarium": [
+"Not saved — no connection to Sofarium",
+"Не збережено — немає зв'язку з Sofarium"
 ],
 "нет данных": [
 "no data",
@@ -799,13 +795,13 @@
 "Phones connected now:",
 "Зараз під'єднано телефонів:"
 ],
-"Если телефон не находит компьютер — проверь, что Windows разрешила GameMaster доступ в сеть (брандмауэр).": [
-"If the phone can't find the PC, check that Windows allows GameMaster network access (firewall).",
-"Якщо телефон не знаходить комп'ютер — перевір, чи дозволила Windows GameMaster доступ до мережі (брандмауер)."
+"Если телефон не находит компьютер — проверь, что Windows разрешила Sofarium доступ в сеть (брандмауэр).": [
+"If the phone can't find the PC, check that Windows allows Sofarium network access (firewall).",
+"Якщо телефон не знаходить комп'ютер — перевір, чи дозволила Windows Sofarium доступ до мережі (брандмауер)."
 ],
-"Не удалось узнать адрес — нет связи с GameMaster.": [
-"Couldn't get the address — no connection to GameMaster.",
-"Не вдалося дізнатися адресу — немає зв'язку з GameMaster."
+"Не удалось узнать адрес — нет связи с Sofarium.": [
+"Couldn't get the address — no connection to Sofarium.",
+"Не вдалося дізнатися адресу — немає зв'язку з Sofarium."
 ],
 "Своя картинка": [
 "Your own image",
@@ -1243,17 +1239,17 @@
 "Power menu",
 "Меню живлення"
 ],
-"Сон, перезагрузка, выключение и выход из GameMaster — как на консоли.": [
-"Sleep, restart, shut down and exit GameMaster — just like on a console.",
-"Сон, перезавантаження, вимкнення й вихід із GameMaster — як на консолі."
+"Сон, перезагрузка, выключение и выход из Sofarium — как на консоли.": [
+"Sleep, restart, shut down and exit Sofarium — just like on a console.",
+"Сон, перезавантаження, вимкнення й вихід із Sofarium — як на консолі."
 ],
 "Меню поверх игры": [
 "In-game menu",
 "Меню поверх гри"
 ],
-"Прямо в игре зажми вместе и подержи секунду: вернуться в GameMaster, музыка, HDR, закрыть игру.": [
-"Hold them together for a second right in the game: return to GameMaster, music, HDR, close the game.",
-"Просто в грі затисни разом і потримай секунду: повернутися в GameMaster, музика, HDR, закрити гру."
+"Прямо в игре зажми вместе и подержи секунду: вернуться в Sofarium, музыка, HDR, закрыть игру.": [
+"Hold them together for a second right in the game: return to Sofarium, music, HDR, close the game.",
+"Просто в грі затисни разом і потримай секунду: повернутися в Sofarium, музика, HDR, закрити гру."
 ],
 "Музыка": [
 "Music",
@@ -1279,9 +1275,9 @@
 "looks like yours",
 "схоже, він у тебе"
 ],
-"Добро пожаловать в GameMaster": [
-"Welcome to GameMaster",
-"Ласкаво просимо до GameMaster"
+"Добро пожаловать в Sofarium": [
+"Welcome to Sofarium",
+"Ласкаво просимо до Sofarium"
 ],
 "Чем ты играешь?": [
 "What do you play with?",
@@ -1403,13 +1399,13 @@
 "Opens by itself when the PC starts",
 "Відкриється сам під час увімкнення ПК"
 ],
-"Геймпад больше не открывает GameMaster": [
-"The gamepad no longer opens GameMaster",
-"Геймпад більше не відкриває GameMaster"
+"Геймпад больше не открывает Sofarium": [
+"The gamepad no longer opens Sofarium",
+"Геймпад більше не відкриває Sofarium"
 ],
-"Взял геймпад — GameMaster откроется сам": [
-"Pick up the gamepad — GameMaster opens by itself",
-"Узяв геймпад — GameMaster відкриється сам"
+"Взял геймпад — Sofarium откроется сам": [
+"Pick up the gamepad — Sofarium opens by itself",
+"Узяв геймпад — Sofarium відкриється сам"
 ],
 "Мышь в играх — как обычно": [
 "Mouse in games — as usual",
@@ -1419,9 +1415,9 @@
 "While you play on a gamepad, stray mouse moves won't interfere",
 "Поки граєш на геймпаді, випадкові рухи миші не заважають грі"
 ],
-"Геймпад — только геймпад (кроме GameMaster)": [
-"The gamepad is just a gamepad (except in GameMaster)",
-"Геймпад — лише геймпад (крім GameMaster)"
+"Геймпад — только геймпад (кроме Sofarium)": [
+"The gamepad is just a gamepad (except in Sofarium)",
+"Геймпад — лише геймпад (крім Sofarium)"
 ],
 "В браузере и лаунчерах геймпад управляет мышью": [
 "In the browser and launchers, the gamepad moves the mouse",
@@ -1939,9 +1935,9 @@
 "Check these in order:",
 "Перевір по черзі:"
 ],
-"1. На ПК запущен GameMaster (ярлык на рабочем столе).": [
-"1. GameMaster is running on the PC (desktop shortcut).",
-"1. На ПК запущено GameMaster (ярлик на робочому столі)."
+"1. На ПК запущен Sofarium (ярлык на рабочем столе).": [
+"1. Sofarium is running on the PC (desktop shortcut).",
+"1. На ПК запущено Sofarium (ярлик на робочому столі)."
 ],
 "2. Телефон и ПК в": [
 "2. The phone and PC are on",
@@ -1955,13 +1951,13 @@
 "Wi-Fi network — not a guest one, and no VPN on the phone.",
 "мережі Wi-Fi — не в гостьовій і без VPN на телефоні."
 ],
-"3. Брандмауэр Windows: если при первом запуске было окно про «python» — нужно было нажать «Разрешить». Проще всего переустановить GameMaster и согласиться на вопрос про доступ из сети.": [
-"3. Windows Firewall: if a window about “python” popped up on first launch, you had to click “Allow”. The easiest fix is to reinstall GameMaster and say yes when asked about network access.",
-"3. Брандмауер Windows: якщо під час першого запуску було вікно про «python» — треба було натиснути «Дозволити». Найпростіше перевстановити GameMaster і погодитися на запит про доступ із мережі."
+"3. Брандмауэр Windows: если при первом запуске было окно про «python» — нужно было нажать «Разрешить». Проще всего переустановить Sofarium и согласиться на вопрос про доступ из сети.": [
+"3. Windows Firewall: if a window about “python” popped up on first launch, you had to click “Allow”. The easiest fix is to reinstall Sofarium and say yes when asked about network access.",
+"3. Брандмауер Windows: якщо під час першого запуску було вікно про «python» — треба було натиснути «Дозволити». Найпростіше перевстановити Sofarium і погодитися на запит про доступ із мережі."
 ],
-"4. Адрес можно ввести вручную: на ПК открой GameMaster → ⚙ Настройки → «Телефон» — там адрес и PIN.": [
-"4. You can enter the address by hand: on the PC open GameMaster → ⚙ Settings → “Phone” — the address and PIN are there.",
-"4. Адресу можна ввести вручну: на ПК відкрий GameMaster → ⚙ Налаштування → «Телефон» — там адреса і PIN."
+"4. Адрес можно ввести вручную: на ПК открой Sofarium → ⚙ Настройки → «Телефон» — там адрес и PIN.": [
+"4. You can enter the address by hand: on the PC open Sofarium → ⚙ Settings → “Phone” — the address and PIN are there.",
+"4. Адресу можна ввести вручну: на ПК відкрий Sofarium → ⚙ Налаштування → «Телефон» — там адреса і PIN."
 ],
 "5. Или подключи телефон кабелем (см. ниже).": [
 "5. Or connect the phone with a cable (see below).",
@@ -2199,9 +2195,9 @@
 "Wake-on-LAN, if the network card supports it",
 "Wake-on-LAN, якщо мережева карта вміє"
 ],
-"Команда GameMaster": [
-"GameMaster command",
-"Команда GameMaster"
+"Команда Sofarium": [
+"Sofarium command",
+"Команда Sofarium"
 ],
 "например: найди на ютубе лофи": [
 "e.g. find lofi on YouTube",
@@ -2239,9 +2235,9 @@
 "Too many wrong PINs — wait a minute",
 "Забагато неправильних PIN — зачекай хвилину"
 ],
-"Введите PIN: на ПК открой GameMaster → ⚙ Настройки → Телефон": [
-"Enter the PIN: on the PC open GameMaster → ⚙ Settings → Phone",
-"Введи PIN: на ПК відкрий GameMaster → ⚙ Налаштування → Телефон"
+"Введите PIN: на ПК открой Sofarium → ⚙ Настройки → Телефон": [
+"Enter the PIN: on the PC open Sofarium → ⚙ Settings → Phone",
+"Введи PIN: на ПК відкрий Sofarium → ⚙ Налаштування → Телефон"
 ],
 "Подключено по кабелю — звук и пульт идут через USB": [
 "Connected by cable — sound and remote go over USB",
@@ -2251,9 +2247,9 @@
 "Cable unplugged — using Wi-Fi",
 "Кабель від'єднано — працюю через Wi-Fi"
 ],
-"Нужен PIN: на ПК GameMaster → ⚙ → Телефон": [
-"PIN needed: on the PC, GameMaster → ⚙ → Phone",
-"Потрібен PIN: на ПК GameMaster → ⚙ → Телефон"
+"Нужен PIN: на ПК Sofarium → ⚙ → Телефон": [
+"PIN needed: on the PC, Sofarium → ⚙ → Phone",
+"Потрібен PIN: на ПК Sofarium → ⚙ → Телефон"
 ],
 "Найти ПК": [
 "Find PC",
@@ -2307,9 +2303,9 @@
 "Looking for the PC on the network...",
 "Шукаю комп'ютер у мережі..."
 ],
-"Компьютер с GameMaster не найден в этой сети Wi-Fi": [
-"No PC with GameMaster found on this Wi-Fi network",
-"Комп'ютер із GameMaster не знайдено в цій мережі Wi-Fi"
+"Компьютер с Sofarium не найден в этой сети Wi-Fi": [
+"No PC with Sofarium found on this Wi-Fi network",
+"Комп'ютер із Sofarium не знайдено в цій мережі Wi-Fi"
 ],
 "Нашлось несколько компьютеров — выбери:": [
 "Found several PCs — pick one:",
@@ -2339,9 +2335,9 @@
 "Too many wrong PINs — wait a minute and try again",
 "Забагато неправильних PIN — зачекай хвилину і спробуй ще раз"
 ],
-"PIN не подошёл. Он на ПК: GameMaster → ⚙ Настройки → Телефон": [
-"Wrong PIN. It's on the PC: GameMaster → ⚙ Settings → Phone",
-"PIN не підійшов. Він на ПК: GameMaster → ⚙ Налаштування → Телефон"
+"PIN не подошёл. Он на ПК: Sofarium → ⚙ Настройки → Телефон": [
+"Wrong PIN. It's on the PC: Sofarium → ⚙ Settings → Phone",
+"PIN не підійшов. Він на ПК: Sofarium → ⚙ Налаштування → Телефон"
 ],
 "Подключено:": [
 "Connected:",
@@ -2435,9 +2431,9 @@
 "off",
 "вимк."
 ],
-"Звук на телефон работает в приложении GameMaster для Android": [
-"Sound to phone works in the GameMaster app for Android",
-"Звук на телефон працює в застосунку GameMaster для Android"
+"Звук на телефон работает в приложении Sofarium для Android": [
+"Sound to phone works in the Sofarium app for Android",
+"Звук на телефон працює в застосунку Sofarium для Android"
 ],
 "Сначала найдите компьютер или подключите кабель": [
 "Find your PC or connect a cable first",
@@ -2447,9 +2443,9 @@
 "Couldn't turn on sound",
 "Не вдалося увімкнути звук"
 ],
-"Открой GameMaster на телефоне и нажми «Телефон» ещё раз": [
-"Open GameMaster on the phone and press “Phone” again",
-"Відкрий GameMaster на телефоні й натисни «Телефон» ще раз"
+"Открой Sofarium на телефоне и нажми «Телефон» ещё раз": [
+"Open Sofarium on the phone and press “Phone” again",
+"Відкрий Sofarium на телефоні й натисни «Телефон» ще раз"
 ],
 "в наушниках": [
 "in headphones",
@@ -2683,9 +2679,9 @@
 "📱 Sound to phone.",
 "📱 Звук на телефон."
 ],
-"GameMaster на телефоне": [
-"GameMaster on your phone",
-"GameMaster на телефоні"
+"Sofarium на телефоне": [
+"Sofarium on your phone",
+"Sofarium на телефоні"
 ],
 "Наушники не настроены.": [
 "Headphones aren't set up.",
@@ -2723,10 +2719,6 @@
 "→ to phone ¤ Hz stereo",
 "→ на телефон ¤ Гц стерео"
 ],
-"Jarvis — Диван": [
-"Jarvis — Диван",
-"Jarvis — Диван"
-],
 "Открываю диванный экран на мониторе.": [
 "Opening the couch screen on the monitor.",
 "Відкриваю екран для дивана на моніторі."
@@ -2759,17 +2751,17 @@
 "Main menu",
 "У головне меню"
 ],
-"Закрыть и вернуться в GameMaster": [
-"Close and go back to GameMaster",
-"Закрити й повернутися в GameMaster"
+"Закрыть и вернуться в Sofarium": [
+"Close and go back to Sofarium",
+"Закрити й повернутися в Sofarium"
 ],
 "Свернуть": [
 "Minimize",
 "Згорнути"
 ],
-"В GameMaster, сайт останется открытым": [
-"To GameMaster, the site stays open",
-"У GameMaster, сайт залишиться відкритим"
+"В Sofarium, сайт останется открытым": [
+"To Sofarium, the site stays open",
+"У Sofarium, сайт залишиться відкритим"
 ],
 "Какая кнопка что делает": [
 "What each button does",
@@ -2787,9 +2779,9 @@
 "Select",
 "Вибір"
 ],
-"Назад · держать — в GameMaster": [
-"Back · hold for GameMaster",
-"Назад · тримати — у GameMaster"
+"Назад · держать — в Sofarium": [
+"Back · hold for Sofarium",
+"Назад · тримати — у Sofarium"
 ],
 "Это меню": [
 "This menu",
@@ -2939,21 +2931,21 @@
 "Turning on the TV and launching Steam Big Picture, ¤.",
 "Вмикаю телевізор і запускаю Steam Big Picture, ¤."
 ],
-"Да, ¤. Я слышу вас отлично. Все системы GameMaster функционируют нормально.": [
-"Yes, ¤. I hear you loud and clear. All GameMaster systems are working normally.",
-"Так, ¤. Чую тебе чудово. Усі системи GameMaster працюють нормально."
+"Да, ¤. Я слышу вас отлично. Все системы Sofarium функционируют нормально.": [
+"Yes, ¤. I hear you loud and clear. All Sofarium systems are working normally.",
+"Так, ¤. Чую тебе чудово. Усі системи Sofarium працюють нормально."
 ],
-"Добрый день, ¤. GameMaster готов к работе.": [
-"Hello, ¤. GameMaster is ready.",
-"Добрий день, ¤. GameMaster готовий до роботи."
+"Добрый день, ¤. Sofarium готов к работе.": [
+"Hello, ¤. Sofarium is ready.",
+"Добрий день, ¤. Sofarium готовий до роботи."
 ],
-"Я GameMaster. Ваш персональный голосовой ассистент, ¤.": [
-"I'm GameMaster. Your personal voice assistant, ¤.",
-"Я GameMaster. Твій персональний голосовий асистент, ¤."
+"Я Sofarium. Ваш персональный голосовой ассистент, ¤.": [
+"I'm Sofarium. Your personal voice assistant, ¤.",
+"Я Sofarium. Твій персональний голосовий асистент, ¤."
 ],
-"Все системы GameMaster работают на максимум, ¤. Сбоев не обнаружено.": [
-"All GameMaster systems are at full power, ¤. No faults found.",
-"Усі системи GameMaster працюють на максимум, ¤. Збоїв не виявлено."
+"Все системы Sofarium работают на максимум, ¤. Сбоев не обнаружено.": [
+"All Sofarium systems are at full power, ¤. No faults found.",
+"Усі системи Sofarium працюють на максимум, ¤. Збоїв не виявлено."
 ],
 "Всегда к вашим услугам, ¤.": [
 "Always at your service, ¤.",
@@ -3063,13 +3055,13 @@
 "Opening ¤ video: “¤”, ¤.",
 "Відкриваю ¤ відео: «¤», ¤."
 ],
-"Телефон (¤) пытается подключиться к GameMaster. PIN-код: ¤ Введите его в приложении: вкладка «Настройки» → PIN. (PIN всегда можно посмотреть на экране GameMaster: ⚙ Настройки → Телефон.)": [
-"A phone (¤) is trying to connect to GameMaster. PIN code: ¤ Enter it in the app: the “Settings” tab → PIN. (You can always find the PIN on the GameMaster screen: ⚙ Settings → Phone.)",
-"Телефон (¤) намагається підключитися до GameMaster. PIN-код: ¤ Введи його в застосунку: вкладка «Налаштування» → PIN. (PIN завжди можна подивитися на екрані GameMaster: ⚙ Налаштування → Телефон.)"
+"Телефон (¤) пытается подключиться к Sofarium. PIN-код: ¤ Введите его в приложении: вкладка «Настройки» → PIN. (PIN всегда можно посмотреть на экране Sofarium: ⚙ Настройки → Телефон.)": [
+"A phone (¤) is trying to connect to Sofarium. PIN code: ¤ Enter it in the app: the “Settings” tab → PIN. (You can always find the PIN on the Sofarium screen: ⚙ Settings → Phone.)",
+"Телефон (¤) намагається підключитися до Sofarium. PIN-код: ¤ Введи його в застосунку: вкладка «Налаштування» → PIN. (PIN завжди можна подивитися на екрані Sofarium: ⚙ Налаштування → Телефон.)"
 ],
-"GameMaster используется": [
-"GameMaster is in use",
-"GameMaster використовується"
+"Sofarium используется": [
+"Sofarium is in use",
+"Sofarium використовується"
 ],
 "звук идёт на телефон": [
 "sound is playing on the phone",
@@ -3091,13 +3083,13 @@
 "Back to ¤",
 "Повертаю в ¤"
 ],
-"Закрыл сайты (¤) — ты в GameMaster.": [
-"Closed the sites (¤) — you're in GameMaster.",
-"Закрив сайти (¤) — ти в GameMaster."
+"Закрыл сайты (¤) — ты в Sofarium.": [
+"Closed the sites (¤) — you're in Sofarium.",
+"Закрив сайти (¤) — ти в Sofarium."
 ],
-"Ты в GameMaster.": [
-"You're in GameMaster.",
-"Ти в GameMaster."
+"Ты в Sofarium.": [
+"You're in Sofarium.",
+"Ти в Sofarium."
 ],
 "Открываю новость": [
 "Opening the news",
@@ -3115,13 +3107,13 @@
 "error ¤",
 "помилка ¤"
 ],
-"GameMaster — подключение телефона": [
-"GameMaster — phone connection",
-"GameMaster — підключення телефона"
+"Sofarium — подключение телефона": [
+"Sofarium — phone connection",
+"Sofarium — підключення телефона"
 ],
-"Нужен PIN-код: он на экране ПК (GameMaster → ⚙ Настройки → Телефон).": [
-"PIN code needed: it's on the PC screen (GameMaster → ⚙ Settings → Phone).",
-"Потрібен PIN-код: він на екрані ПК (GameMaster → ⚙ Налаштування → Телефон)."
+"Нужен PIN-код: он на экране ПК (Sofarium → ⚙ Настройки → Телефон).": [
+"PIN code needed: it's on the PC screen (Sofarium → ⚙ Settings → Phone).",
+"Потрібен PIN-код: він на екрані ПК (Sofarium → ⚙ Налаштування → Телефон)."
 ],
 "Громкость ПК: ¤%": [
 "PC volume: ¤%",
@@ -3203,9 +3195,9 @@
 "This news item has no link",
 "Ця новина не має посилання"
 ],
-"открыт экран GameMaster": [
-"GameMaster screen opened",
-"відкрито екран GameMaster"
+"открыт экран Sofarium": [
+"Sofarium screen opened",
+"відкрито екран Sofarium"
 ],
 "Удалить можно только свои картинки.": [
 "You can only delete your own pictures.",
@@ -3219,9 +3211,9 @@
 "📱 Phone sound is off.",
 "📱 Звук на телефоні вимкнено."
 ],
-"Открой GameMaster на телефоне и нажми 🎧.": [
-"Open GameMaster on your phone and tap 🎧.",
-"Відкрий GameMaster на телефоні й натисни 🎧."
+"Открой Sofarium на телефоне и нажми 🎧.": [
+"Open Sofarium on your phone and tap 🎧.",
+"Відкрий Sofarium на телефоні й натисни 🎧."
 ],
 "Клавиша не указана": [
 "No key specified",

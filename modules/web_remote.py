@@ -15,16 +15,16 @@ from modules import appconfig, audio_output, couch, display_scale, i18n, spotify
 from modules.pin_guard import PinGuard, from_home
 from modules.actions import clip, media, system, tv, windows, winput
 
-VERSION = "3.3"
-APK_VERSION = "4.3"      # версия приложения для телефона (versionName в build.gradle.kts): сборка сверяет
+VERSION = "3.4"
+APK_VERSION = "4.4"      # версия приложения для телефона (versionName в build.gradle.kts): сборка сверяет
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX_HTML_PATH = os.path.join(ROOT_DIR, "GameMasterAndroid", "app", "src", "main", "assets", "index.html")
 COUCH_HTML_PATH = os.path.join(ROOT_DIR, "web", "couch.html")
 DISCOVERY_PORT = 5052
 
 MANIFEST_JSON = {
-    "name": "GameMaster",
-    "short_name": "GameMaster",
+    "name": "Sofarium",
+    "short_name": "Sofarium",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#070b14",
@@ -217,13 +217,13 @@ def quick_ack(transport) -> bool:
 def show_pin_popup(pin: str, who: str):
     """Показывает PIN на мониторе ПК (окно само закроется через 20 секунд)."""
     text = {
-        "ru": f"Телефон ({who}) пытается подключиться к GameMaster.\n\nPIN-код:   {pin}\n\nВведи его в приложении: вкладка «Настройки» → PIN.\n"
-              f"(PIN всегда можно посмотреть на экране GameMaster: ⚙ Настройки → Телефон.)",
-        "uk": f"Телефон ({who}) намагається підключитися до GameMaster.\n\nPIN-код:   {pin}\n\nВведи його в застосунку: вкладка «Налаштування» → PIN.\n"
-              f"(PIN завжди можна подивитися на екрані GameMaster: ⚙ Налаштування → Телефон.)",
-        "en": f"A phone ({who}) is trying to connect to GameMaster.\n\nPIN code:   {pin}\n\nEnter it in the app: Settings tab → PIN.\n"
-              f"(You can always see the PIN on the GameMaster screen: ⚙ Settings → Phone.)"}[i18n.lang()]
-    title = {"ru": "GameMaster — подключение телефона", "uk": "GameMaster — підключення телефону", "en": "GameMaster — phone connection"}[i18n.lang()]
+        "ru": f"Телефон ({who}) пытается подключиться к Sofarium.\n\nPIN-код:   {pin}\n\nВведи его в приложении: вкладка «Настройки» → PIN.\n"
+              f"(PIN всегда можно посмотреть на экране Sofarium: ⚙ Настройки → Телефон.)",
+        "uk": f"Телефон ({who}) намагається підключитися до Sofarium.\n\nPIN-код:   {pin}\n\nВведи його в застосунку: вкладка «Налаштування» → PIN.\n"
+              f"(PIN завжди можна подивитися на екрані Sofarium: ⚙ Налаштування → Телефон.)",
+        "en": f"A phone ({who}) is trying to connect to Sofarium.\n\nPIN code:   {pin}\n\nEnter it in the app: Settings tab → PIN.\n"
+              f"(You can always see the PIN on the Sofarium screen: ⚙ Settings → Phone.)"}[i18n.lang()]
+    title = {"ru": "Sofarium — подключение телефона", "uk": "Sofarium — підключення телефону", "en": "Sofarium — phone connection"}[i18n.lang()]
     flags = 0x40 | 0x40000  # ICONINFO | TOPMOST — видно поверх окон, но фокус у игры не отбирает
 
     def run():
@@ -343,7 +343,7 @@ class WebRemoteServer:
         return origin is None or origin.lower() in ("null", "file://", "http://" + host)
 
     def _is_local(self, request) -> bool:
-        """Запрос с самого компьютера И от своих: экран GameMaster (страница с этого же адреса) или сам сервер.
+        """Запрос с самого компьютера И от своих: экран Sofarium (страница с этого же адреса) или сам сервер.
         Раньше хватало адреса 127.0.0.1 — но тогда ЛЮБАЯ веб-страница, открытая в браузере на этом ПК
         (в том числе реклама на сайтах с фильмами), могла без PIN слать сюда команды: печатать, запускать, выключать."""
         if request.remote not in ("127.0.0.1", "::1"):
@@ -449,7 +449,7 @@ class WebRemoteServer:
             print(f"[Auth] Телефон {ip} без PIN — показываю PIN на экране ПК.")
             show_pin_popup(self.pin, ip)
         return web.json_response({"ok": False, "auth": False,
-                                  "message": "Нужен PIN-код: он на экране ПК (GameMaster → ⚙ Настройки → Телефон)."},
+                                  "message": "Нужен PIN-код: он на экране ПК (Sofarium → ⚙ Настройки → Телефон)."},
                                  status=401)
 
     async def _body(self, request) -> dict:
@@ -602,7 +602,7 @@ class WebRemoteServer:
             with open(INDEX_HTML_PATH, "r", encoding="utf-8") as f:
                 html = f.read()
         except OSError:
-            html = "<h1>GameMaster</h1>"
+            html = "<h1>Sofarium</h1>"
         return web.Response(text=html, content_type="text/html", charset="utf-8")
 
     async def handle_i18n(self, request):
@@ -629,7 +629,7 @@ class WebRemoteServer:
         newest = max(existing, key=os.path.getmtime)
         return web.FileResponse(newest, headers={
             "Content-Type": "application/vnd.android.package-archive",
-            "Content-Disposition": 'attachment; filename="GameMaster.apk"',
+            "Content-Disposition": 'attachment; filename="Sofarium.apk"',
         })
 
     async def handle_status(self, request):
@@ -667,7 +667,7 @@ class WebRemoteServer:
     def update_busy(self) -> str:
         """Почему сейчас нельзя перезапускать сервер ради обновления ("" — можно)."""
         if self.remote_count or self.couch_sockets or couch.couch_window_exists():
-            return "GameMaster используется"
+            return "Sofarium используется"
         if self.audio and self.audio.has_clients():
             return "звук идёт на телефон"
         from modules import now_playing
@@ -961,7 +961,7 @@ class WebRemoteServer:
                 self._guard_xbox = getattr(self, "_guard_xbox", 0) + 1
                 if self._guard_xbox >= 3:   # ~1,5 с
                     self._guard_xbox = 0
-                    print("[Couch] Сторож: XBOX mode закрыт, впереди осталось окно Xbox — сворачиваю, возвращаю GameMaster")
+                    print("[Couch] Сторож: XBOX mode закрыт, впереди осталось окно Xbox — сворачиваю, возвращаю Sofarium")
                     windows.user32.ShowWindow(fg, 6)   # SW_MINIMIZE
                     time.sleep(0.3)
                     couch.recover_hidden_couch()
@@ -1002,7 +1002,7 @@ class WebRemoteServer:
             self._guard_blank += 1
             if self._guard_blank >= 16:   # ~8 с (сайт при открытии тоже секунду-две пустой)
                 self._guard_blank = 0
-                print("[Couch] Сторож: пустое окно сайта — закрываю, возвращаю GameMaster")
+                print("[Couch] Сторож: пустое окно сайта — закрываю, возвращаю Sofarium")
                 couch.go_home_from_site(fg)
             return
         self._guard_blank = 0
@@ -1114,7 +1114,7 @@ class WebRemoteServer:
 
     async def handle_game_overlay(self, request):
         """LB + RB + Start в игре: снимок экрана (игра «уходит в тень»), диван вперёд с панелью
-        «В игру · GameMaster · музыка · Закрыть игру»."""
+        «В игру · Sofarium · музыка · Закрыть игру»."""
         from modules import now_playing, game_launch
         game_launch.user_went_home()
         fg = windows.user32.GetForegroundWindow()
@@ -1259,7 +1259,7 @@ class WebRemoteServer:
         """Тёмная заставка, пока грузится YouTube или сайт (вместо белого пустого окна)."""
         names = {"youtube": ("YouTube", "#ff3b4f")}
         own = tiles.find_site(request.query.get("s", ""))
-        name, color = names.get(request.query.get("s", ""), ("GameMaster", "#1a9fff"))
+        name, color = names.get(request.query.get("s", ""), ("Sofarium", "#1a9fff"))
         if own:
             name, color = html_mod.escape(own["title"]), own["color"]
         html = f"""<!DOCTYPE html><html lang="{i18n.lang()}"><head><meta charset="utf-8"><title>{name}</title><style>
@@ -1271,7 +1271,7 @@ background:radial-gradient(ellipse 70% 60% at 50% 110%,{color}33 0%,transparent 
 .b{{font-size:clamp(12px,.9vw,16px);font-weight:800;letter-spacing:4px;color:#1a9fff}}
 .s{{width:54px;height:54px;border-radius:50%;border:5px solid rgba(255,255,255,.12);border-top-color:{color};animation:r .8s linear infinite}}
 @keyframes r{{to{{transform:rotate(360deg)}}}} @keyframes in{{from{{opacity:0;transform:translateY(12px)}}}}
-</style></head><body><div class="b">GAMEMASTER</div><div class="n">{name}</div><div class="s"></div></body></html>"""
+</style></head><body><div class="b">SOFARIUM</div><div class="n">{name}</div><div class="s"></div></body></html>"""
         return web.Response(text=html, content_type="text/html", charset="utf-8", headers={"Cache-Control": "no-store"})
 
     async def handle_couch_page(self, request):
@@ -1433,7 +1433,7 @@ background:radial-gradient(ellipse 70% 60% at 50% 110%,{color}33 0%,transparent 
                 func = (lambda query="", user_name="": (media.open_url_safely(own["url"]), f"Открываю {own['title']}.")[1]) if own else media.play_youtube_video
                 reply = await self._run(func, query="", user_name=self.user_name)
         elif tid == "spotify":
-            # десктопный Spotify на весь монитор поверх дивана; музыка играет и после возврата в GameMaster
+            # десктопный Spotify на весь монитор поверх дивана; музыка играет и после возврата в Sofarium
             reply = await self._run(spotify.open_fullscreen, couch.find_couch_window())
         elif tid == "exit":
             reply = await self._run(couch.close_couch_screen)
@@ -1467,13 +1467,13 @@ background:radial-gradient(ellipse 70% 60% at 50% 110%,{color}33 0%,transparent 
             couch.open_couch_screen()
 
     async def handle_couch_home(self, request):
-        """«⌂ В GameMaster»: закрыть все открытые сайты (YouTube и сайты) и показать диван."""
+        """«⌂ В Sofarium»: закрыть все открытые сайты (YouTube и сайты) и показать диван."""
         n = 0
         if await self.couch_browser.available():
             n = await self.couch_browser.go_home()
         else:
             await self._run(self._couch_focus_home)
-        msg = f"Закрыл сайты ({n}) — ты в GameMaster." if n else "Ты в GameMaster."
+        msg = f"Закрыл сайты ({n}) — ты в Sofarium." if n else "Ты в Sofarium."
         return self.ok(msg)
 
     async def handle_site_menu(self, request):
@@ -1553,9 +1553,9 @@ background:radial-gradient(ellipse 70% 60% at 50% 110%,{color}33 0%,transparent 
     async def handle_couch_screen_open(self, request):
         from modules import game_launch
         game_launch.user_went_home()   # «Диван» с телефона / ярлыка — сознательный уход из игры
-        try:   # ушёл из игры на экран GameMaster — программы продолжают работу, пока не вернётся в игру
+        try:   # ушёл из игры на экран Sofarium — программы продолжают работу, пока не вернётся в игру
             from modules.game_focus import FOCUS
-            await self._run(FOCUS.release, "открыт экран GameMaster")
+            await self._run(FOCUS.release, "открыт экран Sofarium")
         except Exception as e:
             print(f"[Couch] всё для игры: {e}")
         from modules import couch_auto
@@ -1859,7 +1859,7 @@ background:radial-gradient(ellipse 70% 60% at 50% 110%,{color}33 0%,transparent 
                 await self._phones_broadcast({"type": "cmd", "cmd": "audio_start"})
                 streaming = self.audio and self.audio.status().get("clients", 0) > 0
                 if not self.input_sockets and not streaming:
-                    msg += " Открой GameMaster на телефоне и нажми 🎧."
+                    msg += " Открой Sofarium на телефоне и нажми 🎧."
             else:
                 if self.audio:
                     self.audio.set_enabled(False)

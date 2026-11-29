@@ -89,7 +89,7 @@ _dbg_flag = {"at": 0.0, "on": False}
 
 
 def _debug_track():
-    """Отладка: кто отправляет ввод (включается файлом debug_input.flag в папке GameMaster)."""
+    """Отладка: кто отправляет ввод (включается файлом debug_input.flag в папке Sofarium)."""
     import os, traceback
     # наличие файла проверяем раз в 5 с, а не на каждое движение мыши (их сотни в секунду)
     now = time.time()

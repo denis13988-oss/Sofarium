@@ -263,7 +263,7 @@ def status(phone_streaming: bool, phone_mode_selected: bool) -> dict:
             {"id": "headphones", "label": "Наушники", "device": hp["name"] if hp else cfg["audio_headphones"],
              "available": bool(hp and hp["active"]), "hidden": not cfg["audio_headphones"],
              "hint": "" if hp and hp["active"] else "Не подключены"},
-            {"id": "phone", "label": "Телефон", "device": "GameMaster на телефоне", "available": True,
+            {"id": "phone", "label": "Телефон", "device": "Sofarium на телефоне", "available": True,
              "streaming": phone_streaming, "hint": ""},
             {"id": "speakers", "label": "Компьютер" if sp_generic else "Колонки",
              "device": cur if sp_generic else (sp["name"] if sp else ""),

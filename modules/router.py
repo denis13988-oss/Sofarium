@@ -18,7 +18,7 @@ class CommandRouter:
         # Очищаем только грубые паразиты и междометия, сохраняя указательные местоимения (это, то) и предлоги (на, в, с)
         t_clean = re.sub(r"\b(?:блять|бля|плесть|ебать|нахуй|сука|блин|пожалуйста|быстро|ну|же)\b", " ", t_clean)
         t_clean = re.sub(r"\s+", " ", t_clean).strip()
-        # Очищаем имена активации в начале команды (HAL 9000, Хал, Хэл, Хелл, GameMaster, Эй Хэл)
+        # Очищаем имена активации в начале команды (HAL 9000, Хал, Хэл, Хелл, Sofarium, Эй Хэл)
         t_clean = re.sub(r"^(?:эй\s+|хей\s+)?(?:хал\s*9000|хэл\s*9000|hal\s*9000|холл|хол|хало|хала|хал|хэл|хелл|хэлл|hal|hell|hall|геймастер|царвис|зарвис|жарвис|дарвис|джарни|чарвис)\s+", "", t_clean)
         t_clean = re.sub(r"^(?:эй|хей|хал|хэл|хелл|холл|хол|hal|геймастер)\s+", "", t_clean)
         t_clean = re.sub(r"\s+", " ", t_clean).strip()
@@ -234,16 +234,16 @@ class CommandRouter:
 
         # 26. ДИАЛОГ / СТАТУС В СТИЛЕ ГОЛОСОВОГО АССИСТЕНТА
         if any(w in t_clean for w in ["слышь", "слышишь", "слышно", "ты меня слышь", "ты меня слышишь", "ты тут", "меня слышно", "can you hear me"]):
-            return True, f"Да, {self.user_name}. Я слышу вас отлично. Все системы GameMaster функционируют нормально."
+            return True, f"Да, {self.user_name}. Я слышу вас отлично. Все системы Sofarium функционируют нормально."
 
         if any(w in t_clean for w in ["привет", "здравствуй", "добрый день", "добрый вечер", "hello", "hi"]):
-            return True, f"Добрый день, {self.user_name}. GameMaster готов к работе."
+            return True, f"Добрый день, {self.user_name}. Sofarium готов к работе."
 
         if any(w in t_clean for w in ["кто ты", "ты кто", "как тебя зовут", "who are you"]):
-            return True, f"Я GameMaster. Ваш персональный голосовой ассистент, {self.user_name}."
+            return True, f"Я Sofarium. Ваш персональный голосовой ассистент, {self.user_name}."
 
         if any(w in t_clean for w in ["как дела", "как жизнь", "как ты", "статус", "how are you"]):
-            return True, f"Все системы GameMaster работают на максимум, {self.user_name}. Сбоев не обнаружено."
+            return True, f"Все системы Sofarium работают на максимум, {self.user_name}. Сбоев не обнаружено."
 
         if any(w in t_clean for w in ["спасибо", "благодарю", "молодец", "thank you", "thanks"]):
             return True, f"Всегда к вашим услугам, {self.user_name}."

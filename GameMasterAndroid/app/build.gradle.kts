@@ -9,8 +9,8 @@ android {
         applicationId = "com.example.jarvis"
         minSdk = 24
         targetSdk = 36
-        versionCode = 23
-        versionName = "4.3"
+        versionCode = 24
+        versionName = "4.4"
     }
 
     // Ключ подписи — копия прежнего отладочного (release_key, вне сборки): новая версия ставится поверх старых без удаления

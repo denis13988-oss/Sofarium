@@ -1,22 +1,22 @@
-﻿# GameMaster: разовая настройка автоприоритета фильма для Xbox (версия 2).
+﻿# Sofarium: разовая настройка автоприоритета фильма для Xbox (версия 2).
 # Запускать через setup_xbox_limit.cmd (он сам попросит права администратора). Повторный запуск безопасен.
 #
 # Зачем: игры Xbox качает служба Gaming Services (gamingservicesnet.exe) мимо «Оптимизации доставки»,
 # и её скорость обычной программе не ограничить. Поэтому:
-#  1. Кладёт скрипт в C:\Program Files\GameMaster\xbox_limit.ps1 (туда без админа писать нельзя —
+#  1. Кладёт скрипт в C:\Program Files\Sofarium\xbox_limit.ps1 (туда без админа писать нельзя —
 #     подменить его никто не сможет).
-#  2. Создаёт задачу планировщика «GameMaster XboxLimit» (от SYSTEM). Она читает команду из
-#     xbox_limit.txt в папке GameMaster:
+#  2. Создаёт задачу планировщика «Sofarium XboxLimit» (от SYSTEM). Она читает команду из
+#     xbox_limit.txt в папке Sofarium:
 #       off        — всё как обычно;
 #       suspend    — загрузчики Xbox (gamingservicesnet + gamingservices) и EA (EABackgroundService)
 #                    на «стоп-кадр», пока фильм набирает запас;
 #       duty N     — притормозить: N% времени на паузе (N = 10…90);
 #       qos K      — сетевое ограничение Windows QoS для загрузчика Xbox (K Кбит/с, проверка способа);
 #       dl M       — лимит «Оптимизации доставки» M Мбит/с (на игры Xbox не действует, оставлен для обновлений).
-#     Пауза держится, только пока GameMaster каждые несколько секунд подтверждает команду: если сервер
+#     Пауза держится, только пока Sofarium каждые несколько секунд подтверждает команду: если сервер
 #     упал или ПК уснул — через 20 с загрузчик отпускается сам (и в любом случае не дольше 15 минут подряд).
-#  3. Разрешает твоей учётке запускать эту задачу — так GameMaster включает это без окна UAC.
-# Удалить: Unregister-ScheduledTask -TaskName 'GameMaster XboxLimit'; Remove-Item 'C:\Program Files\GameMaster' -Recurse
+#  3. Разрешает твоей учётке запускать эту задачу — так Sofarium включает это без окна UAC.
+# Удалить: Unregister-ScheduledTask -TaskName 'Sofarium XboxLimit'; Remove-Item 'C:\Program Files\Sofarium' -Recurse
 param([Parameter(Mandatory = $true)][string]$UserSid)
 $ErrorActionPreference = 'Stop'
 try {
@@ -60,9 +60,9 @@ function Resume-Dl {
     $script:susp = $false
 }
 function Set-Qos($kbps) {
-    try { Remove-NetQosPolicy -Name 'GameMaster Xbox' -PolicyStore ActiveStore -Confirm:$false -ErrorAction SilentlyContinue } catch {}
+    try { Remove-NetQosPolicy -Name 'Sofarium Xbox' -PolicyStore ActiveStore -Confirm:$false -ErrorAction SilentlyContinue } catch {}
     if ($kbps -gt 0) {
-        try { New-NetQosPolicy -Name 'GameMaster Xbox' -AppPathNameMatchCondition 'gamingservicesnet.exe' -ThrottleRateActionBitsPerSecond ([uint64]$kbps * 1000) -PolicyStore ActiveStore | Out-Null }
+        try { New-NetQosPolicy -Name 'Sofarium Xbox' -AppPathNameMatchCondition 'gamingservicesnet.exe' -ThrottleRateActionBitsPerSecond ([uint64]$kbps * 1000) -PolicyStore ActiveStore | Out-Null }
         catch { $script:err = "qos: $($_.Exception.Message)" }
     }
 }
@@ -102,18 +102,18 @@ Log "$c$(if ($script:err) { ' ERROR: ' + $script:err })"
     $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$ps1`""
     $principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
     $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 20) -MultipleInstances IgnoreNew
-    Register-ScheduledTask -TaskName 'GameMaster XboxLimit' -TaskPath '\' -Action $action -Principal $principal -Settings $settings -Force | Out-Null
+    Register-ScheduledTask -TaskName 'Sofarium XboxLimit' -TaskPath '\' -Action $action -Principal $principal -Settings $settings -Force | Out-Null
 
     $svc = New-Object -ComObject Schedule.Service
     $svc.Connect()
-    $task = $svc.GetFolder('\').GetTask('GameMaster XboxLimit')
+    $task = $svc.GetFolder('\').GetTask('Sofarium XboxLimit')
     $task.SetSecurityDescriptor("D:(A;;FA;;;BA)(A;;FA;;;SY)(A;;FRFX;;;$UserSid)", 0)
 
     Set-Content -Path $valueFile -Value 'off' -Encoding ASCII -NoNewline
-    Start-ScheduledTask -TaskName 'GameMaster XboxLimit'
+    Start-ScheduledTask -TaskName 'Sofarium XboxLimit'
     Start-Sleep -Seconds 5
     Write-Host ''
-    Write-Host 'Готово: GameMaster теперь может притормаживать Xbox, пока фильм набирает запас.' -ForegroundColor Green
+    Write-Host 'Готово: Sofarium теперь может притормаживать Xbox, пока фильм набирает запас.' -ForegroundColor Green
     if (Test-Path $stateFile) { Write-Host ("Проверка: " + (Get-Content $stateFile -Raw)) }
 } catch {
     Write-Host ''

@@ -1,4 +1,4 @@
-# Установщик GameMaster. Запускается из GameMaster-Setup.exe (рядом лежит payload.zip) или из распакованного архива.
+# Установщик Sofarium. Запускается из Sofarium-Setup.exe (рядом лежит payload.zip) или из распакованного архива.
 # Ставит в %LOCALAPPDATA%\Programs\GameMaster (права администратора не нужны), делает ярлыки, по желанию — автозапуск
 # и правило брандмауэра (единственный шаг, где Windows спросит разрешение администратора).
 #   -Quiet      без вопросов (на всё «да»)
@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
-$AppName = "GameMaster"
+$AppName = "Sofarium"
 $Version = "@VERSION@"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not $Payload) { $Payload = Join-Path $here "payload.zip" }
@@ -19,7 +19,7 @@ if (-not $Dest) { $Dest = Join-Path $env:LOCALAPPDATA "Programs\GameMaster" }
 try { $ui = (Add-Type -PassThru -Name GmLang -Namespace Gm -MemberDefinition '[DllImport("kernel32.dll")] public static extern ushort GetUserDefaultUILanguage();')::GetUserDefaultUILanguage() -band 0x3FF } catch { $ui = 0 }
 $lang = switch ($ui) { 0x22 { 2 } 0x19 { 0 } 0x23 { 0 } default { 1 } }
 function T([string]$ru, [string]$en, [string]$uk) { return @($ru, $en, $uk)[$lang] }
-$caption = T "Установка GameMaster" "GameMaster Setup" "Встановлення GameMaster"
+$caption = T "Установка Sofarium" "Sofarium Setup" "Встановлення Sofarium"
 function Ask([string]$text, [string]$title = $caption) {
     if ($Quiet) { return $true }
     return [System.Windows.Forms.MessageBox]::Show($text, $title, "YesNo", "Question") -eq "Yes"
@@ -40,7 +40,7 @@ function New-Shortcut([string]$path, [string]$target, [string]$arguments, [strin
     $lnk.Description = $descr
     $lnk.Save()
 }
-function Stop-GameMaster {
+function Stop-Sofarium {
     # останавливаем только свои процессы — те, что запущены из папки установки
     $root = $Dest.TrimEnd('\') + '\'
     Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
@@ -53,8 +53,8 @@ function Stop-GameMaster {
 try {
     if (-not (Test-Path $Payload)) { throw (T "Не найден файл payload.zip рядом с установщиком." "payload.zip was not found next to the installer." "Не знайдено файл payload.zip поруч із встановлювачем.") }
     $update = Test-Path (Join-Path $Dest "main.py")
-    $q = if ($update) { T "GameMaster уже установлен. Обновить до версии $Version?`n`nНастройки, PIN, свои аватарки и обои сохранятся." "GameMaster is already installed. Update to version $Version?`n`nSettings, PIN, your avatars and wallpapers will be kept." "GameMaster уже встановлено. Оновити до версії $Version?`n`nНалаштування, PIN, твої аватарки та шпалери збережуться." }
-         else { T "Установить GameMaster $Version на этот компьютер?`n`nПапка: $Dest`nПрава администратора не нужны." "Install GameMaster $Version on this PC?`n`nFolder: $Dest`nAdministrator rights are not required." "Встановити GameMaster $Version на цей комп'ютер?`n`nПапка: $Dest`nПрава адміністратора не потрібні." }
+    $q = if ($update) { T "Sofarium уже установлен. Обновить до версии $Version?`n`nНастройки, PIN, свои аватарки и обои сохранятся." "Sofarium is already installed. Update to version $Version?`n`nSettings, PIN, your avatars and wallpapers will be kept." "Sofarium уже встановлено. Оновити до версії $Version?`n`nНалаштування, PIN, твої аватарки та шпалери збережуться." }
+         else { T "Установить Sofarium $Version на этот компьютер?`n`nПапка: $Dest`nПрава администратора не нужны." "Install Sofarium $Version on this PC?`n`nFolder: $Dest`nAdministrator rights are not required." "Встановити Sofarium $Version на цей комп'ютер?`n`nПапка: $Dest`nПрава адміністратора не потрібні." }
     if (-not (Ask $q)) { exit 0 }
 
     # окно «подожди» на время распаковки
@@ -70,7 +70,7 @@ try {
         $form.Controls.AddRange(@($lbl, $bar)); $form.Show(); $form.Refresh()
     }
 
-    Stop-GameMaster
+    Stop-Sofarium
     New-Item -ItemType Directory -Force $Dest | Out-Null
     # при обновлении убираем старый код (настройки и свои файлы лежат отдельно и не трогаются)
     foreach ($d in "runtime", "modules", "scripts", "tools", "GameMasterAndroid") {
@@ -102,16 +102,16 @@ try {
     $pyw = Join-Path $Dest "runtime\pythonw.exe"
     $desktop = [Environment]::GetFolderPath("Desktop")
     $menu = Join-Path ([Environment]::GetFolderPath("Programs")) $AppName
-    New-Shortcut (Join-Path $desktop "GameMaster.lnk") $pyw "`"$(Join-Path $Dest 'GameMaster.pyw')`"" (T "GameMaster — экран с дивана и пульт с телефона" "GameMaster — couch screen and phone remote" "GameMaster — екран для дивана і пульт із телефона")
-    New-Shortcut (Join-Path $menu "GameMaster.lnk") $pyw "`"$(Join-Path $Dest 'GameMaster.pyw')`"" (T "GameMaster — экран с дивана и пульт с телефона" "GameMaster — couch screen and phone remote" "GameMaster — екран для дивана і пульт із телефона")
-    New-Shortcut (Join-Path $menu ((T "Удалить GameMaster" "Uninstall GameMaster" "Видалити GameMaster") + ".lnk")) "powershell.exe" "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $Dest 'uninstall.ps1')`"" (T "Удалить GameMaster" "Uninstall GameMaster" "Видалити GameMaster")
+    New-Shortcut (Join-Path $desktop "Sofarium.lnk") $pyw "`"$(Join-Path $Dest 'GameMaster.pyw')`"" (T "Sofarium — экран с дивана и пульт с телефона" "Sofarium — couch screen and phone remote" "Sofarium — екран для дивана і пульт із телефона")
+    New-Shortcut (Join-Path $menu "Sofarium.lnk") $pyw "`"$(Join-Path $Dest 'GameMaster.pyw')`"" (T "Sofarium — экран с дивана и пульт с телефона" "Sofarium — couch screen and phone remote" "Sofarium — екран для дивана і пульт із телефона")
+    New-Shortcut (Join-Path $menu ((T "Удалить Sofarium" "Uninstall Sofarium" "Видалити Sofarium") + ".lnk")) "powershell.exe" "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $Dest 'uninstall.ps1')`"" (T "Удалить Sofarium" "Uninstall Sofarium" "Видалити Sofarium")
 
     # запись в «Установленные приложения» (для текущего пользователя)
     $uk = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\GameMaster"
     New-Item -Path $uk -Force | Out-Null
-    Set-ItemProperty $uk DisplayName "GameMaster"
+    Set-ItemProperty $uk DisplayName "Sofarium"
     Set-ItemProperty $uk DisplayVersion $Version
-    Set-ItemProperty $uk Publisher "GameMaster"
+    Set-ItemProperty $uk Publisher "Sofarium"
     Set-ItemProperty $uk InstallLocation $Dest
     Set-ItemProperty $uk DisplayIcon (Join-Path $Dest "GameMaster.ico")
     Set-ItemProperty $uk UninstallString "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $Dest 'uninstall.ps1')`""
@@ -119,17 +119,23 @@ try {
     Set-ItemProperty $uk NoRepair 1 -Type DWord
 
     # автозапуск сервера вместе с Windows (сам экран при включении не всплывает, пока не включишь это в настройках)
-    $startup = Join-Path ([Environment]::GetFolderPath("Startup")) "GameMaster.lnk"
-    if ($update -and (Test-Path $startup)) {
-        New-Shortcut $startup "wscript.exe" "`"$(Join-Path $Dest 'start_silent.vbs')`"" (T "GameMaster (тихий запуск)" "GameMaster (silent start)" "GameMaster (тихий запуск)")
-    } elseif (Ask (T "Запускать GameMaster вместе с Windows?`n`nТогда пульт с телефона и геймпад работают сразу после включения компьютера. Программа сидит в фоне и почти не ест ресурсов." "Start GameMaster with Windows?`n`nThen the phone remote and the gamepad work right after the PC turns on. The program stays in the background and uses almost no resources." "Запускати GameMaster разом із Windows?`n`nТоді пульт із телефона й геймпад працюють одразу після ввімкнення комп'ютера. Програма працює у фоні й майже не споживає ресурсів.")) {
-        New-Shortcut $startup "wscript.exe" "`"$(Join-Path $Dest 'start_silent.vbs')`"" (T "GameMaster (тихий запуск)" "GameMaster (silent start)" "GameMaster (тихий запуск)")
+    $startup = Join-Path ([Environment]::GetFolderPath("Startup")) "Sofarium.lnk"
+    # прежнее имя программы: убираем свои старые ярлыки, чтобы не двоились
+    $oldStartup = Join-Path ([Environment]::GetFolderPath("Startup")) "GameMaster.lnk"
+    $hadStartup = (Test-Path $startup) -or (Test-Path $oldStartup)
+    if (Test-Path $oldStartup) { Remove-Item $oldStartup -Force -ErrorAction SilentlyContinue }
+    Remove-Item (Join-Path $desktop "GameMaster.lnk") -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path ([Environment]::GetFolderPath("Programs")) "GameMaster") -Recurse -Force -ErrorAction SilentlyContinue
+    if ($update -and $hadStartup) {
+        New-Shortcut $startup "wscript.exe" "`"$(Join-Path $Dest 'start_silent.vbs')`"" (T "Sofarium (тихий запуск)" "Sofarium (silent start)" "Sofarium (тихий запуск)")
+    } elseif (Ask (T "Запускать Sofarium вместе с Windows?`n`nТогда пульт с телефона и геймпад работают сразу после включения компьютера. Программа сидит в фоне и почти не ест ресурсов." "Start Sofarium with Windows?`n`nThen the phone remote and the gamepad work right after the PC turns on. The program stays in the background and uses almost no resources." "Запускати Sofarium разом із Windows?`n`nТоді пульт із телефона й геймпад працюють одразу після ввімкнення комп'ютера. Програма працює у фоні й майже не споживає ресурсів.")) {
+        New-Shortcut $startup "wscript.exe" "`"$(Join-Path $Dest 'start_silent.vbs')`"" (T "Sofarium (тихий запуск)" "Sofarium (silent start)" "Sofarium (тихий запуск)")
     }
 
     # брандмауэр: без правила телефон не увидит компьютер. Разрешаем только устройства из своей же сети.
     $fwOk = $false
     $py = Join-Path $Dest "runtime\python.exe"
-    if (Ask (T "Разрешить GameMaster принимать подключения от телефона в домашней сети?`n`nСейчас Windows спросит разрешение администратора — нажми «Да». Доступ открывается только устройствам из твоей же сети Wi-Fi и только для GameMaster." "Allow GameMaster to accept connections from your phone on the home network?`n`nWindows will now ask for administrator permission — press Yes. Access is opened only to devices on your own network and only for GameMaster." "Дозволити GameMaster приймати підключення від телефона в домашній мережі?`n`nЗараз Windows запитає дозвіл адміністратора — натисни «Так». Доступ відкривається лише пристроям із твоєї мережі Wi-Fi і лише для GameMaster.")) {
+    if (Ask (T "Разрешить Sofarium принимать подключения от телефона в домашней сети?`n`nСейчас Windows спросит разрешение администратора — нажми «Да». Доступ открывается только устройствам из твоей же сети Wi-Fi и только для Sofarium." "Allow Sofarium to accept connections from your phone on the home network?`n`nWindows will now ask for administrator permission — press Yes. Access is opened only to devices on your own network and only for Sofarium." "Дозволити Sofarium приймати підключення від телефона в домашній мережі?`n`nЗараз Windows запитає дозвіл адміністратора — натисни «Так». Доступ відкривається лише пристроям із твоєї мережі Wi-Fi і лише для Sofarium.")) {
         $cmd = "netsh advfirewall firewall delete rule name=`"GameMaster`" | Out-Null; " +
                "netsh advfirewall firewall add rule name=`"GameMaster`" dir=in action=allow program=`"$py`" enable=yes profile=any remoteip=localsubnet | Out-Null"
         try {
@@ -138,10 +144,10 @@ try {
         } catch { $fwOk = $false }
     }
 
-    $msg = T "GameMaster установлен.`n`n• Ярлык «GameMaster» — на рабочем столе.`n• Телефон (Android): поставь приложение GameMaster.apk. Адрес компьютера и PIN: GameMaster → ⚙ Настройки → «Телефон»." "GameMaster is installed.`n`n• The GameMaster shortcut is on the desktop.`n• Phone (Android): install GameMaster.apk. PC address and PIN: GameMaster → ⚙ Settings → Phone." "GameMaster встановлено.`n`n• Ярлик «GameMaster» — на робочому столі.`n• Телефон (Android): установи застосунок GameMaster.apk. Адреса комп'ютера й PIN: GameMaster → ⚙ Налаштування → «Телефон»."
+    $msg = T "Sofarium установлен.`n`n• Ярлык «Sofarium» — на рабочем столе.`n• Телефон (Android): поставь приложение Sofarium.apk. Адрес компьютера и PIN: Sofarium → ⚙ Настройки → «Телефон»." "Sofarium is installed.`n`n• The Sofarium shortcut is on the desktop.`n• Phone (Android): install Sofarium.apk. PC address and PIN: Sofarium → ⚙ Settings → Phone." "Sofarium встановлено.`n`n• Ярлик «Sofarium» — на робочому столі.`n• Телефон (Android): установи застосунок Sofarium.apk. Адреса комп'ютера й PIN: Sofarium → ⚙ Налаштування → «Телефон»."
     if (-not $fwOk) { $msg += T "`n`nБрандмауэр не настроен. Когда Windows спросит про «python.exe» — нажми «Разрешить доступ», иначе телефон не подключится." "`n`nThe firewall is not configured. When Windows asks about python.exe, press Allow access, otherwise the phone will not connect." "`n`nБрандмауер не налаштовано. Коли Windows запитає про «python.exe» — натисни «Дозволити доступ», інакше телефон не підключиться." }
     Say $msg
-    if (Ask (T "Запустить GameMaster сейчас?" "Start GameMaster now?" "Запустити GameMaster зараз?")) { Start-Process $pyw -ArgumentList "`"$(Join-Path $Dest 'GameMaster.pyw')`"" -WorkingDirectory $Dest }
+    if (Ask (T "Запустить Sofarium сейчас?" "Start Sofarium now?" "Запустити Sofarium зараз?")) { Start-Process $pyw -ArgumentList "`"$(Join-Path $Dest 'GameMaster.pyw')`"" -WorkingDirectory $Dest }
 } catch {
     if ($form) { try { $form.Close() } catch {} }
     Say ((T "Установка не удалась:" "Installation failed:" "Встановлення не вдалося:") + "`n" + $_.Exception.Message) "Error"

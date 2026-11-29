@@ -183,7 +183,7 @@ class MainActivity : Activity() {
             } catch (e: Exception) {
                 // Android 12+: звук нельзя запустить, пока приложение свёрнуто (например, «Телефон» выбрали геймпадом
                 // на экране ПК, а телефон лежит с погашенным экраном). Раньше приложение здесь просто падало.
-                AudioService.lastError = Lang.t("Открой GameMaster на телефоне, чтобы включить звук", "Open GameMaster on the phone to turn the sound on", "Відкрий GameMaster на телефоні, щоб увімкнути звук")
+                AudioService.lastError = Lang.t("Открой Sofarium на телефоне, чтобы включить звук", "Open Sofarium on the phone to turn the sound on", "Відкрий Sofarium на телефоні, щоб увімкнути звук")
                 AudioService.state = "error"
                 js("window.onAudioStartFailed && window.onAudioStartFailed();")
             }
@@ -242,7 +242,7 @@ class MainActivity : Activity() {
                             val ip = p.address.hostAddress ?: continue
                             try {
                                 val o = JSONObject(String(p.data, 0, p.length, Charsets.UTF_8))
-                                if (!o.has("jarvis")) continue        // отвечает что-то постороннее, не GameMaster
+                                if (!o.has("jarvis")) continue        // отвечает что-то постороннее, не Sofarium
                                 if (!seen.add(ip)) continue
                                 o.put("ip", ip)
                                 found.put(o)

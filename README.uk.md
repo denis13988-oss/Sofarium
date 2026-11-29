@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🎮 GameMaster
+# 🎮 Sofarium
 
 **Комп'ютер, яким зручно користуватися з дивана.**
 Телефон стає пультом, а монітор чи телевізор — ігровим екраном під геймпад.
 
-<img src="docs/uk/hero.jpg" alt="Екран GameMaster на моніторі та застосунок на телефоні" width="900">
+<img src="docs/uk/hero.jpg" alt="Екран Sofarium на моніторі та застосунок на телефоні" width="900">
 
-[![Завантажити](https://img.shields.io/badge/Завантажити-GameMaster-1a9fff?style=for-the-badge)](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/releases/latest)
+[![Завантажити](https://img.shields.io/badge/Завантажити-Sofarium-1a9fff?style=for-the-badge)](https://github.com/denis13988-oss/Sofarium/releases/latest)
 &nbsp;![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0b2a4d?style=for-the-badge)
 &nbsp;![Android](https://img.shields.io/badge/Android-7%2B-0c3a14?style=for-the-badge)
 &nbsp;[![MIT](https://img.shields.io/badge/ліцензія-MIT-4b2a8a?style=for-the-badge)](LICENSE)
@@ -30,22 +30,22 @@
 
 ## Що завантажити
 
-Усе лежить на сторінці **[останнього випуску](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/releases/latest)**, у розділі **Assets**.
+Усе лежить на сторінці **[останнього випуску](https://github.com/denis13988-oss/Sofarium/releases/latest)**, у розділі **Assets**.
 
 | Файл | Кому потрібен |
 |---|---|
-| 💻 **`GameMaster-Setup.exe`** | **Тобі.** Встановлювач для комп'ютера з Windows |
-| 📱 **`GameMaster.apk`** | **Тобі.** Застосунок для телефона на Android |
+| 💻 **`Sofarium-Setup.exe`** | **Тобі.** Встановлювач для комп'ютера з Windows |
+| 📱 **`Sofarium.apk`** | **Тобі.** Застосунок для телефона на Android |
 | `update.zip`, `update-full.zip`, `update.json`, `update.json.sig` | Нікому. Це файли автооновлення, програма завантажує їх сама |
 | `Source code` | Розробникам |
 
 ## Встановлення за 3 хвилини
 
-**1. Комп'ютер.** Запусти `GameMaster-Setup.exe`. Windows може показати синє вікно «Система Windows захистила ваш комп'ютер»: програма не має платного підпису Microsoft. Натисни **Докладніше → Усе одно виконати**. На запитання про доступ із мережі відповідай «Так», інакше телефон не побачить комп'ютер. Більше нічого встановлювати не треба.
+**1. Комп'ютер.** Запусти `Sofarium-Setup.exe`. Windows може показати синє вікно «Система Windows захистила ваш комп'ютер»: програма не має платного підпису Microsoft. Натисни **Докладніше → Усе одно виконати**. На запитання про доступ із мережі відповідай «Так», інакше телефон не побачить комп'ютер. Більше нічого встановлювати не треба.
 
-**2. Телефон.** Відкрий `GameMaster.apk` і дозволь встановлення з цього джерела. Телефон і комп'ютер мають бути в одній мережі Wi-Fi.
+**2. Телефон.** Відкрий `Sofarium.apk` і дозволь встановлення з цього джерела. Телефон і комп'ютер мають бути в одній мережі Wi-Fi.
 
-**3. З'єднати.** Відкрий застосунок: комп'ютер знайдеться сам. Введи PIN, він на комп'ютері: **GameMaster → ⚙ Налаштування → Телефон**. Один раз на кожен комп'ютер.
+**3. З'єднати.** Відкрий застосунок: комп'ютер знайдеться сам. Введи PIN, він на комп'ютері: **Sofarium → ⚙ Налаштування → Телефон**. Один раз на кожен комп'ютер.
 
 ## Можливості
 
@@ -93,7 +93,7 @@
 
 <details><summary><b>Телефон не знаходить комп'ютер</b></summary>
 
-Перевір, що GameMaster на комп'ютері запущено, а телефон у тій самій мережі Wi-Fi (не в гостьовій і без VPN). Не допомогло — запусти встановлювач ще раз і погодься на доступ із мережі. Адресу можна ввести й вручну: вона в **⚙ Налаштування → Телефон**.
+Перевір, що Sofarium на комп'ютері запущено, а телефон у тій самій мережі Wi-Fi (не в гостьовій і без VPN). Не допомогло — запусти встановлювач ще раз і погодься на доступ із мережі. Адресу можна ввести й вручну: вона в **⚙ Налаштування → Телефон**.
 </details>
 
 <details><summary><b>Курсор із телефона смикається або звук заїкається</b></summary>
@@ -126,14 +126,14 @@
 Код відкритий за [ліцензією MIT](LICENSE): можна змінювати, роздавати й робити на його основі своє, зокрема комерційне. Умова одна — зберегти текст ліцензії.
 
 ```powershell
-git clone https://github.com/denis13988-oss/GameMaster-MultimediaCombine.git
-cd GameMaster-MultimediaCombine
+git clone https://github.com/denis13988-oss/Sofarium.git
+cd Sofarium
 py -3.11 -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python main.py
 ```
 
-Відкрий `http://localhost:5050/couch` — це екран. Як влаштовано код і як зібрати програму, написано в [CONTRIBUTING.md](CONTRIBUTING.md) (російською). Ідеї та помилки — в [Issues](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/issues).
+Відкрий `http://localhost:5050/couch` — це екран. Як влаштовано код і як зібрати програму, написано в [CONTRIBUTING.md](CONTRIBUTING.md) (російською). Ідеї та помилки — в [Issues](https://github.com/denis13988-oss/Sofarium/issues).
 
 ---
 

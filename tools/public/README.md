@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🎮 GameMaster
+# 🎮 Sofarium
 
 **Компьютер, которым удобно пользоваться с дивана.**
 Телефон становится пультом, а монитор или телевизор — игровым экраном под геймпад.
 
-<img src="docs/hero.jpg" alt="Экран GameMaster на мониторе и приложение на телефоне" width="900">
+<img src="docs/hero.jpg" alt="Экран Sofarium на мониторе и приложение на телефоне" width="900">
 
-[![Скачать](https://img.shields.io/badge/Скачать-GameMaster-1a9fff?style=for-the-badge)](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/releases/latest)
+[![Скачать](https://img.shields.io/badge/Скачать-Sofarium-1a9fff?style=for-the-badge)](https://github.com/denis13988-oss/Sofarium/releases/latest)
 &nbsp;![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0b2a4d?style=for-the-badge)
 &nbsp;![Android](https://img.shields.io/badge/Android-7%2B-0c3a14?style=for-the-badge)
 &nbsp;[![MIT](https://img.shields.io/badge/лицензия-MIT-4b2a8a?style=for-the-badge)](LICENSE)
@@ -20,7 +20,7 @@
 
 ## Зачем это
 
-Компьютер подключён к телевизору или стоит напротив дивана, а вставать к клавиатуре и мыши лень. GameMaster решает три задачи:
+Компьютер подключён к телевизору или стоит напротив дивана, а вставать к клавиатуре и мыши лень. Sofarium решает три задачи:
 
 | | |
 |---|---|
@@ -32,22 +32,22 @@
 
 ## Что скачать
 
-Всё лежит на странице **[последнего выпуска](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/releases/latest)**, в разделе **Assets**.
+Всё лежит на странице **[последнего выпуска](https://github.com/denis13988-oss/Sofarium/releases/latest)**, в разделе **Assets**.
 
 | Файл | Кому нужен |
 |---|---|
-| 💻 **`GameMaster-Setup.exe`** | **Тебе.** Установщик для компьютера с Windows |
-| 📱 **`GameMaster.apk`** | **Тебе.** Приложение для телефона на Android |
+| 💻 **`Sofarium-Setup.exe`** | **Тебе.** Установщик для компьютера с Windows |
+| 📱 **`Sofarium.apk`** | **Тебе.** Приложение для телефона на Android |
 | `update.zip`, `update-full.zip`, `update.json`, `update.json.sig` | Не нужны. Это файлы автообновления, программа скачивает их сама |
 | `Source code` | Разработчикам. Исходный код |
 
 ## Установка за 3 минуты
 
-**1. Компьютер.** Запусти `GameMaster-Setup.exe`. Windows может показать синее окно «Система Windows защитила ваш компьютер»: у программы нет платной подписи Microsoft. Нажми **Подробнее → Выполнить в любом случае**. На вопрос про доступ из сети ответь «Да», иначе телефон не увидит компьютер. Ставить Python или что-то ещё не нужно.
+**1. Компьютер.** Запусти `Sofarium-Setup.exe`. Windows может показать синее окно «Система Windows защитила ваш компьютер»: у программы нет платной подписи Microsoft. Нажми **Подробнее → Выполнить в любом случае**. На вопрос про доступ из сети ответь «Да», иначе телефон не увидит компьютер. Ставить Python или что-то ещё не нужно.
 
-**2. Телефон.** Открой `GameMaster.apk` и разреши установку из этого источника. Телефон и компьютер должны быть в одной сети Wi-Fi.
+**2. Телефон.** Открой `Sofarium.apk` и разреши установку из этого источника. Телефон и компьютер должны быть в одной сети Wi-Fi.
 
-**3. Соединить.** Открой приложение: компьютер найдётся сам. Введи PIN, он на компьютере: **GameMaster → ⚙ Настройки → Телефон**. Один раз на каждый компьютер.
+**3. Соединить.** Открой приложение: компьютер найдётся сам. Введи PIN, он на компьютере: **Sofarium → ⚙ Настройки → Телефон**. Один раз на каждый компьютер.
 
 ## Возможности
 
@@ -95,7 +95,7 @@
 
 <details><summary><b>Телефон не находит компьютер</b></summary>
 
-Проверь, что GameMaster на компьютере запущен, а телефон в той же сети Wi-Fi (не в гостевой и без VPN). Не помогло — запусти установщик ещё раз и согласись на доступ из сети. Адрес можно ввести и вручную: он в **⚙ Настройки → Телефон**.
+Проверь, что Sofarium на компьютере запущен, а телефон в той же сети Wi-Fi (не в гостевой и без VPN). Не помогло — запусти установщик ещё раз и согласись на доступ из сети. Адрес можно ввести и вручную: он в **⚙ Настройки → Телефон**.
 </details>
 
 <details><summary><b>Курсор с телефона дёргается или звук заикается</b></summary>
@@ -120,7 +120,7 @@
 
 <details><summary><b>Как обновляется и как удалить?</b></summary>
 
-Обновляется сама, когда компьютером не пользуются через GameMaster. Не запустилась новая версия — вернётся прежняя. Приложение на телефоне покажет кнопку «Обновить». Удалить: **Пуск → GameMaster → Удалить GameMaster**.
+Обновляется сама, когда компьютером не пользуются через Sofarium. Не запустилась новая версия — вернётся прежняя. Приложение на телефоне покажет кнопку «Обновить». Удалить: **Пуск → Sofarium → Удалить Sofarium**.
 </details>
 
 <details><summary><b>Есть для iPhone, macOS, Linux?</b></summary>
@@ -133,14 +133,14 @@
 Код открыт по [лицензии MIT](LICENSE): можно менять, раздавать и делать на его основе своё, в том числе коммерческое. Условие одно — сохранить текст лицензии.
 
 ```powershell
-git clone https://github.com/denis13988-oss/GameMaster-MultimediaCombine.git
-cd GameMaster-MultimediaCombine
+git clone https://github.com/denis13988-oss/Sofarium.git
+cd Sofarium
 py -3.11 -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python main.py
 ```
 
-Открой `http://localhost:5050/couch` — это экран. Как устроен код, как собрать приложение и установщик, написано в [CONTRIBUTING.md](CONTRIBUTING.md). Идеи и ошибки — в [Issues](https://github.com/denis13988-oss/GameMaster-MultimediaCombine/issues).
+Открой `http://localhost:5050/couch` — это экран. Как устроен код, как собрать приложение и установщик, написано в [CONTRIBUTING.md](CONTRIBUTING.md). Идеи и ошибки — в [Issues](https://github.com/denis13988-oss/Sofarium/issues).
 
 ---
 

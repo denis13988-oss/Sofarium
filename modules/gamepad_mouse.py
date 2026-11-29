@@ -2,7 +2,7 @@
 Геймпад как мышь — для YouTube и сайтов в браузере.
 
 Включается САМ, когда на переднем плане браузер (Firefox, Edge, Chrome...),
-и выключается в играх, Steam Big Picture, Xbox и на диванном экране GameMaster.
+и выключается в играх, Steam Big Picture, Xbox и на диванном экране Sofarium.
 
 Раскладка (Xbox-геймпад):
   Левый стик  — курсор (чем сильнее наклон, тем быстрее)
@@ -13,7 +13,7 @@
   LB — назад (Alt+←)        RB — вперёд (Alt+→)
   View (Back) — Esc
   View + Start вместе (1 секунда) — выключить/включить режим вообще
-  LB + RB + Start вместе (1 секунда) — мини-экран GameMaster поверх игры (в игру / GameMaster / музыка / закрыть игру)
+  LB + RB + Start вместе (1 секунда) — мини-экран Sofarium поверх игры (в игру / Sofarium / музыка / закрыть игру)
 """
 import ctypes
 import os
@@ -43,7 +43,7 @@ def _exe_path(pid: int) -> str:
 
 BROWSERS = {"firefox.exe", "msedge.exe", "chrome.exe", "opera.exe", "opera_gx.exe", "brave.exe",
             "yandex.exe", "browser.exe", "vivaldi.exe"}
-EXCLUDE_TITLES = ("gamemaster — диван", "jarvis — диван")
+EXCLUDE_TITLES = ("sofarium · couch", "gamemaster — диван", "gamemaster — couch", "jarvis — диван")
 
 # XInput кнопки
 DPAD_UP, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT = 0x0001, 0x0002, 0x0004, 0x0008
@@ -51,7 +51,7 @@ START, BACK = 0x0010, 0x0020
 LB, RB = 0x0100, 0x0200
 BTN_A, BTN_B, BTN_X, BTN_Y = 0x1000, 0x2000, 0x4000, 0x8000
 GUIDE = 0x0400  # кнопка Home/Xbox (видна только через XInputGetStateEx)
-HOME_COMBO = 0x0100 | 0x0200 | 0x0010   # LB + RB + Start — мини-экран GameMaster поверх игры (по умолчанию)
+HOME_COMBO = 0x0100 | 0x0200 | 0x0010   # LB + RB + Start — мини-экран Sofarium поверх игры (по умолчанию)
 # номер кнопки стандартного геймпада браузера → бит XInput (для сочетания, переназначенного в настройках дивана)
 _PAD_TO_XI = {0: BTN_A, 1: BTN_B, 2: BTN_X, 3: BTN_Y, 4: LB, 5: RB, 8: BACK, 9: START, 10: 0x0040, 11: 0x0080,
               12: DPAD_UP, 13: DPAD_DOWN, 14: DPAD_LEFT, 15: DPAD_RIGHT}
@@ -178,7 +178,7 @@ class GamepadMouse:
         self._home_busy = False
 
     def _go_home(self, close_tab_fallback=False):
-        """Из YouTube и сайты — обратно на экран GameMaster (в фоне, чтобы не тормозить опрос).
+        """Из YouTube и сайты — обратно на экран Sofarium (в фоне, чтобы не тормозить опрос).
         close_tab_fallback — если это обычный Edge (не диванный), закрыть вкладку (так раньше работала View)."""
         if self._home_busy:
             return
@@ -215,9 +215,9 @@ class GamepadMouse:
         return out
 
     def _global_home(self):
-        """LB + RB + Start (держать 1 с) — мини-экран GameMaster поверх игры (как Xbox Game Bar):
-        «В игру · GameMaster · музыка · Закрыть игру». На сайте — меню сайта (как RT),
-        в XBOX mode — выйти из него (Win+F11), впереди ничего нет — открыть GameMaster."""
+        """LB + RB + Start (держать 1 с) — мини-экран Sofarium поверх игры (как Xbox Game Bar):
+        «В игру · Sofarium · музыка · Закрыть игру». На сайте — меню сайта (как RT),
+        в XBOX mode — выйти из него (Win+F11), впереди ничего нет — открыть Sofarium."""
         if self._home_busy:
             return
         if self.tv:
@@ -227,7 +227,7 @@ class GamepadMouse:
         self._home_busy = True
         try:
             from modules import game_launch
-            game_launch.user_went_home()   # сам ушёл в GameMaster — игру за ним не выталкиваем
+            game_launch.user_went_home()   # сам ушёл в Sofarium — игру за ним не выталкиваем
         except Exception:
             pass
 
@@ -238,18 +238,18 @@ class GamepadMouse:
                 from modules import couch
                 self._release()
                 if couch.couch_window_exists() and not couch.find_couch_window():
-                    print("[Gamepad] LB+RB+Start — выхожу из XBOX mode в GameMaster")
+                    print("[Gamepad] LB+RB+Start — выхожу из XBOX mode в Sofarium")
                     winput.press_combo(["win", "f11"])   # диван вернёт сторож, как только XBOX mode закроется
                     return
                 h = couch.find_couch_window()
                 if h and windows.user32.GetForegroundWindow() == h:
-                    return   # уже на экране GameMaster
+                    return   # уже на экране Sofarium
                 print("[Gamepad] LB+RB+Start — мини-экран поверх игры")
                 req = urllib.request.Request("http://127.0.0.1:5050/api/couch/game_overlay", data=b"{}", method="POST",
                                              headers={"Content-Type": "application/json"})
                 r = json.loads(urllib.request.urlopen(req, timeout=30).read() or b"{}")
                 if r.get("ok") is False:
-                    # не в игре (рабочий стол и т. п.) — просто GameMaster
+                    # не в игре (рабочий стол и т. п.) — просто Sofarium
                     if h:
                         windows.focus_window(h)
                         couch.park_cursor()
@@ -266,7 +266,7 @@ class GamepadMouse:
         threading.Thread(target=run, daemon=True).start()
 
     def _site_menu(self):
-        """RT на сайте → GameMaster открывает меню GameMaster поверх сайта (через управление браузером)."""
+        """RT на сайте → Sofarium открывает меню Sofarium поверх сайта (через управление браузером)."""
         if self._menu_busy:
             return
         self._menu_busy = True
@@ -287,7 +287,7 @@ class GamepadMouse:
         if not self.xi:
             print("[Gamepad] XInput не найден — геймпад как мышь недоступен.")
             return
-        cursor_hider.force_restore()   # если прошлый GameMaster упал с невидимым курсором — вернуть
+        cursor_hider.force_restore()   # если прошлый Sofarium упал с невидимым курсором — вернуть
         threading.Thread(target=self._loop, daemon=True, name="gamepad-mouse").start()
         threading.Thread(target=self._refresh_game_dirs, daemon=True, name="gamepad-game-dirs").start()
         print("[Gamepad] Геймпад как мышь: включается сам в браузере (YouTube и сайты).")
@@ -404,7 +404,7 @@ class GamepadMouse:
         self._dpad(b, now)
 
     def _browser_in_front(self):
-        """None — не браузер; 'tv' — диванный браузер GameMaster (Edge); 'mouse' — обычный браузер (Firefox и др.)."""
+        """None — не браузер; 'tv' — диванный браузер Sofarium (Edge); 'mouse' — обычный браузер (Firefox и др.)."""
         try:
             fg = windows.user32.GetForegroundWindow()
             if not fg:
@@ -420,7 +420,7 @@ class GamepadMouse:
                 return "tv"   # YouTube TV и сайты в диванном браузере — управление «по квадратикам»
             if exe == "spotify.exe":
                 return "spotify"
-            # Дальше — «геймпад как мышь» вне GameMaster (браузер, лаунчеры игр). По умолчанию ВЫКЛ (⚙ дивана):
+            # Дальше — «геймпад как мышь» вне Sofarium (браузер, лаунчеры игр). По умолчанию ВЫКЛ (⚙ дивана):
             # курсор и клики от геймпада игра видит как мышь — Call of Duty из-за этого выключал автодоводку.
             if not _mouse_mode_allowed():
                 return None
@@ -550,7 +550,7 @@ class GamepadMouse:
             print("[Gamepad] Нажата кнопка Home (логотип на геймпаде)")
         b &= ~GUIDE  # дальше Home как обычную кнопку не используем
 
-        # LB + RB + Start (держать 1 с) — мини-экран GameMaster поверх игры (как Xbox Game Bar), откуда угодно.
+        # LB + RB + Start (держать 1 с) — мини-экран Sofarium поверх игры (как Xbox Game Bar), откуда угодно.
         # (Синяя кнопка RZTK компьютеру ничего не передаёт, поэтому «Домой» — комбинация.)
         combo = home_combo()
         if (b & combo) == combo:
@@ -604,7 +604,7 @@ class GamepadMouse:
 
         # Диванный браузер (YouTube TV и сайты): управление «по квадратикам», как на телевизоре
         if self.tv:
-            # «Домой» в GameMaster: Home, View или удержать B — закрываем сайт, возвращаем диван
+            # «Домой» в Sofarium: Home, View или удержать B — закрываем сайт, возвращаем диван
             if home_pressed or (pressed & BACK):
                 self._go_home(close_tab_fallback=bool(pressed & BACK))
                 return
@@ -621,7 +621,7 @@ class GamepadMouse:
                     else:
                         winput.press_key("escape")    # рамкой: B — назад
                 self._b_since = 0.0
-            # RT — меню GameMaster: музыка, «В главное меню / Свернуть / Управление / Продолжить»
+            # RT — меню Sofarium: музыка, «В главное меню / Свернуть / Управление / Продолжить»
             rt = gp.bRightTrigger > 120
             if rt and not self._rt_down:
                 self._site_menu()

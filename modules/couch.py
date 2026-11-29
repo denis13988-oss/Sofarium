@@ -18,9 +18,9 @@ from ctypes import wintypes
 
 from modules.actions import windows
 
-COUCH_TITLE = "GameMaster — Диван"
-OLD_COUCH_TITLE = "Jarvis — Диван"   # окно, открытое до переименования
-COUCH_TITLES = [COUCH_TITLE.lower(), OLD_COUCH_TITLE.lower()]
+COUCH_TITLE = "Sofarium · Couch"      # на всех языках одинаковый: по нему ищем своё окно
+OLD_COUCH_TITLES = ("GameMaster — Диван", "GameMaster — Couch", "Jarvis — Диван")   # окна прежних версий
+COUCH_TITLES = [t.lower() for t in (COUCH_TITLE, *OLD_COUCH_TITLES)]
 COUCH_URL = "http://localhost:5050/couch"
 EDGE_PATHS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -443,11 +443,11 @@ def is_couch_site_window(hwnd) -> bool:
 
 
 def go_home_from_site(hwnd=None) -> bool:
-    """Закрыть окно сайта диванного браузера и вернуться на экран GameMaster."""
+    """Закрыть окно сайта диванного браузера и вернуться на экран Sofarium."""
     hwnd = hwnd or windows.user32.GetForegroundWindow()
     if not is_couch_site_window(hwnd):
         return False
-    print(f"[Couch] «Домой» — закрываю «{windows._title(hwnd)}», возвращаю GameMaster")
+    print(f"[Couch] «Домой» — закрываю «{windows._title(hwnd)}», возвращаю Sofarium")
     # 1) сначала диван — вперёд: он накрывает сайт, и при закрытии ничего не мелькает
     home = find_couch_window()
     if home:
@@ -513,7 +513,7 @@ def migrate_appdata():
         if not os.listdir(old):
             os.rmdir(old)
     except OSError as e:
-        print(f"[Couch] Переезд данных Jarvis → GameMaster: {e} (займёмся при следующем запуске)")
+        print(f"[Couch] Переезд данных Jarvis → Sofarium: {e} (займёмся при следующем запуске)")
 
 
 def _profile_dir() -> str:
@@ -574,9 +574,9 @@ def ensure_couch_browser() -> bool:
 
 
 def _kill_couch_browser():
-    """Закрывает ТОЛЬКО Edge с профилем GameMaster (обычный браузер не трогаем)."""
+    """Закрывает ТОЛЬКО Edge с профилем Sofarium (обычный браузер не трогаем)."""
     cmd = ("Get-CimInstance Win32_Process -Filter \"name='msedge.exe' or name='chrome.exe'\" | "
-           "Where-Object { $_.CommandLine -match 'GameMaster\\\\couch_profile' } | ForEach-Object { $_.ProcessId }")
+           "Where-Object { $_.CommandLine -match 'Sofarium\\\\couch_profile' } | ForEach-Object { $_.ProcessId }")
     try:
         r = subprocess.run(["powershell", "-NoProfile", "-Command", cmd], capture_output=True, text=True,
                            timeout=15, creationflags=subprocess.CREATE_NO_WINDOW)
