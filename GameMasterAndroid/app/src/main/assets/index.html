@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#06090f">
+<title>GameMaster</title>
+<style>
+:root {
+  --bg: #06090f;
+  --surface: rgba(255,255,255,.045);
+  --surface2: rgba(255,255,255,.085);
+  --line: rgba(255,255,255,.08);
+  --text: #eef3fb;
+  --sub: #8b9bb4;
+  --dim: #56657d;
+  --accent: #2ea8ff;
+  --accent2: #00d4ff;
+  --green: #2fd897;
+  --red: #ff5a6e;
+  --orange: #ffae3d;
+  --r: 22px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  color: var(--text); font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 15px;
+  background: radial-gradient(120% 60% at 50% -10%, #11233f 0%, rgba(6,9,15,0) 60%), var(--bg);
+  user-select: none; -webkit-user-select: none; overflow: hidden;
+}
+input, button { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; touch-action: manipulation; }
+svg.ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.tap { transition: transform .12s ease, background .15s ease, border-color .15s ease; }
+.tap:active { transform: scale(.96); }
+
+.app { display: flex; flex-direction: column; height: 100%; height: 100dvh; max-width: 560px; margin: 0 auto; }
+
+/* ---------- шапка ---------- */
+header { display: flex; align-items: center; gap: 12px; padding: 14px 16px 10px; flex-shrink: 0; }
+.logo { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-weight: 900; font-size: 18px;
+  background: linear-gradient(135deg, #2ea8ff, #00d4ff); color: #04121f; box-shadow: 0 6px 20px rgba(0,170,255,.35); }
+.who { flex: 1; min-width: 0; }
+.who b { display: block; font-size: 17px; font-weight: 800; letter-spacing: .2px; }
+.status { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--sub); margin-top: 2px; white-space: nowrap; overflow: hidden; }
+.status span { overflow: hidden; text-overflow: ellipsis; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0; box-shadow: 0 0 8px var(--red); }
+.dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.dot.warn { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+.brand-sub { font-size: 11.5px; font-weight: 700; letter-spacing: .6px; color: var(--accent2); opacity: .85; margin-top: 1px; }
+.conn-chip { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border-radius: 18px; background: var(--surface);
+  border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--sub); max-width: 130px; }
+.conn-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.greet { font-size: 22px; font-weight: 800; margin: 4px 4px -2px; }
+.hbtn { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); }
+
+/* ---------- страницы ---------- */
+main { flex: 1; overflow: hidden; position: relative; }
+.page { position: absolute; inset: 0; overflow-y: auto; padding: 4px 14px 22px; display: none; flex-direction: column; gap: 14px; }
+.page.active { display: flex; animation: fade .18s ease; }
+.page:not(.fixed) > * { flex-shrink: 0; }  /* карточки не сжимаются — страница просто прокручивается */
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.page.fixed { overflow: hidden; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; }
+.card-h { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.card-h h3 { font-size: 16px; font-weight: 800; flex: 1; }
+.card-h .hint { font-size: 12.5px; color: var(--sub); }
+.muted { color: var(--sub); font-size: 13px; line-height: 1.45; }
+.muted code { color: var(--accent2); font-family: monospace; }
+
+/* ---------- диван ---------- */
+.couch { position: relative; overflow: hidden; padding: 18px;
+  background: linear-gradient(135deg, rgba(46,168,255,.22), rgba(0,212,255,.06) 55%, rgba(255,255,255,.03)); border-color: rgba(46,168,255,.35); }
+.couch .top { display: flex; align-items: center; gap: 14px; }
+.couch .bigic { width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; background: rgba(46,168,255,.2); color: #8fd4ff; }
+.couch .bigic svg { width: 30px; height: 30px; }
+.couch h2 { font-size: 19px; font-weight: 800; }
+.couch p { font-size: 13px; color: #a9c2df; margin-top: 3px; line-height: 1.35; }
+.primary { width: 100%; height: 54px; margin-top: 16px; border-radius: 16px; font-size: 16px; font-weight: 800; color: #04121f;
+  background: linear-gradient(135deg, #2ea8ff, #00d4ff); box-shadow: 0 8px 24px rgba(0,170,255,.3);
+  display: flex; align-items: center; justify-content: center; gap: 8px; }
+.couch-actions { display: none; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.qa { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 16px; background: rgba(255,255,255,.07);
+  font-size: 12px; font-weight: 700; }
+.qa.red { color: #ff8e9b; }
+.qa.sel { background: rgba(46,168,255,.25); color: #bfe6ff; }
+.couch.on .primary { display: none; }
+.couch.on .couch-actions { display: grid; }
+.dpad-wrap { display: none; justify-content: center; margin-top: 14px; }
+.dpad-wrap.show { display: flex; }
+.dpad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 64px); gap: 8px; }
+.dk { border-radius: 18px; background: rgba(255,255,255,.07); display: grid; place-items: center; color: #b8c8dd; }
+.dk.ok { background: linear-gradient(135deg, #2ea8ff, #00d4ff); color: #04121f; font-weight: 900; font-size: 15px; }
+.dk:active { background: rgba(255,255,255,.16); transform: scale(.94); }
+
+/* ---------- звук ---------- */
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sg { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 12px 4px 10px; border-radius: 16px;
+  background: rgba(255,255,255,.05); border: 1.5px solid transparent; font-size: 13px; font-weight: 700; }
+.sg small { font-size: 11px; font-weight: 600; color: var(--dim); min-height: 13px; }
+.sg.on { background: rgba(47,216,151,.13); border-color: rgba(47,216,151,.6); color: var(--green); }
+.sg.on small { color: var(--green); }
+.sg.na { opacity: .5; }
+.vol { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.vbtn { width: 42px; height: 42px; border-radius: 13px; background: rgba(255,255,255,.07); display: grid; place-items: center; flex-shrink: 0; }
+.vbtn.muted { color: var(--red); }
+input[type=range].slider { -webkit-appearance: none; appearance: none; flex: 1; height: 42px; background: transparent; min-width: 0; }
+input[type=range].slider::-webkit-slider-runnable-track { height: 8px; border-radius: 4px;
+  background: linear-gradient(90deg, #2ea8ff 0%, #00d4ff var(--p, 50%), rgba(255,255,255,.12) var(--p, 50%)); }
+input[type=range].slider::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; margin-top: -9px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.vval { width: 46px; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.phone-line { display: none; margin-top: 12px; font-size: 12.5px; color: var(--sub); align-items: center; gap: 6px; }
+.phone-line.show { display: flex; }
+
+/* ---------- приложения ---------- */
+.apps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 6px; }
+.app-t { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 11px; white-space: nowrap; font-weight: 700; color: #c9d6e8; }
+.app-i { width: 100%; aspect-ratio: 1; border-radius: 18px; display: grid; place-items: center; background: var(--c, rgba(255,255,255,.06));
+  border: 1px solid rgba(255,255,255,.08); overflow: hidden; }
+.app-i img, .app-i svg.logo { width: 62%; height: 62%; object-fit: contain; }
+.app-i .fb { display: none; font-size: 26px; font-weight: 900; }
+.app-i.noimg img { display: none; }
+.app-i.noimg .fb { display: block; }
+
+/* ---------- «застряло» ---------- */
+.chips-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.chips-row::-webkit-scrollbar { display: none; }
+.pill { flex-shrink: 0; display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 14px; border-radius: 14px;
+  background: rgba(255,255,255,.06); border: 1px solid var(--line); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.pill svg.ic { width: 18px; height: 18px; }
+.pill.ok { color: var(--green); border-color: rgba(47,216,151,.35); }
+.pill.red { color: #ff8e9b; border-color: rgba(255,90,110,.3); }
+
+.alert { display: none; align-items: center; gap: 12px; padding: 14px; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255,90,110,.22), rgba(255,90,110,.08)); border: 1px solid rgba(255,90,110,.5); }
+.alert.show { display: flex; }
+.alert .t { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.35; color: #ffd3d9; }
+.alert .t b { display: block; font-size: 14px; color: #fff; margin-bottom: 2px; }
+.alert button { background: var(--red); color: #fff; font-weight: 800; border-radius: 12px; padding: 10px 14px; flex-shrink: 0; }
+
+/* ---------- пульт ---------- */
+#page-remote { gap: 10px; padding-bottom: 12px; }
+.pad-wrap { flex: 1; display: flex; gap: 8px; min-height: 120px; }
+.touchpad { flex: 1; border-radius: 24px; position: relative; touch-action: none; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 35%, rgba(46,168,255,.08), rgba(255,255,255,.02) 60%); border: 1px solid var(--line); transition: border-color .15s; }
+.touchpad.active { border-color: rgba(46,168,255,.6); }
+.touchpad.drag { border-color: var(--orange); background: rgba(255,174,61,.07); }
+.pad-hint { color: var(--dim); font-size: 13px; text-align: center; line-height: 1.7; pointer-events: none; padding: 10px; }
+.pad-hint svg.ic { width: 34px; height: 34px; color: #2b3a52; margin-bottom: 6px; }
+.scroll-strip { width: 48px; border-radius: 24px; background: rgba(255,255,255,.03); border: 1px solid var(--line); touch-action: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 0; color: var(--dim); }
+.scroll-strip.active { border-color: var(--accent); color: var(--accent2); }
+.scroll-strip .lines { flex: 1; width: 2px; margin: 8px 0; background: repeating-linear-gradient(to bottom, #263449 0 6px, transparent 6px 14px); }
+.mouse-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; flex-shrink: 0; }
+.mbtn { height: 56px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-weight: 800; font-size: 13px;
+  touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.mbtn svg.ic { width: 19px; height: 19px; }
+.mbtn.pressed { background: var(--surface2); border-color: var(--accent); transform: scale(.96); }
+.mbtn.locked { background: var(--orange); color: #1a1205; border-color: #ffc777; }
+.mbtn.kb.on { background: rgba(46,168,255,.2); border-color: rgba(46,168,255,.6); color: #bfe6ff; }
+.kb-panel { display: none; flex-direction: column; gap: 8px; flex-shrink: 0; }
+.kb-panel.show { display: flex; }
+.kb-input-row { display: flex; gap: 8px; }
+.kb-input { flex: 1; min-width: 0; height: 50px; border-radius: 16px; background: rgba(0,0,0,.35); border: 1.5px solid rgba(46,168,255,.45);
+  padding: 0 14px; font-size: 16px; outline: none; user-select: text; -webkit-user-select: text; }
+.kb-input:focus { border-color: var(--accent2); box-shadow: 0 0 0 4px rgba(0,212,255,.12); }
+.ibtn { width: 50px; height: 50px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; flex-shrink: 0; }
+.ibtn.primary-b { background: linear-gradient(135deg, #2ea8ff, #00d4ff); color: #04121f; border: none; }
+.keys { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.keys::-webkit-scrollbar { display: none; }
+.key { flex-shrink: 0; min-width: 48px; height: 42px; padding: 0 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 700; color: #b8c8dd; }
+.trow { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.trow b { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trow.off b { opacity: .45; }
+.trow button { min-width: 38px; height: 38px; border-radius: 11px; background: var(--surface2); color: #b8c8dd; font-weight: 700; font-size: 13px; padding: 0 8px; }
+.key[data-rep] { touch-action: pan-x; -webkit-user-select: none; user-select: none; }
+.key.rep { background: var(--surface2); color: #fff; }
+.key:active { background: var(--surface2); color: #fff; }
+.kb-mode { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--sub); padding: 0 2px; gap: 8px; }
+
+/* ---------- медиа ---------- */
+.player { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 8px 0 4px; }
+.pbtn { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,.07); display: grid; place-items: center; }
+.pbtn.big { width: 82px; height: 82px; background: linear-gradient(135deg, #2ea8ff, #00d4ff); color: #04121f; box-shadow: 0 8px 26px rgba(0,170,255,.35); }
+.pbtn.big svg.ic { width: 32px; height: 32px; }
+.pbtn small { display: block; font-size: 10px; font-weight: 800; margin-top: -2px; }
+.grid { display: grid; gap: 8px; }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 74px; padding: 10px 4px;
+  border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; text-align: center; }
+.tile small { font-size: 10.5px; color: var(--sub); font-weight: 600; }
+
+/* ---------- настройки: список ---------- */
+.group-t { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--sub); margin: 6px 6px -6px; }
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); min-height: 56px; width: 100%; text-align: left; }
+.li:last-child { border-bottom: none; }
+.li .lic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: rgba(46,168,255,.15); color: #8fd4ff; flex-shrink: 0; }
+.li .lic.red { background: rgba(255,90,110,.15); color: #ff8e9b; }
+.li .lic.green { background: rgba(47,216,151,.15); color: var(--green); }
+.li .lic.violet { background: rgba(140,155,255,.16); color: #b9c2ff; }
+.li .lic svg.ic { width: 19px; height: 19px; }
+.li .lt { flex: 1; min-width: 0; }
+.li .lt b { display: block; font-size: 14.5px; font-weight: 700; }
+.li .lt small { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; line-height: 1.35; }
+.li .chev { color: var(--dim); }
+.li-col { flex-direction: column; align-items: stretch; gap: 10px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.inp { height: 46px; border-radius: 13px; background: rgba(0,0,0,.35); border: 1px solid var(--line); padding: 0 14px; font-size: 15px; outline: none;
+  user-select: text; -webkit-user-select: text; width: 100%; min-width: 0; }
+.inp:focus { border-color: var(--accent); }
+.sbtn { height: 46px; padding: 0 16px; border-radius: 13px; background: var(--accent); color: #04121f; font-weight: 800; flex-shrink: 0;
+  display: flex; align-items: center; gap: 6px; }
+.sbtn.ghost { background: var(--surface2); color: var(--text); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--sub); }
+.chip.sel { color: #bfe6ff; border-color: rgba(46,168,255,.6); background: rgba(46,168,255,.15); }
+.switch { width: 52px; height: 32px; border-radius: 16px; background: rgba(255,255,255,.1); position: relative; flex-shrink: 0; transition: .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #8b9bb4; transition: .2s; }
+.switch.on { background: rgba(47,216,151,.35); }
+.switch.on::after { left: 23px; background: var(--green); }
+input[type=range].plain { width: 100%; accent-color: var(--accent); height: 28px; }
+details.help summary { list-style: none; cursor: pointer; }
+details.help summary::-webkit-details-marker { display: none; }
+details.help[open] .chev { transform: rotate(90deg); }
+.help-body { padding: 0 16px 14px 62px; }
+
+/* ---------- навигация ---------- */
+nav { display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); flex-shrink: 0;
+  background: rgba(8,12,20,.92); border-top: 1px solid var(--line); backdrop-filter: blur(12px); }
+nav button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0; border-radius: 14px; color: var(--dim);
+  font-size: 11px; font-weight: 700; transition: color .15s, background .15s; }
+nav button.active { color: #bfe6ff; background: rgba(46,168,255,.12); }
+body.kb-open nav { display: none; }
+
+/* ---------- всплывашки ---------- */
+.toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%) translateY(16px); max-width: calc(100% - 32px);
+  background: rgba(22,32,50,.97); border: 1px solid rgba(255,255,255,.12); color: var(--text); padding: 11px 16px; border-radius: 14px;
+  font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: .2s; z-index: 50; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.err { border-color: rgba(255,90,110,.6); }
+body.kb-open .toast { bottom: 12px; }
+.sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; z-index: 40; }
+.sheet-bg.show { display: block; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; max-height: 78vh; overflow-y: auto; background: #0c1220;
+  border-top: 1px solid var(--line); border-radius: 24px 24px 0 0; padding: 10px 14px 24px; z-index: 41; transform: translateY(105%); transition: transform .22s; }
+.sheet.show { transform: none; }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); margin: 0 auto 12px; }
+.sheet h3 { font-size: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.win { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 8px; }
+.win.active-w { border-color: rgba(46,168,255,.5); }
+.win .wt { flex: 1; min-width: 0; }
+.win .wt b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.win .wt small { color: var(--sub); font-size: 11.5px; }
+.win button { width: 40px; height: 40px; border-radius: 12px; background: var(--surface2); display: grid; place-items: center; }
+.win button.k { color: #ff8e9b; }
+</style>
+</head>
+<body>
+<!-- Иконки (один набор, одинаковый стиль) -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-kb" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></symbol>
+  <symbol id="i-hp" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-spk" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="3"/><circle cx="12" cy="14.5" r="3.5"/><circle cx="12" cy="7" r="1"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 10 5 5M21 10l-5 5"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-dpad" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="10" rx="2"/><path d="M8 18h11a2 2 0 0 0 2-2V9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 5v6a3 3 0 0 1-3 3H5"/><path d="m9 10-4 4 4 4"/></symbol>
+  <symbol id="i-esc" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-rew" viewBox="0 0 24 24"><path d="M11 7 5 12l6 5z"/><path d="M19 7l-6 5 6 5z"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M13 7l6 5-6 5z"/><path d="M5 7l6 5-6 5z"/></symbol>
+  <symbol id="i-pp" viewBox="0 0 24 24"><path d="M6 5l8 7-8 7z"/><path d="M17 6v12M20.5 6v12"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6l9 6-9 6z"/><path d="M18 6v12"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6l-9 6 9 6z"/><path d="M6 6v12"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M5 4 3 6M19 4l2 2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 3v14"/><circle cx="12" cy="19" r="2"/><path d="M12 10 8 8V6M12 13l4-2V9"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.6 1.3a2.4 2.4 0 0 1-4 .4L15 15H9l-2 1.7a2.4 2.4 0 0 1-4-.4L2.4 15A5 5 0 0 1 7 8z"/><path d="M7 11v3M5.5 12.5h3"/></symbol>
+</svg>
+
+<div class="app">
+  <header>
+    <div class="logo"><svg class="ic" style="width:24px;height:24px;stroke-width:2.2"><use href="#i-game"/></svg></div>
+    <div class="who">
+      <b>GameMaster</b>
+      <div class="brand-sub">PC to console edition</div>
+    </div>
+    <button class="conn-chip tap" onclick="showTab('more')"><i class="dot" id="dot"></i><span id="connText">Поиск…</span></button>
+    <button class="hbtn tap" onclick="openKeyboard()" aria-label="Клавиатура"><svg class="ic"><use href="#i-kb"/></svg></button>
+  </header>
+
+  <main>
+    <!-- ================= ГЛАВНАЯ ================= -->
+    <section class="page active" id="page-couch">
+      <div class="greet" id="hello">Привет!</div>
+      <div class="alert" id="dialogAlert">
+        <svg class="ic" style="color:#ff8e9b"><use href="#i-alert"/></svg>
+        <div class="t"><b id="dlgTitle">Ошибка на ПК</b><span id="dlgText"></span></div>
+        <button class="tap" onclick="dismissDialog()">Нажать OK</button>
+      </div>
+
+      <!-- Диван -->
+      <div class="card couch" id="couchCard">
+        <div class="top">
+          <div class="bigic"><svg class="ic"><use href="#i-sofa"/></svg></div>
+          <div>
+            <h2 id="couchTitle">Режим «Диван»</h2>
+            <p id="couchSub">Steam, Xbox, YouTube и фильмы — крупно на мониторе.</p>
+          </div>
+        </div>
+        <button class="primary tap" onclick="couchMode()"><svg class="ic"><use href="#i-sofa"/></svg>Включить диван</button>
+        <div class="couch-actions">
+          <button class="qa tap" onclick="couchHome()"><svg class="ic"><use href="#i-home"/></svg>В меню</button>
+          <button class="qa tap" id="dpadToggle" onclick="toggleDpad()"><svg class="ic"><use href="#i-dpad"/></svg>Стрелки</button>
+          <button class="qa tap" onclick="couchSleep()"><svg class="ic"><use href="#i-moon"/></svg>Погасить</button>
+          <button class="qa red tap" onclick="couchExit()"><svg class="ic"><use href="#i-power"/></svg>Выйти</button>
+        </div>
+        <div class="dpad-wrap" id="dpadWrap">
+          <div class="dpad">
+            <span></span><button class="dk" onclick="couchNav('up')"><svg class="ic"><use href="#i-chev" transform="rotate(-90 12 12)"/></svg></button><span></span>
+            <button class="dk" onclick="couchNav('left')"><svg class="ic"><use href="#i-chev" transform="rotate(180 12 12)"/></svg></button>
+            <button class="dk ok" onclick="couchNav('ok')">OK</button>
+            <button class="dk" onclick="couchNav('right')"><svg class="ic"><use href="#i-chev"/></svg></button>
+            <button class="dk" onclick="couchNav('back')"><svg class="ic"><use href="#i-esc"/></svg></button>
+            <button class="dk" onclick="couchNav('down')"><svg class="ic"><use href="#i-chev" transform="rotate(90 12 12)"/></svg></button><span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Звук -->
+      <div class="card">
+        <div class="card-h">
+          <svg class="ic" style="color:#8fd4ff"><use href="#i-vol"/></svg>
+          <h3>Звук компьютера</h3>
+          <span class="hint" id="outLabel"></span>
+        </div>
+        <div class="seg">
+          <button class="sg out-btn tap" data-mode="headphones" onclick="setOutput('headphones')"><svg class="ic"><use href="#i-hp"/></svg>Наушники<small></small></button>
+          <button class="sg out-btn tap" data-mode="phone" onclick="setOutput('phone')"><svg class="ic"><use href="#i-phone"/></svg>Телефон<small></small></button>
+          <button class="sg out-btn tap" data-mode="speakers" onclick="setOutput('speakers')"><svg class="ic"><use href="#i-spk"/></svg>Колонки<small>скоро</small></button>
+        </div>
+        <div class="vol">
+          <button class="vbtn tap" id="muteBtn" onclick="toggleMute()" aria-label="Без звука"><svg class="ic"><use href="#i-vol" id="muteIc"/></svg></button>
+          <button class="vbtn tap" onclick="stepVolume(-5)" aria-label="Тише"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <input class="slider" id="volSlider" type="range" min="0" max="100" value="50">
+          <button class="vbtn tap" onclick="stepVolume(5)" aria-label="Громче"><svg class="ic"><use href="#i-plus"/></svg></button>
+          <span class="vval" id="volVal">—</span>
+        </div>
+        <div class="phone-line" id="phoneLine"><svg class="ic" style="width:16px;height:16px"><use href="#i-phone"/></svg><span id="audioStatus"></span></div>
+      </div>
+
+      <!-- Запустить -->
+      <div class="card">
+        <div class="card-h"><svg class="ic" style="color:#8fd4ff"><use href="#i-game"/></svg><h3>Запустить</h3></div>
+        <div class="apps" id="apps">
+          <button class="app-t tap" onclick="launchTile('steam')"><div class="app-i noimg" style="--c:rgba(26,159,255,.16)"><img data-asset="steam.png" alt=""><span class="fb" style="color:#5eb6ff">S</span></div>Steam</button>
+          <button class="app-t tap" onclick="launchTile('xbox')"><div class="app-i noimg" style="--c:rgba(46,204,64,.14)"><img data-asset="xbox.png" alt=""><span class="fb" style="color:#4fdc5c">X</span></div>Xbox</button>
+          <button class="app-t tap" onclick="launchTile('youtube')"><div class="app-i" style="--c:rgba(255,59,79,.15)">
+            <svg class="logo" viewBox="0 0 100 100"><rect x="6" y="20" width="88" height="60" rx="18" fill="#ff1f3a"/><path d="M42 36 L66 50 L42 64 Z" fill="#fff"/></svg></div>YouTube</button>
+          <button class="app-t tap" onclick="launchTile('spotify')"><div class="app-i" style="--c:rgba(30,215,96,.14)">
+            <svg class="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#1ed760"/><path d="M26 38 Q52 29 76 41" stroke="#06170c" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="M29 52 Q51 45 71 55" stroke="#06170c" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M32 65 Q50 59 66 67" stroke="#06170c" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg></div>Spotify</button>
+        </div>
+      </div>
+
+      <!-- Если зависло -->
+      <div class="card" style="padding:14px 14px 12px">
+        <div class="card-h" style="margin-bottom:10px"><svg class="ic" style="color:#ffc777"><use href="#i-bolt"/></svg><h3>Если что-то зависло</h3></div>
+        <div class="chips-row">
+          <button class="pill ok tap" onclick="dismissDialog()"><svg class="ic"><use href="#i-check"/></svg>Закрыть ошибку</button>
+          <button class="pill tap" onclick="key('escape')"><svg class="ic"><use href="#i-esc"/></svg>Esc</button>
+          <button class="pill tap" onclick="key('enter')"><svg class="ic"><use href="#i-enter"/></svg>Enter</button>
+          <button class="pill tap" onclick="key('alt+tab')"><svg class="ic"><use href="#i-swap"/></svg>Alt+Tab</button>
+          <button class="pill tap" onclick="openWindows()"><svg class="ic"><use href="#i-win"/></svg>Окна</button>
+          <button class="pill tap" onclick="api('/api/steam/focus')"><svg class="ic"><use href="#i-game"/></svg>Steam вперёд</button>
+          <button class="pill tap" onclick="key('alt+f4')"><svg class="ic"><use href="#i-x"/></svg>Alt+F4</button>
+          <button class="pill red tap" onclick="killForeground()"><svg class="ic"><use href="#i-xc"/></svg>Убить игру</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ПУЛЬТ ================= -->
+    <section class="page fixed" id="page-remote">
+      <div class="pad-wrap">
+        <div class="touchpad" id="touchpad">
+          <div class="pad-hint" id="padHint">
+            <svg class="ic"><use href="#i-mouse"/></svg><br>
+            Веди пальцем — курсор · тап — клик<br>
+            два пальца — прокрутка и ПКМ<br>
+            удержание — перетаскивание
+          </div>
+        </div>
+        <div class="scroll-strip" id="scrollStrip">
+          <svg class="ic" style="width:16px;height:16px"><use href="#i-chev" transform="rotate(-90 12 12)"/></svg>
+          <div class="lines"></div>
+          <svg class="ic" style="width:16px;height:16px"><use href="#i-chev" transform="rotate(90 12 12)"/></svg>
+        </div>
+      </div>
+      <div class="mouse-row">
+        <button class="mbtn" id="btnL">ЛКМ</button>
+        <button class="mbtn" id="btnR">ПКМ</button>
+        <button class="mbtn" id="btnDrag" onclick="toggleDrag()"><svg class="ic"><use href="#i-unlock" id="dragIc"/></svg><span id="dragTxt">Зажать</span></button>
+        <button class="mbtn kb" id="btnKb" onclick="toggleKeyboard()"><svg class="ic"><use href="#i-kb"/></svg><span>Текст</span></button>
+      </div>
+      <div class="kb-panel" id="kbPanel">
+        <form class="kb-input-row" onsubmit="event.preventDefault(); kbEnter();">
+          <button type="button" class="ibtn tap" onclick="voiceInput()" aria-label="Диктовка"><svg class="ic"><use href="#i-mic"/></svg></button>
+          <input class="kb-input" id="kbInput" type="text" placeholder="Печатай — сразу на ПК" autocomplete="off" enterkeyhint="enter" spellcheck="true">
+          <button type="submit" class="ibtn primary-b tap" aria-label="Enter"><svg class="ic"><use href="#i-enter"/></svg></button>
+        </form>
+        <div class="kb-mode">
+          <span id="kbModeHint">Каждая буква сразу печатается на ПК</span>
+          <div class="chips">
+            <button class="chip sel" id="modeLive" onclick="setKbMode('live')">Сразу</button>
+            <button class="chip" id="modePhrase" onclick="setKbMode('phrase')">Фразой</button>
+          </div>
+        </div>
+        <div class="keys">
+          <button class="key" data-rep="backspace">⌫</button>
+          <button class="key" onclick="key('escape')">Esc</button>
+          <button class="key" onclick="key('tab')">Tab</button>
+          <button class="key" data-rep="left">←</button>
+          <button class="key" data-rep="up">↑</button>
+          <button class="key" data-rep="down">↓</button>
+          <button class="key" data-rep="right">→</button>
+          <button class="key" data-rep="delete">Del</button>
+          <button class="key" onclick="key('ctrl+a')">Выделить всё</button>
+          <button class="key" onclick="key('ctrl+c')">Копировать</button>
+          <button class="key" onclick="key('ctrl+v')">Вставить</button>
+          <button class="key" onclick="key('ctrl+z')">Отменить</button>
+          <button class="key" data-rep="ctrl+backspace">⌫ слово</button>
+          <button class="key" onclick="key('ctrl+l')">Адрес</button>
+          <button class="key" onclick="key('ctrl+t')">Нов. вкладка</button>
+          <button class="key" onclick="key('f5')">F5</button>
+          <button class="key" onclick="key('f11')">F11</button>
+          <button class="key" onclick="key('win')">⊞ Win</button>
+          <button class="key" onclick="kbClear()">Очистить поле</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= МЕДИА ================= -->
+    <section class="page" id="page-media">
+      <div class="card">
+        <div class="card-h"><svg class="ic" style="color:#8fd4ff"><use href="#i-film"/></svg><h3>Видео</h3><span class="hint">YouTube, сайты, плееры</span></div>
+        <div class="player">
+          <button class="pbtn tap" onclick="api('/api/media/backward')" aria-label="Назад 10 секунд"><div><svg class="ic"><use href="#i-rew"/></svg><small>10 с</small></div></button>
+          <button class="pbtn big tap" onclick="api('/api/media/play_pause')" aria-label="Пауза"><svg class="ic"><use href="#i-pp"/></svg></button>
+          <button class="pbtn tap" onclick="api('/api/media/forward')" aria-label="Вперёд 10 секунд"><div><svg class="ic"><use href="#i-fwd"/></svg><small>10 с</small></div></button>
+        </div>
+        <div class="grid g3" style="margin-top:14px">
+          <button class="tile tap" onclick="api('/api/media/fullscreen')"><svg class="ic"><use href="#i-full"/></svg>Весь экран</button>
+          <button class="tile tap" onclick="api('/api/media/next')"><svg class="ic"><use href="#i-next"/></svg>След. видео</button>
+          <button class="tile tap" onclick="api('/api/media/back')"><svg class="ic"><use href="#i-esc"/></svg>Назад</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><svg class="ic" style="color:#8fd4ff"><use href="#i-pp"/></svg><h3>Музыка</h3><span class="hint">Spotify и др.</span></div>
+        <div class="grid g3">
+          <button class="tile tap" onclick="api('/api/music/prev', {})"><svg class="ic"><use href="#i-prev"/></svg>Предыдущий</button>
+          <button class="tile tap" onclick="api('/api/music/playpause', {})"><svg class="ic"><use href="#i-pp"/></svg>Пауза</button>
+          <button class="tile tap" onclick="api('/api/music/next', {})"><svg class="ic"><use href="#i-next"/></svg>Следующий</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><svg class="ic" style="color:#8fd4ff"><use href="#i-win"/></svg><h3>Окна и вкладки</h3></div>
+        <div class="grid g3">
+          <button class="tile tap" onclick="api('/api/media/close_tab')"><svg class="ic"><use href="#i-x"/></svg>Закрыть вкладку</button>
+          <button class="tile tap" onclick="api('/api/media/close_window')"><svg class="ic"><use href="#i-xc"/></svg>Закрыть окно</button>
+          <button class="tile tap" onclick="openWindows()"><svg class="ic"><use href="#i-win"/></svg>Все окна</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><svg class="ic" style="color:#8fd4ff"><use href="#i-tv"/></svg><h3>Экраны</h3></div>
+        <div class="grid g2">
+          <button class="tile tap" onclick="api('/api/tv/on', {mode:'clone'}, 'Дублирую экран...')"><svg class="ic"><use href="#i-tv"/></svg>Оба экрана<small>одинаковая картинка</small></button>
+          <button class="tile tap" onclick="api('/api/tv/on', {mode:'external'}, 'Переключаю на второй экран...')"><svg class="ic"><use href="#i-tv"/></svg>Только второй экран<small>телевизор</small></button>
+          <button class="tile tap" onclick="api('/api/tv/off', {}, 'Возвращаю монитор...')"><svg class="ic"><use href="#i-monitor"/></svg>Только монитор</button>
+          <button class="tile tap" onclick="api('/api/tv/on', {mode:'extend'}, 'Расширяю...')"><svg class="ic"><use href="#i-swap"/></svg>Два экрана<small>расширить</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= НАСТРОЙКИ ================= -->
+    <section class="page" id="page-more">
+      <div class="group-t">Компьютер</div>
+      <div class="list">
+        <div class="li li-col">
+          <div class="row" style="gap:12px">
+            <div class="lic green" style="width:34px;height:34px;border-radius:11px;display:grid;place-items:center"><svg class="ic"><use href="#i-monitor"/></svg></div>
+            <div class="lt"><b id="pcName">Компьютер</b><small id="connInfo">—</small></div>
+          </div>
+          <div class="row">
+            <input class="inp" id="hostInput" type="text" inputmode="decimal" placeholder="Адрес ПК, например 192.168.1.10">
+            <button class="sbtn ghost tap" onclick="discover(true)"><svg class="ic" style="width:18px;height:18px"><use href="#i-search"/></svg>Найти</button>
+          </div>
+          <div class="row">
+            <input class="inp" id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN с экрана ПК" maxlength="8">
+            <button class="sbtn tap" onclick="saveConn()">Сохранить</button>
+          </div>
+          <div id="pcPick" style="display:none;flex-direction:column;gap:8px"></div>
+          <button class="sbtn tap" id="appUpd" style="display:none;width:100%" onclick="openAppUpdate()">Обновить приложение</button>
+          <div class="muted" id="findHelp" style="display:none;font-size:13px;line-height:1.45">
+            <b>Компьютер не нашёлся.</b> Проверь по порядку:<br>
+            1. На ПК запущен GameMaster (ярлык на рабочем столе).<br>
+            2. Телефон и ПК в <b>одной</b> сети Wi-Fi — не в гостевой и без VPN на телефоне.<br>
+            3. Брандмауэр Windows: если при первом запуске было окно про «python» — нужно было нажать «Разрешить». Проще всего переустановить GameMaster и согласиться на вопрос про доступ из сети.<br>
+            4. Адрес можно ввести вручную: на ПК открой GameMaster → ⚙ Настройки → «Телефон» — там адрес и PIN.<br>
+            5. Или подключи телефон кабелем (см. ниже).
+          </div>
+        </div>
+        <details class="help">
+          <summary class="li"><div class="lic"><svg class="ic"><use href="#i-usb"/></svg></div>
+            <div class="lt"><b>Подключение по кабелю</b><small id="usbInfo">Кабель не подключён.</small></div>
+            <svg class="ic chev"><use href="#i-chev"/></svg></summary>
+          <div class="help-body muted">Воткни телефон в ПК кабелем — звук и пульт сами перейдут на кабель (без задержек Wi-Fi), телефон будет заряжаться.<br>
+            • <b>USB-модем</b>: Настройки → Точка доступа → USB-модем. Учти: компьютер может начать ходить в интернет через мобильную сеть телефона.<br>
+            • <b>Отладка по USB</b>: О телефоне → 7 раз «Номер сборки» → Для разработчиков → Отладка по USB → «Разрешить». Интернет компьютера не трогает.</div>
+        </details>
+      </div>
+
+      <div class="group-t">Звук на телефоне</div>
+      <div class="list">
+        <div class="li li-col">
+          <div class="lt"><b>Задержка</b><small>«Авто» сама держит самую маленькую задержку без заиканий</small></div>
+          <div class="chips" id="bufChips">
+            <button class="chip" data-v="0">Авто</button>
+            <button class="chip" data-v="30">Мин. 30 мс</button>
+            <button class="chip" data-v="60">Обычно 60</button>
+            <button class="chip" data-v="120">Стабильно 120</button>
+            <button class="chip" data-v="250">Плохой Wi-Fi 250</button>
+          </div>
+        </div>
+        <div class="li li-col">
+          <div class="lt"><b>Канал по Wi-Fi</b><small>«Авто» сам выберет лучший</small></div>
+          <div class="chips" id="modeChips">
+            <button class="chip" data-v="auto">Авто</button>
+            <button class="chip" data-v="udp">UDP — быстрее</button>
+            <button class="chip" data-v="tcp">TCP — надёжнее</button>
+          </div>
+        </div>
+        <button class="li tap" id="battBtn" onclick="openBattery()"><div class="lic violet"><svg class="ic"><use href="#i-bolt"/></svg></div>
+          <div class="lt"><b>Разрешить работу в фоне</b><small>Если звук обрывается с выключенным экраном</small></div><svg class="ic chev"><use href="#i-chev"/></svg></button>
+      </div>
+
+      <div class="group-t">Диванный экран</div>
+      <div class="list">
+        <div class="li li-col">
+          <div class="lt"><b>Масштаб, пока открыт диван</b><small>Потом сам вернётся. Windows умеет только шаги по 25%.</small></div>
+          <div class="chips" id="scaleChips">
+            <button class="chip" data-v="pc">Авто</button>
+            <button class="chip" data-v="0">Не менять</button>
+            <button class="chip" data-v="125">125%</button>
+            <button class="chip" data-v="150">150%</button>
+            <button class="chip" data-v="175">175%</button>
+          </div>
+        </div>
+        <div class="li"><div class="lic"><svg class="ic"><use href="#i-sofa"/></svg></div>
+          <div class="lt"><b>Открывать сам</b><small>При включении ПК, после сна и по кнопке Home на геймпаде</small></div><div class="switch" id="swCouchAuto"></div></div>
+        <div class="li li-col">
+          <div class="lt"><b>После «Погасить» уснуть по-настоящему через</b><small>Пока не уснул — разбудит Home на геймпаде. После — только мышь</small></div>
+          <div class="chips" id="dozeChips">
+            <button class="chip" data-v="60">1 час</button>
+            <button class="chip" data-v="180">3 часа</button>
+            <button class="chip" data-v="360">6 часов</button>
+            <button class="chip" data-v="0">Никогда</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-t">Язык</div>
+      <div class="list">
+        <div class="li li-col">
+          <div class="chips" id="langChips">
+            <button class="chip" data-v="">Авто</button>
+            <button class="chip" data-v="ru" translate="no">Русский</button>
+            <button class="chip" data-v="uk" translate="no">Українська</button>
+            <button class="chip" data-v="en" translate="no">English</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-t">Панель</div>
+      <div class="list">
+        <div class="li li-col">
+          <div class="lt"><b>Плитки главного экрана</b><small>Скрой лишнее, переставь и добавь любые сайты — появятся на экране ПК и здесь</small></div>
+          <div id="tileList"></div>
+          <input class="inp" id="tileTitle" placeholder="Название сайта" maxlength="24" autocomplete="off">
+          <div class="row">
+            <input class="inp" id="tileUrl" type="url" inputmode="url" placeholder="Адрес, например example.com" maxlength="500" autocomplete="off" autocapitalize="off">
+            <button class="sbtn tap" id="tileAddBtn" onclick="tileAdd()">Добавить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-t">Тачпад</div>
+      <div class="list">
+        <div class="li li-col">
+          <div class="lt"><b>Скорость курсора: <span id="sensVal">1.6</span></b></div>
+          <input class="plain" type="range" id="sensRange" min="0.5" max="4" step="0.1">
+        </div>
+        <div class="li"><div class="lt"><b>Ускорение</b><small>Быстрый жест — курсор улетает дальше</small></div><div class="switch" id="swAccel"></div></div>
+        <div class="li"><div class="lt"><b>Прокрутка как на телефоне</b><small>Страница едет за пальцами</small></div><div class="switch" id="swNatural"></div></div>
+        <div class="li"><div class="lt"><b>Вибрация</b><small>Отклик на нажатия</small></div><div class="switch" id="swVib"></div></div>
+        <div class="li"><div class="lt"><b>Не гасить экран телефона</b><small>Пока приложение открыто</small></div><div class="switch" id="swKeepOn"></div></div>
+      </div>
+
+      <div class="group-t">Питание ПК</div>
+      <div class="list">
+        <button class="li tap" onclick="power('display_off')"><div class="lic"><svg class="ic"><use href="#i-monitor"/></svg></div>
+          <div class="lt"><b>Погасить (умный сон)</b><small>Экран выкл, режим экономии. Разбудит Home на геймпаде</small></div></button>
+        <button class="li tap" onclick="power('sleep','Отправить ПК в сон? Разбудить можно только мышью или клавиатурой — геймпад не разбудит.')"><div class="lic violet"><svg class="ic"><use href="#i-moon"/></svg></div>
+          <div class="lt"><b>Настоящий сон</b><small>Разбудить — только мышью или клавиатурой</small></div></button>
+        <button class="li tap" onclick="power('reboot','Перезагрузить ПК?')"><div class="lic"><svg class="ic"><use href="#i-refresh"/></svg></div>
+          <div class="lt"><b>Перезагрузка</b><small>Через 15 секунд</small></div></button>
+        <button class="li tap" onclick="power('shutdown','Выключить ПК?')"><div class="lic red"><svg class="ic"><use href="#i-power"/></svg></div>
+          <div class="lt"><b>Выключить</b><small>Через 15 секунд</small></div></button>
+        <button class="li tap" onclick="power('cancel')"><div class="lic"><svg class="ic"><use href="#i-x"/></svg></div>
+          <div class="lt"><b>Отменить выключение</b></div></button>
+        <button class="li tap" onclick="power('lock','Заблокировать ПК?')"><div class="lic"><svg class="ic"><use href="#i-lock"/></svg></div>
+          <div class="lt"><b>Заблокировать</b></div></button>
+        <button class="li tap" onclick="wakePc()"><div class="lic green"><svg class="ic"><use href="#i-alarm"/></svg></div>
+          <div class="lt"><b>Разбудить ПК</b><small>Wake-on-LAN, если сетевая карта умеет</small></div></button>
+      </div>
+
+      <div class="group-t">Команда GameMaster</div>
+      <div class="list">
+        <div class="li">
+          <input class="inp" id="cmdInput" type="text" placeholder="например: найди на ютубе лофи" enterkeyhint="send"
+                 onkeydown="if(event.key==='Enter'){event.preventDefault();sendCommand()}">
+          <button class="sbtn tap" onclick="sendCommand()"><svg class="ic" style="width:18px;height:18px"><use href="#i-send"/></svg></button>
+        </div>
+      </div>
+
+      <div class="muted" id="aboutInfo" style="text-align:center;padding:6px 0 4px">GameMaster</div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-tab="couch" class="active" onclick="showTab('couch')"><svg class="ic"><use href="#i-home"/></svg>Главная</button>
+    <button data-tab="remote" onclick="showTab('remote')"><svg class="ic"><use href="#i-mouse"/></svg>Пульт</button>
+    <button data-tab="media" onclick="showTab('media')"><svg class="ic"><use href="#i-film"/></svg>Медиа</button>
+    <button data-tab="more" onclick="showTab('more')"><svg class="ic"><use href="#i-set"/></svg>Настройки</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="sheet-bg" id="sheetBg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <h3><span>Окна на компьютере</span><button class="hbtn tap" style="width:40px;height:40px" onclick="openWindows()"><svg class="ic"><use href="#i-refresh"/></svg></button></h3>
+  <div id="winList"><div class="muted">Загрузка...</div></div>
+</div>
+
+<script>
+'use strict';
+// ====================================================================== state
+const $ = (id) => document.getElementById(id);
+const NATIVE = !!(window.Android && window.Android.isNativeApp);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('jarvis_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('jarvis_' + k, JSON.stringify(v)); } catch (e) {} },
+};
+let legacyHost = null;
+try { legacyHost = localStorage.getItem('jarvis_server_ip'); } catch (e) {}
+const pageHost = (location.protocol.startsWith('http') && location.host) ? location.host : '';
+
+const S = {
+  host: LS.get('host', pageHost || legacyHost || ''),
+  pin: LS.get('pin', ''),
+  pins: LS.get('pins', {}),       // имя ПК -> его PIN: у каждого компьютера свой
+  pinPc: LS.get('pinPc', LS.get('pcName', '')),   // какому ПК принадлежит текущий S.pin ('' — ещё не знаем)
+  sens: LS.get('sens', 1.6),
+  accel: LS.get('accel', true),
+  natural: LS.get('natural', true),
+  vib: LS.get('vib', true),
+  keepOn: LS.get('keepOn', false),
+  // 0 = «Авто» (подстраивается сам). Старое значение по умолчанию 60 мс переводим на «Авто» один раз.
+  audioBuf: LS.get('bufAuto', false) ? LS.get('audioBuf', 0) : (LS.set('bufAuto', true), LS.set('audioBuf', 0), 0),
+  audioMode: LS.get('audioMode', 'auto'),
+  mac: LS.get('mac', ''),
+  kbMode: LS.get('kbMode', 'live'),
+  couchScale: LS.get('couchScale', 'pc'),   // 'pc' — как настроено на компьютере
+};
+// По кабелю: «Отладка по USB» → ПК доступен как 127.0.0.1 (adb-туннель), «USB-модем» → по IP в проводной сети.
+let USB_HP = '';
+let usbOk = false, usbMode = '';
+function wifiHostPort() { const h = (S.host || '').trim(); return !h ? '' : (h.includes(':') ? h : h + ':5050'); }
+function hostPort() { return usbOk ? USB_HP : wifiHostPort(); }
+function hostIp() { return hostPort().split(':')[0]; }
+function wifiIp() { return wifiHostPort().split(':')[0]; }
+
+let online = false, authorized = true, pcName = '', userName = '', failCount = 0, discovering = false, pinLocked = false;
+let discoverManual = false, discoverMisses = 0, lastAutoDiscover = 0;
+let couchOpen = false;
+
+// PIN у каждого компьютера свой: чужой PIN на другой компьютер не отправляем
+if (S.pinPc && S.pin && !S.pins[S.pinPc]) { S.pins[S.pinPc] = S.pin; LS.set('pins', S.pins); }
+function usePin(pc) {
+  S.pinPc = pc; S.pin = S.pins[pc] || '';
+  LS.set('pinPc', S.pinPc); LS.set('pin', S.pin);
+  if (document.activeElement !== $('pinInput')) $('pinInput').value = S.pin;
+}
+function pinWorks(pc) {
+  if (S.pinPc === pc && S.pins[pc] === S.pin) return;
+  S.pinPc = pc; S.pins[pc] = S.pin;
+  LS.set('pinPc', pc); LS.set('pins', S.pins); LS.set('pin', S.pin);
+}
+
+// ====================================================================== ui helpers
+let toastTimer = null;
+function toast(msg, isErr) {
+  if (!msg) return;
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.toggle('err', !!isErr);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function vib(ms) { if (S.vib && NATIVE && window.Android.vibrate) { try { window.Android.vibrate(ms || 12); } catch (e) {} } }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function setSwitch(el, on) { el.classList.toggle('on', !!on); }
+
+function showTab(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  LS.set('tab', name);
+  if (name !== 'remote') hideKeyboard();
+  if (name === 'couch') { pollDialogs(); refreshVolume(); }
+  if (name === 'more' && window.loadCouchSettings) { window.loadCouchSettings(); tilesLoad(); }
+}
+
+function greet() {
+  const h = new Date().getHours();
+  const part = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
+  $('hello').textContent = part + (userName ? ', ' + userName : '');
+}
+
+// ====================================================================== network
+function url(path) { return 'http://' + hostPort() + path; }
+
+async function fetchT(path, opts, timeout) {
+  const ctl = new AbortController();
+  const tm = setTimeout(() => ctl.abort(), timeout || 4000);
+  try {
+    const headers = Object.assign({ 'Content-Type': 'application/json', 'X-Jarvis-Pin': S.pin || '' }, (opts && opts.headers) || {});
+    return await fetch(url(path), Object.assign({}, opts, { headers, signal: ctl.signal }));
+  } finally { clearTimeout(tm); }
+}
+
+async function api(path, body, pendingMsg, method) {
+  vib(10);
+  if (!hostPort()) { toast('Сначала найдите компьютер в настройках', true); showTab('more'); return null; }
+  if (pendingMsg) toast(pendingMsg);
+  try {
+    const res = await fetchT(path, { method: method || 'POST', body: method === 'GET' ? undefined : JSON.stringify(body || {}) }, 15000);
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { onAuthFail(); return null; }
+    if (data.message) toast(data.message, data.ok === false);
+    return data;
+  } catch (e) {
+    toast('Нет связи с компьютером', true);
+    return null;
+  }
+}
+function apiGet(path) { return fetchT(path, { method: 'GET' }, 5000).then(r => r.status === 401 ? (onAuthFail(), null) : r.json()).catch(() => null); }
+
+function onAuthFail() {
+  authorized = false;
+  updateConnUi();
+  toast(pinLocked ? 'Слишком много неверных PIN — подожди минуту' : 'Введите PIN: на ПК открой GameMaster → ⚙ Настройки → Телефон', true);
+  showTab('more');
+  setTimeout(() => $('pinInput').focus(), 200);
+}
+
+async function probeUsb() {
+  if (!NATIVE || !window.Android.getUsbHost) return '';
+  const h = window.Android.getUsbHost();
+  if (!h) return '';
+  const hp = h + ':5050';
+  const ctl = new AbortController();
+  const tm = setTimeout(() => ctl.abort(), 800);
+  try { const r = await fetch('http://' + hp + '/api/status', { signal: ctl.signal }); return r.ok ? hp : ''; }
+  catch (e) { return ''; }
+  finally { clearTimeout(tm); }
+}
+
+async function checkConnection() {
+  const hp = await probeUsb();
+  if ((hp !== '') !== usbOk || (hp && hp !== USB_HP)) {
+    usbOk = hp !== '';
+    USB_HP = hp;
+    usbMode = usbOk && window.Android.getUsbMode ? window.Android.getUsbMode() : '';
+    toast(usbOk ? 'Подключено по кабелю — звук и пульт идут через USB' : 'Кабель отключён — работаю по Wi-Fi');
+    connectWS(true); setLogos();
+  }
+  if (!hostPort()) { online = false; updateConnUi(); autoDiscover(); return; }
+  try {
+    const res = await fetchT('/api/status', { method: 'GET' }, 2500);
+    const st = await res.json();
+    const wasOnline = online;
+    online = true; failCount = 0;
+    authorized = st.authorized !== false;
+    if (st.pc) {
+      if (authorized) pinWorks(st.pc);
+      else if (S.pinPc && S.pinPc !== st.pc) { usePin(st.pc); connectWS(true); if (S.pin) setTimeout(checkConnection, 100); }
+    }
+    checkAppUpdate(st.apk);
+    pinLocked = !!st.locked;
+    pcName = st.pc || '';
+    $('findHelp').style.display = 'none';
+    if (st.user && userName !== st.user) { userName = st.user; greet(); }
+    if (st.mac) { S.mac = st.mac; LS.set('mac', st.mac); }
+    $('pcName').textContent = st.pc || 'Компьютер';
+    if (st.pc && authorized) LS.set('pcName', st.pc);
+    $('connInfo').innerHTML = `${esc(st.ip || hostIp())} · GameMaster ${esc(st.version || '?')}` +
+      (!authorized && st.auth_required ? '<br><b style="color:#ff8e9b">' + (pinLocked ? 'Слишком много неверных PIN — подожди минуту' : 'Нужен PIN: на ПК GameMaster → ⚙ → Телефон') + '</b>' : '');
+    $('usbInfo').innerHTML = usbStatusText(st.usb);
+    if (st.couch) renderCouch(!!st.couch.open);
+    if (st.tiles) paintApps(st.tiles);
+    if (!wasOnline) { setLogos(); refreshVolume(); refreshOutputs(); }
+    if (!wsOk() && authorized) connectWS();
+  } catch (e) {
+    online = false;
+    failCount++;
+    if (failCount % 20 === 3) autoDiscover(true);   // ПК мог получить новый IP — ищем сразу и потом раз в минуту
+  }
+  updateConnUi();
+}
+
+function updateConnUi() {
+  const dot = $('dot'), txt = $('connText');
+  if (!hostPort()) { dot.className = 'dot'; txt.textContent = 'Найти ПК'; return; }
+  if (!online) { dot.className = 'dot'; txt.textContent = 'Нет связи'; return; }
+  if (!authorized) { dot.className = 'dot warn'; txt.textContent = 'Нужен PIN'; return; }
+  dot.className = 'dot on';
+  txt.textContent = !wsOk() ? 'Подключаюсь' : usbOk ? 'Кабель' : 'Wi-Fi';
+}
+
+function usbStatusText(u) {
+  if (usbOk) return 'Подключено по кабелю (' + (usbMode === 'adb' ? 'отладка по USB' : 'USB-модем') + ')';
+  if (!u || !u.available) return 'На ПК не найден adb — работает только режим USB-модема';
+  const devs = u.devices || [];
+  if (devs.some(d => d.state === 'unauthorized')) return 'Разрешите отладку по USB в окне на телефоне';
+  if (devs.some(d => d.tunnel)) return 'Кабель найден — подключаюсь...';
+  return 'Кабель не подключён';
+}
+
+// логотипы Steam/Xbox берём с ПК (настоящие)
+function setLogos() {
+  if (!hostPort()) return;
+  document.querySelectorAll('img[data-asset]').forEach(img => {
+    // логотипы открыты без PIN — в адрес картинки его не подставляем
+    const src = url('/couch/assets/' + img.dataset.asset);
+    if (img.getAttribute('src') === src) return;
+    // пока логотип не загрузился (или нет связи) — показываем букву
+    img.onload = () => img.parentElement.classList.remove('noimg');
+    img.onerror = () => img.parentElement.classList.add('noimg');
+    img.src = src;
+  });
+}
+
+// ---------- поиск ПК в сети
+function discover(manual) {
+  if (!NATIVE || !window.Android.discover) {
+    if (manual) toast('Автопоиск работает в приложении. Введите адрес вручную.', true);
+    return;
+  }
+  discovering = true;
+  discoverManual = !!manual;
+  if (manual) toast('Ищу компьютер в сети...');
+  window.Android.discover();
+}
+// автопоиск: сразу, через 10 с, потом раз в 30 с — без красной плашки каждые три секунды
+function autoDiscover(force) {
+  if (!NATIVE || discovering || document.hidden) return;
+  const now = Date.now();
+  const gap = discoverMisses === 0 ? 0 : discoverMisses === 1 ? 10000 : 30000;
+  if (!force && now - lastAutoDiscover < gap) return;
+  lastAutoDiscover = now;
+  discover(false);
+}
+window.onDiscovered = function (list) {
+  discovering = false;
+  const manual = discoverManual; discoverManual = false;
+  list = (list || []).filter(pc => pc && pc.ip);
+  if (!list.length) {
+    discoverMisses++;
+    // подсказку показываем только когда компьютер вообще не настроен или искали кнопкой
+    if (manual || !wifiHostPort()) $('findHelp').style.display = '';
+    if (manual) toast('Компьютер с GameMaster не найден в этой сети Wi-Fi', true);
+    return;
+  }
+  discoverMisses = 0;
+  $('findHelp').style.display = 'none';
+  if (manual && list.length > 1) { pickPc(list); return; }
+  $('pcPick').style.display = 'none';
+  // если ответило несколько компьютеров — берём тот, к которому уже подключались (по имени), а не первый попавшийся
+  const known = LS.get('pcName', '');
+  const pc = list.find(p => known && p.name === known) || (manual || !wifiHostPort() ? list[0] : null);
+  if (!pc) return;
+  usePc(pc, manual);
+};
+// нашлось несколько компьютеров — даём выбрать
+function pickPc(list) {
+  const box = $('pcPick'); box.innerHTML = '<div class="muted" style="font-size:13px">Нашлось несколько компьютеров — выбери:</div>';
+  list.forEach(pc => {
+    const b = document.createElement('button'); b.className = 'sbtn ghost tap'; b.style.width = '100%';
+    b.textContent = (pc.name || 'Компьютер') + ' · ' + pc.ip;
+    b.onclick = () => { box.style.display = 'none'; usePc(pc, true); };
+    box.appendChild(b);
+  });
+  box.style.display = 'flex';
+}
+function usePc(pc, manual) {
+  const hp = pc.ip + ':' + (pc.port || 5050);
+  if (hp !== wifiHostPort()) {
+    S.host = hp; LS.set('host', hp);
+    $('hostInput').value = pc.ip;
+    if (pc.name) usePin(pc.name);
+    toast('Найден компьютер: ' + (pc.name || pc.ip));
+    reconnectAll();
+    if (!S.pin) setTimeout(() => { if (!authorized) { showTab('more'); $('pinInput').focus(); } }, 1500);
+  } else if (manual) toast('Это тот же компьютер: ' + (pc.name || pc.ip));
+}
+function saveConn() {
+  const h = $('hostInput').value.trim().replace(/,/g, '.').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  if (h && !/^[\w.\-]+(:\d{2,5})?$/.test(h)) { toast('Адрес выглядит неправильно. Пример: 192.168.1.10', true); return; }
+  if (h) { S.host = h.includes(':') ? h : h + ':5050'; LS.set('host', S.host); }
+  S.pin = $('pinInput').value.replace(/\s/g, ''); LS.set('pin', S.pin);
+  S.pinPc = ''; LS.set('pinPc', '');   // чей это PIN, узнаем из ответа компьютера
+  if (!hostPort()) { toast('Сохранено. Теперь найди компьютер кнопкой «Найти»'); return; }
+  toast('Проверяю...');
+  fetchT('/api/status', { method: 'GET' }, 4000).then(r => r.json()).then(st => {
+    if (st.locked) toast('Слишком много неверных PIN — подожди минуту и попробуй снова', true);
+    else if (st.authorized === false) toast('PIN не подошёл. Он на ПК: GameMaster → ⚙ Настройки → Телефон', true);
+    else toast('Подключено: ' + (st.pc || 'компьютер'));
+    reconnectAll();
+  }).catch(() => { toast('Компьютер по этому адресу не отвечает', true); reconnectAll(); });
+}
+function reconnectAll() {
+  connectWS(true);
+  checkConnection();
+  setLogos();
+  if (audioOn()) startAudio();
+}
+
+// ---------- websocket (быстрый канал мыши и клавиатуры)
+let ws = null, wsTimer = null;
+function wsOk() { return ws && ws.readyState === 1; }
+function connectWS(force) {
+  if (!hostPort()) return;
+  if (ws && !force && (ws.readyState === 0 || ws.readyState === 1)) return;
+  try { if (ws) { ws.onclose = null; ws.close(); } } catch (e) {}
+  try {
+    ws = new WebSocket('ws://' + hostPort() + '/ws/input?pin=' + encodeURIComponent(S.pin || ''));
+    ws.onopen = () => { updateConnUi(); };
+    // Команды с ПК: на диванном экране выбрали «Телефон» / «Наушники»
+    ws.onmessage = (ev) => {
+      let m = null;
+      try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (m.type !== 'cmd') return;
+      if (m.cmd === 'audio_start' && !audioOn()) { startAudio(); if (!document.hidden) toast('Звук компьютера переключён на телефон'); }
+      if (m.cmd === 'audio_stop' && audioOn()) { stopAudio(); toast('Звук компьютера ушёл в другой выход'); }
+      setTimeout(() => { updateAudioUi(); refreshOutputs(); }, 400);
+    };
+    ws.onclose = () => {
+      updateConnUi(); clearTimeout(wsTimer);
+      // PIN неверный — переподключением его не исправить: ждём, пока checkConnection увидит, что нас пустили
+      wsTimer = setTimeout(() => { if (authorized && online) connectWS(); }, 1500);
+    };
+    ws.onerror = () => {};
+  } catch (e) {}
+}
+function send(msg) {
+  if (wsOk()) { ws.send(JSON.stringify(msg)); return true; }
+  const map = { click: '/api/mouse/click', down: '/api/mouse/down', up: '/api/mouse/up', release: '/api/mouse/release',
+    type: '/api/keyboard/type', key: '/api/keyboard/key', edit: '/api/keyboard/edit', scroll: '/api/mouse/scroll', move: '/api/mouse/move' };
+  const p = map[msg.type];
+  // движения и прокрутку без быстрого канала не шлём: каждое было бы отдельным запросом и приходило бы с опозданием
+  if (msg.type === 'move' || msg.type === 'scroll') { linkLostToast(); return false; }
+  if (p && hostPort()) fetchT(p, { method: 'POST', body: JSON.stringify(msg) }, 3000)
+    .then(r => { if (r.status === 401) linkLostToast(); }).catch(() => linkLostToast());
+  return false;
+}
+let lastLinkToast = 0;
+function linkLostToast() {
+  const now = Date.now();
+  if (now - lastLinkToast < 4000) return;
+  lastLinkToast = now;
+  toast(!online ? 'Нет связи с компьютером' : !authorized ? 'Нужен PIN — вкладка «Настройки»' : 'Подключаюсь к компьютеру...', true);
+}
+function key(k) { vib(10); send({ type: 'key', key: k }); }
+
+// ====================================================================== диван
+function renderCouch(open) {
+  couchOpen = open;
+  $('couchCard').classList.toggle('on', open);
+  $('couchTitle').textContent = open ? 'Диван на мониторе' : 'Режим «Диван»';
+  $('couchSub').textContent = open ? 'Выбирай мышкой с пульта, стрелками или геймпадом.'
+                                   : 'Steam, Xbox, YouTube и фильмы — крупно на мониторе.';
+  if (!open) { $('dpadWrap').classList.remove('show'); $('dpadToggle').classList.remove('sel'); }
+}
+async function couchMode() {
+  vib(25);
+  // только открываем GameMaster на ПК: звук остаётся там, где выбран (на телефон — только своей кнопкой «Телефон»)
+  const d = await api('/api/couch/screen/open', S.couchScale === 'pc' ? {} : { scale: S.couchScale }, 'Открываю экран на мониторе...');
+  if (d && d.ok) renderCouch(true);
+}
+// «В меню»: закрыть открытые сайты (YouTube и другие) и вывести GameMaster на монитор
+async function couchHome() {
+  await api('/api/couch/home', {});
+  api('/api/couch/screen/open', S.couchScale === 'pc' ? {} : { scale: S.couchScale });
+}
+async function couchExit() {
+  if (!confirm('Закрыть диванный экран и вернуться на рабочий стол?')) return;
+  const d = await api('/api/couch/screen/close', {}, 'Выхожу на рабочий стол...');
+  if (d && d.ok) renderCouch(false);
+}
+// «Погасить»: монитор выключается, ПК не спит — проснётся от кнопки Home на геймпаде.
+// (Из настоящего сна геймпад не будит — он в «Настройки → Питание ПК → Сон».)
+function couchSleep() { power('display_off'); }
+function toggleDpad() {
+  vib(10);
+  const show = !$('dpadWrap').classList.contains('show');
+  $('dpadWrap').classList.toggle('show', show);
+  $('dpadToggle').classList.toggle('sel', show);
+}
+function couchNav(dir) {
+  vib(10);
+  if (wsOk()) send({ type: 'nav', dir });
+  else api('/api/couch/nav', { dir });
+}
+let appNames = {};
+function launchTile(id) {
+  const names = { steam: 'Steam Big Picture', xbox: 'Xbox', youtube: 'YouTube', spotify: 'Spotify' };
+  api('/api/couch/launch', { id }, 'Открываю ' + (appNames[id] || names[id] || 'сайт') + '...');
+}
+
+async function dismissDialog() {
+  vib(20);
+  await api('/api/dialogs/dismiss', { key: 'enter' });
+  setTimeout(pollDialogs, 700);
+}
+async function killForeground() {
+  if (!confirm('Принудительно закрыть активное окно (зависшую игру)? Несохранённый прогресс пропадёт.')) return;
+  await api('/api/windows/kill_foreground');
+}
+
+let dialogTimer = null;
+async function pollDialogs() {
+  clearTimeout(dialogTimer);
+  const onHome = $('page-couch').classList.contains('active');
+  if (online && authorized && onHome && !document.hidden) {
+    refreshOutputs();
+    refreshVolume();
+    const d = await apiGet('/api/dialogs');
+    const list = (d && d.dialogs) || [];
+    const a = $('dialogAlert');
+    if (list.length) {
+      $('dlgTitle').textContent = list[0].title || list[0].exe || 'Окно на компьютере';
+      $('dlgText').textContent = list[0].text || (list[0].exe ? 'Программа: ' + list[0].exe : '');
+      a.classList.add('show');
+    } else a.classList.remove('show');
+  }
+  dialogTimer = setTimeout(pollDialogs, 4000);
+}
+
+async function openWindows() {
+  $('sheetBg').classList.add('show'); $('sheet').classList.add('show');
+  const d = await apiGet('/api/windows');
+  const list = (d && d.windows) || [];
+  $('winList').innerHTML = list.length ? '' : '<div class="muted">Окон не найдено</div>';
+  const ic = (id) => `<svg class="ic" style="width:18px;height:18px"><use href="#${id}"/></svg>`;
+  list.forEach(w => {
+    const row = document.createElement('div');
+    row.className = 'win' + (w.active ? ' active-w' : '');
+    row.innerHTML = `<div class="wt"><b translate="no">${esc(w.title)}</b><small>${esc(w.exe || '')}${w.active ? ' · сейчас' : ''}</small></div>`;
+    const bF = document.createElement('button'); bF.innerHTML = ic('i-chev'); bF.title = 'Переключиться';
+    bF.onclick = async () => { await api('/api/windows/focus', { id: w.id }); closeSheet(); };
+    const bC = document.createElement('button'); bC.innerHTML = ic('i-x'); bC.title = 'Закрыть';
+    bC.onclick = async () => { await api('/api/windows/close', { id: w.id }); setTimeout(openWindows, 600); };
+    const bK = document.createElement('button'); bK.innerHTML = ic('i-xc'); bK.className = 'k'; bK.title = 'Убить процесс';
+    bK.onclick = async () => { if (confirm('Принудительно завершить «' + w.title + '»?')) { await api('/api/windows/kill', { id: w.id }); setTimeout(openWindows, 600); } };
+    row.append(bF, bC, bK);
+    $('winList').appendChild(row);
+  });
+}
+function closeSheet() { $('sheetBg').classList.remove('show'); $('sheet').classList.remove('show'); }
+
+// ====================================================================== громкость ПК
+let volLevel = 50, volMuted = false, volSendTimer = null, volTouchAt = 0;
+function paintVolume() {
+  const s = $('volSlider');
+  s.value = volLevel;
+  s.style.setProperty('--p', volLevel + '%');
+  $('volVal').textContent = volMuted ? 'выкл' : volLevel + '%';
+  $('muteIc').setAttribute('href', volMuted ? '#i-mute' : '#i-vol');
+  $('muteBtn').classList.toggle('muted', volMuted);
+}
+async function refreshVolume() {
+  if (!online || !authorized || Date.now() - volTouchAt < 2500) return;
+  const d = await apiGet('/api/volume');
+  if (d && d.level !== null && d.level !== undefined) { volLevel = d.level; volMuted = !!d.muted; paintVolume(); }
+}
+function setVolume(level) {
+  volLevel = Math.max(0, Math.min(100, Math.round(level)));
+  volMuted = false; volTouchAt = Date.now();
+  paintVolume();
+  clearTimeout(volSendTimer);
+  volSendTimer = setTimeout(() => {
+    if (hostPort()) fetchT('/api/volume/set', { method: 'POST', body: JSON.stringify({ level: volLevel }) }, 3000).catch(() => {});
+  }, 80);
+}
+function stepVolume(d) { vib(10); setVolume(volLevel + d); }
+async function toggleMute() {
+  vib(15); volTouchAt = Date.now();
+  volMuted = !volMuted; paintVolume();
+  if (hostPort()) fetchT('/api/media/volume/mute', { method: 'POST', body: '{}' }, 3000).catch(() => {});
+}
+$('volSlider').addEventListener('input', (e) => setVolume(+e.target.value));
+
+// ====================================================================== звук на телефоне
+function audioOn() { if (!NATIVE) return false; try { return JSON.parse(window.Android.getAudioState()).running; } catch (e) { return false; } }
+function startAudio() {
+  if (!NATIVE) { toast('Звук на телефон работает в приложении GameMaster для Android', true); return; }
+  if (!wifiHostPort() && !usbOk) { toast('Сначала найдите компьютер или подключите кабель', true); return; }
+  try { window.Android.startAudio(wifiIp(), S.pin || '', S.audioMode, S.audioBuf); }   // сервис сам выберет кабель или Wi-Fi
+  catch (e) { toast('Не удалось включить звук', true); }
+}
+// Android не дал запустить звук из свёрнутого приложения
+window.onAudioStartFailed = function () { toast('Открой GameMaster на телефоне и нажми «Телефон» ещё раз', true); updateAudioUi(); };
+function stopAudio() { if (NATIVE) window.Android.stopAudio(); }
+
+// куда идёт звук ПК: наушники / телефон / колонки (повторное нажатие на «Телефон» — выключить)
+async function setOutput(mode) {
+  vib(15);
+  const d = await api('/api/audio/output', { mode, toggle: true });
+  if (d && d.off) { if (audioOn()) stopAudio(); }
+  else if (d && d.ok && mode === 'phone' && !audioOn()) startAudio();
+  if (d && d.outputs) paintOutputs(d.outputs);
+  setTimeout(updateAudioUi, 500);
+}
+async function refreshOutputs() {
+  if (!online || !authorized) return;
+  const d = await apiGet('/api/audio/outputs');
+  if (d && d.options) paintOutputs(d);
+}
+const OUT_NAMES = { headphones: 'в наушниках', phone: 'на телефоне', speakers: 'в колонках' };
+function paintOutputs(o) {
+  let pcLabel = '';
+  (o.options || []).forEach(opt => {
+    const b = document.querySelector(`.out-btn[data-mode="${opt.id}"]`);
+    if (!b) return;
+    b.style.display = opt.hidden ? 'none' : '';          // наушники на ПК не настроены — кнопки нет
+    // подпись с ПК («Компьютер» вместо «Колонки», если колонки отдельно не заданы)
+    const label = [...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+    if (label && opt.label) label.textContent = opt.label;
+    if (opt.id === 'speakers' && opt.label === 'Компьютер') pcLabel = 'на компьютере';
+    b.classList.toggle('on', o.mode === opt.id);
+    b.classList.toggle('na', !opt.available && opt.id !== 'phone');
+    const hint = /^Включи/.test(opt.hint || '') ? 'выключены' : (opt.hint || '').toLowerCase();
+    b.querySelector('small').textContent = o.mode === opt.id ? 'играет' : hint;
+  });
+  $('outLabel').textContent = o.mode ? 'Играет ' + (o.mode === 'speakers' && pcLabel ? pcLabel : OUT_NAMES[o.mode]) : '';
+}
+const AUDIO_STATES = { connecting: 'подключаюсь...', playing: 'играет', waiting: 'жду компьютер...', pin_error: 'неверный PIN',
+  error: 'ошибка', stopped: 'выключено', off: 'выключено — на ПК выбран другой выход' };
+let lastAudioState = '';
+function updateAudioUi() {
+  let st = { running: false, state: 'stopped' };
+  if (NATIVE) { try { st = JSON.parse(window.Android.getAudioState()); } catch (e) {} }
+  const show = st.running || st.state === 'pin_error' || st.state === 'off' || st.state === 'error';
+  $('phoneLine').classList.toggle('show', show);
+  let line = 'Телефон: ' + (AUDIO_STATES[st.state] || st.state);
+  // честная оценка: запас в очереди + буфер проигрывателя телефона + ~25 мс захват на ПК + ~15 мс выход телефона
+  if (st.running && st.state === 'playing') line += ` · ${st.transport === 'USB' ? 'по кабелю' : st.transport === 'TCP' ? 'Wi-Fi (TCP)' : 'Wi-Fi'} · задержка ~${(st.targetMs || st.queueMs) + (st.trackMs || 20) + 40} мс`
+    + (st.bluetooth ? ' + Bluetooth-наушники (ещё 0,15–0,25 с)' : '')
+    + (st.underruns ? ` · заиканий ${st.underruns}` : '') + (st.lost ? ` · потери ${st.lost}` : '');
+  if (st.state === 'error' && st.error) line = 'Телефон: ' + st.error;
+  if (st.state === 'off' && st.error) line = 'Телефон: ' + st.error;
+  if (st.state === 'pin_error') line = 'Телефон: неверный PIN — проверьте в настройках';
+  $('audioStatus').textContent = line;
+  if (st.state !== lastAudioState) {
+    if (st.state === 'playing' && lastAudioState) toast('Звук компьютера играет на телефоне');
+    if (st.state === 'pin_error') toast('Звук: неверный PIN', true);
+    lastAudioState = st.state;
+  }
+}
+function openBattery() { if (NATIVE && window.Android.openBatterySettings) window.Android.openBatterySettings(); }
+
+// ====================================================================== тачпад
+const pad = $('touchpad');
+let pending = { dx: 0, dy: 0 }, rafOn = false;
+function queueMove(dx, dy) {
+  pending.dx += dx; pending.dy += dy;
+  if (!rafOn) { rafOn = true; requestAnimationFrame(flushMove); }
+}
+function flushMove() {
+  rafOn = false;
+  if (pending.dx || pending.dy) { send({ type: 'move', dx: +pending.dx.toFixed(2), dy: +pending.dy.toFixed(2) }); pending.dx = pending.dy = 0; }
+}
+const T = { mode: null, x: 0, y: 0, t: 0, startT: 0, dist: 0, maxTouches: 0, longTimer: null, dragging: false, sy: 0, sx: 0 };
+let dragLocked = false;
+
+function padStart(e) {
+  e.preventDefault();
+  const n = e.touches.length;
+  T.maxTouches = Math.max(T.maxTouches, n);
+  pad.classList.add('active');
+  if (n === 1) {
+    T.mode = 'move'; T.dist = 0; T.maxTouches = 1;
+    T.x = e.touches[0].clientX; T.y = e.touches[0].clientY; T.t = T.startT = performance.now();
+    clearTimeout(T.longTimer);
+    T.longTimer = setTimeout(() => {
+      if (T.mode === 'move' && T.dist < 10 && !dragLocked) {
+        T.dragging = true; pad.classList.add('drag'); vib(35);
+        send({ type: 'down', button: 'left' });
+      }
+    }, 450);
+  } else if (n === 2) {
+    clearTimeout(T.longTimer);
+    T.mode = 'scroll';
+    T.sx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+    T.sy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+  }
+}
+function padMove(e) {
+  e.preventDefault();
+  if (T.mode === 'scroll' && e.touches.length >= 2) {
+    const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+    const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+    let dy = cy - T.sy, dx = cx - T.sx;
+    T.sy = cy; T.sx = cx; T.dist += Math.abs(dx) + Math.abs(dy);
+    const k = S.natural ? 1 : -1;   // natural: страница едет за пальцами
+    if (Math.abs(dy) >= Math.abs(dx)) send({ type: 'scroll', delta: k * dy * 4 });
+    else send({ type: 'scroll', delta: -k * dx * 4, horizontal: true });
+    return;
+  }
+  if (T.mode !== 'move' || e.touches.length !== 1) return;
+  const x = e.touches[0].clientX, y = e.touches[0].clientY, now = performance.now();
+  let dx = x - T.x, dy = y - T.y;
+  const dt = Math.max(1, now - T.t);
+  T.x = x; T.y = y; T.t = now;
+  T.dist += Math.abs(dx) + Math.abs(dy);
+  if (T.dist > 10) clearTimeout(T.longTimer);
+  let f = S.sens;
+  if (S.accel) { const speed = Math.hypot(dx, dy) / dt; f *= 1 + Math.min(speed, 2.5) * 0.9; }
+  queueMove(dx * f, dy * f);
+}
+function padEnd(e) {
+  e.preventDefault();
+  if (e.touches.length > 0) return;
+  clearTimeout(T.longTimer);
+  pad.classList.remove('active');
+  const dur = performance.now() - T.startT;
+  if (T.dragging) {
+    T.dragging = false; pad.classList.remove('drag');
+    send({ type: 'up', button: 'left' });
+  } else if (!document.hidden && dur < 260 && T.dist < 12) {
+    if (T.maxTouches >= 2) { send({ type: 'click', button: 'right' }); vib(18); }
+    else if (!dragLocked) { send({ type: 'click', button: 'left' }); vib(8); }
+  }
+  T.mode = null; T.maxTouches = 0;
+}
+pad.addEventListener('touchstart', padStart, { passive: false });
+pad.addEventListener('touchmove', padMove, { passive: false });
+pad.addEventListener('touchend', padEnd, { passive: false });
+pad.addEventListener('touchcancel', () => cancelAllTouches(), { passive: false });
+
+const strip = $('scrollStrip');
+let stripY = null;
+strip.addEventListener('touchstart', (e) => { e.preventDefault(); stripY = e.touches[0].clientY; strip.classList.add('active'); }, { passive: false });
+strip.addEventListener('touchmove', (e) => {
+  e.preventDefault(); if (stripY === null) return;
+  const y = e.touches[0].clientY, dy = y - stripY; stripY = y;
+  send({ type: 'scroll', delta: -dy * 4 });   // как полоса прокрутки
+}, { passive: false });
+const stripEnd = () => { stripY = null; strip.classList.remove('active'); };
+strip.addEventListener('touchend', stripEnd); strip.addEventListener('touchcancel', stripEnd);
+
+// ЛКМ/ПКМ — как настоящие кнопки (можно держать и вести вторым пальцем)
+function holdButton(el, button) {
+  let down = false;
+  el.addEventListener('touchstart', (e) => { e.preventDefault(); if (down) return; down = true; el.classList.add('pressed'); vib(10); send({ type: 'down', button }); }, { passive: false });
+  const up = (e) => { if (e) e.preventDefault(); if (!down) return; down = false; el.classList.remove('pressed'); send({ type: 'up', button }); };
+  el.addEventListener('touchend', up, { passive: false });
+  el.addEventListener('touchcancel', up, { passive: false });
+  el.addEventListener('click', () => { if (!('ontouchstart' in window)) send({ type: 'click', button }); });
+  el._release = up;
+}
+holdButton($('btnL'), 'left');
+holdButton($('btnR'), 'right');
+
+function toggleDrag() {
+  dragLocked = !dragLocked;
+  vib(25);
+  $('btnDrag').classList.toggle('locked', dragLocked);
+  $('dragTxt').textContent = dragLocked ? 'Отпустить' : 'Зажать';
+  $('dragIc').setAttribute('href', dragLocked ? '#i-lock' : '#i-unlock');
+  pad.classList.toggle('drag', dragLocked);
+  send({ type: dragLocked ? 'down' : 'up', button: 'left' });
+  toast(dragLocked ? 'Кнопка зажата — веди пальцем, чтобы выделить или перетащить' : 'Кнопка отпущена');
+}
+function cancelAllTouches() {
+  clearTimeout(T.longTimer);
+  if (T.dragging) { T.dragging = false; send({ type: 'up', button: 'left' }); }
+  T.mode = null; T.maxTouches = 0;
+  if (repStop) repStop();
+  pad.classList.remove('active'); if (!dragLocked) pad.classList.remove('drag');
+  stripEnd();
+  ['btnL', 'btnR'].forEach(id => $(id)._release && $(id)._release());
+}
+window.cancelAllTouches = cancelAllTouches;
+window.addEventListener('blur', cancelAllTouches);
+document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAllTouches(); else { checkConnection(); pollDialogs(); } });
+
+// ====================================================================== живая клавиатура
+const kb = $('kbInput');
+let kbPrev = '';
+function toggleKeyboard() {
+  vib(12);
+  if ($('kbPanel').classList.contains('show')) { hideKeyboard(); return; }
+  showKeyboardPanel();
+}
+function showKeyboardPanel() {
+  $('kbPanel').classList.add('show');
+  $('btnKb').classList.add('on');
+  kb.focus();                      // фокус сразу — так Android точно откроет клавиатуру
+  setTimeout(() => kb.focus(), 80);
+}
+function openKeyboard() { vib(12); showTab('remote'); showKeyboardPanel(); }
+function hideKeyboard() {
+  $('kbPanel').classList.remove('show');
+  $('btnKb').classList.remove('on');
+  kb.blur();
+}
+kb.addEventListener('focus', () => document.body.classList.add('kb-open'));
+kb.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== kb) document.body.classList.remove('kb-open'); }, 100));
+
+function setKbMode(m) {
+  S.kbMode = m; LS.set('kbMode', m);
+  $('modeLive').classList.toggle('sel', m === 'live');
+  $('modePhrase').classList.toggle('sel', m === 'phrase');
+  $('kbModeHint').textContent = m === 'live' ? 'Каждая буква сразу печатается на ПК' : 'Текст уйдёт на ПК по кнопке ⏎';
+  kbPrev = m === 'live' ? kb.value : '';
+}
+// Шлём на ПК только правку: left — сколько символов справа не тронуто, back — сколько стереть, text — что вставить.
+function kbDiff(a, b) {
+  const A = Array.from(a), B = Array.from(b);
+  let p = 0;
+  while (p < A.length && p < B.length && A[p] === B[p]) p++;
+  let s = 0;
+  while (s < A.length - p && s < B.length - p && A[A.length - 1 - s] === B[B.length - 1 - s]) s++;
+  const back = A.length - p - s;
+  const text = B.slice(p, B.length - s).join('');
+  if (back || text) send({ type: 'edit', back, text, left: s });
+}
+kb.addEventListener('input', () => {
+  if (S.kbMode !== 'live') return;
+  const cur = kb.value;
+  kbDiff(kbPrev, cur);
+  kbPrev = cur;
+});
+kb.addEventListener('keydown', (e) => {
+  if ((e.key === 'Backspace' || e.keyCode === 8) && kb.value === '') { e.preventDefault(); key('backspace'); }   // стираем на ПК
+  if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); kbEnter(); }
+});
+function kbEnter() {
+  vib(15);
+  if (S.kbMode === 'phrase') {
+    const v = kb.value;
+    if (v) send({ type: 'type', text: v, enter: true }); else key('enter');
+  } else {
+    send({ type: 'key', key: 'enter' });
+  }
+  kb.value = ''; kbPrev = '';
+}
+// ---------- клавиши, которые можно зажать: тап — одно нажатие, удержание — повтор с разгоном
+let repStop = null;
+function repPress(k, n) {
+  send(n > 1 ? { type: 'key', key: k, repeat: n } : { type: 'key', key: k });
+  if (S.kbMode === 'live' && kb.value) {            // поле на телефоне держим в согласии с текстом на ПК
+    if (k === 'backspace') { kb.value = kbPrev = Array.from(kb.value).slice(0, -n).join(''); }
+    else if (k === 'ctrl+backspace') { kb.value = kbPrev = ''; }
+  }
+}
+document.querySelectorAll('[data-rep]').forEach(b => {
+  const k = b.dataset.rep;
+  let timer = null, held = false, x = 0, y = 0;
+  const stop = () => { clearTimeout(timer); timer = null; if (repStop === stop) repStop = null; b.classList.remove('rep'); };
+  b.addEventListener('pointerdown', (e) => {
+    if (repStop) repStop();
+    held = false; x = e.clientX; y = e.clientY; repStop = stop;
+    const t0 = Date.now() + 350;
+    const tick = () => {
+      if (!wsOk()) { stop(); linkLostToast(); return; }
+      if (!held) { held = true; vib(20); b.classList.add('rep'); try { b.setPointerCapture(e.pointerId); } catch (err) {} }
+      const combo = k.includes('+');
+      repPress(k, !combo && Date.now() - t0 > 2000 ? 3 : 1);   // держишь долго — стирает быстрее
+      timer = setTimeout(tick, combo ? 140 : 45);
+    };
+    timer = setTimeout(tick, 350);
+  });
+  b.addEventListener('pointermove', (e) => { if (timer && !held && Math.hypot(e.clientX - x, e.clientY - y) > 12) stop(); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, stop));
+  b.addEventListener('click', () => { if (held) { held = false; return; } vib(10); repPress(k, 1); });
+  b.addEventListener('mousedown', (e) => e.preventDefault());   // не забираем фокус у поля: клавиатура не прячется
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+});
+function kbClear() { kb.value = ''; kbPrev = ''; toast('Поле очищено (на ПК текст остался)'); kb.focus(); }
+
+function voiceInput() {
+  vib(15);
+  if (NATIVE && window.Android.startVoiceRecognition) { window.Android.startVoiceRecognition(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Голосовой ввод недоступен', true); return; }
+  const r = new SR(); r.lang = window.GM_LOCALE || 'ru-RU';
+  r.onresult = (e) => window.handleNativeVoiceResult(e.results[0][0].transcript);
+  r.start();
+}
+window.handleNativeVoiceResult = function (text) {
+  if (!text || !text.trim()) return;
+  send({ type: 'type', text: text });
+  toast('Напечатано: ' + text);
+};
+
+// ---------- панель: плитки на главной странице приложения и их редактор
+let appsSig = '';
+const appBtns = {};
+document.querySelectorAll('#apps .app-t').forEach(b => { const m = /launchTile\('(\w+)'\)/.exec(b.getAttribute('onclick') || ''); if (m) appBtns[m[1]] = b; });
+function paintApps(list) {
+  const sig = JSON.stringify(list); if (sig === appsSig) return; appsSig = sig;
+  const box = $('apps'); box.textContent = ''; appNames = {};
+  list.forEach(t => {
+    appNames[t.id] = t.title;
+    if (appBtns[t.id]) { box.appendChild(appBtns[t.id]); return; }
+    const c = /^#[0-9a-f]{6}$/i.test(t.color) ? t.color : '#1a9fff';
+    const b = document.createElement('button'); b.className = 'app-t tap'; b.onclick = () => launchTile(t.id);
+    const i = document.createElement('div'); i.className = 'app-i'; i.style.setProperty('--c', c + '2a');
+    const s = document.createElement('b'); s.style.cssText = 'font-size:26px;font-weight:800;color:' + c; s.textContent = (Array.from(t.title)[0] || '?').toUpperCase();
+    i.appendChild(s); const n = document.createElement('span'); n.translate = false; n.textContent = t.title; n.style.cssText = 'max-width:100%;overflow:hidden;text-overflow:ellipsis'; b.appendChild(i); b.appendChild(n); box.appendChild(b);
+  });
+}
+let tileItems = [], tileDel = '';
+async function tilesLoad() { const d = await apiGet('/api/couch/tiles'); if (d && d.tiles) { tileItems = d.tiles; tilesPaint(); } }
+function tilesPaint() {
+  const box = $('tileList'); box.textContent = '';
+  tileItems.forEach((t, i) => {
+    const row = document.createElement('div'); row.className = 'trow' + (t.on ? '' : ' off');
+    const n = document.createElement('b'); n.translate = false; n.textContent = t.title; row.appendChild(n);
+    const btn = (text, f) => { const b = document.createElement('button'); b.className = 'tap'; b.textContent = text; b.onclick = () => { vib(10); f(); }; row.appendChild(b); };
+    const copy = () => tileItems.map(x => ({ ...x }));
+    if (t.own) btn(tileDel === t.id ? 'Точно?' : '🗑', () => { if (tileDel !== t.id) { tileDel = t.id; tilesPaint(); return; } tileDel = ''; const a = copy(); a.splice(i, 1); tilesSave(a); });
+    btn('▲', () => { if (!i) return; const a = copy(); [a[i - 1], a[i]] = [a[i], a[i - 1]]; tilesSave(a); });
+    btn('▼', () => { if (i === tileItems.length - 1) return; const a = copy(); [a[i + 1], a[i]] = [a[i], a[i + 1]]; tilesSave(a); });
+    btn(t.on ? '✓' : '—', () => { const a = copy(); a[i].on = !a[i].on; tilesSave(a); });
+    box.appendChild(row);
+  });
+}
+async function tilesSave(list) {
+  const d = await api('/api/couch/tiles', { tiles: list });
+  if (!d || !d.tiles) return false;
+  tileItems = d.tiles; tilesPaint(); checkConnection(); return true;
+}
+async function tileAdd() {
+  const url = $('tileUrl').value.trim();
+  if (!url) { toast('Введи адрес сайта', true); $('tileUrl').focus(); return; }
+  if (!tileItems.length) await tilesLoad();
+  if (await tilesSave([...tileItems, { title: $('tileTitle').value, url, on: true }])) { $('tileTitle').value = ''; $('tileUrl').value = ''; toast('Сайт добавлен на панель'); }
+}
+
+// ---------- обновление самого приложения: свежий APK лежит на ПК
+function verNum(v) { return String(v || '').split('.').map(x => parseInt(x, 10) || 0); }
+function verNewer(a, b) { a = verNum(a); b = verNum(b); for (let i = 0; i < 4; i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d > 0; } return false; }
+let appUpdSeen = false;
+function checkAppUpdate(apk) {
+  if (!NATIVE || !window.Android.openUrl || !apk) return;
+  const newer = verNewer(apk, window.Android.getAppVersion());
+  $('appUpd').style.display = newer ? '' : 'none';
+  $('appUpd').textContent = 'Обновить приложение до ' + apk;
+  if (newer && !appUpdSeen) { appUpdSeen = true; toast('Есть новая версия приложения — Настройки → «Обновить»'); }
+}
+function openAppUpdate() { vib(15); window.Android.openUrl(url('/download/gamemaster.apk')); toast('Скачается файл — открой его и нажми «Обновить»'); }
+
+// ====================================================================== настройки
+async function sendCommand() {
+  const c = $('cmdInput').value.trim();
+  if (!c) return;
+  await api('/api/command', { command: c }, 'Выполняю...');
+  $('cmdInput').value = '';
+}
+async function power(action, question) {
+  if (question && !confirm(question)) return;
+  await api('/api/power/' + action);
+}
+function wakePc() {
+  if (!S.mac) { toast('Адрес компьютера ещё не известен — подключитесь к нему хотя бы раз', true); return; }
+  let sent = false;
+  try { sent = !!(NATIVE && window.Android.wakeOnLan && window.Android.wakeOnLan(S.mac)); } catch (e) {}
+  if (sent) toast('Сигнал пробуждения отправлен');
+  else toast(NATIVE ? 'Не получилось отправить сигнал пробуждения' : 'Пробуждение работает в приложении', true);
+}
+
+function initSettings() {
+  $('hostInput').value = wifiIp();
+  $('pinInput').value = S.pin;
+  const sr = $('sensRange');
+  sr.value = S.sens; $('sensVal').textContent = S.sens;
+  sr.oninput = () => { S.sens = +sr.value; $('sensVal').textContent = S.sens; LS.set('sens', S.sens); };
+  const sw = (id, keyName, after) => {
+    const el = $(id); setSwitch(el, S[keyName]);
+    el.parentElement.onclick = () => { S[keyName] = !S[keyName]; LS.set(keyName, S[keyName]); setSwitch(el, S[keyName]); vib(10); if (after) after(); };
+  };
+  sw('swAccel', 'accel'); sw('swNatural', 'natural'); sw('swVib', 'vib');
+  sw('swKeepOn', 'keepOn', applyKeepOn);
+  const chips = (id, keyName, numeric) => {
+    const box = $(id);
+    const paint = () => box.querySelectorAll('.chip').forEach(c => c.classList.toggle('sel', String(S[keyName]) === c.dataset.v));
+    box.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+      S[keyName] = numeric ? +c.dataset.v : c.dataset.v; LS.set(keyName, S[keyName]); paint(); vib(10);
+      if (audioOn()) { startAudio(); toast('Звук перезапущен с новыми настройками'); }
+    });
+    paint();
+  };
+  chips('bufChips', 'audioBuf', true);
+  chips('modeChips', 'audioMode', false);
+  // масштаб диванного экрана (ПК тоже запоминает — для автооткрытия)
+  const sBox = $('scaleChips');
+  const paintScale = () => sBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('sel', String(S.couchScale) === c.dataset.v));
+  sBox.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    S.couchScale = c.dataset.v === 'pc' ? 'pc' : +c.dataset.v; LS.set('couchScale', S.couchScale); paintScale(); vib(10);
+    if (hostPort()) fetchT('/api/couch/settings', { method: 'POST', body: JSON.stringify({ scale: S.couchScale === 'pc' ? 'auto' : S.couchScale }) }, 4000).catch(() => {});
+  });
+  paintScale();
+  // язык приложения: «Авто» — как в телефоне
+  const lNow = LS.get('lang', '');
+  $('langChips').querySelectorAll('.chip').forEach(c => {
+    c.classList.toggle('sel', c.dataset.v === lNow);
+    c.onclick = () => { vib(10); LS.set('lang', c.dataset.v); if (NATIVE && window.Android.setLang) window.Android.setLang(c.dataset.v); location.reload(); };
+  });
+  if (NATIVE && window.Android.setLang) window.Android.setLang(lNow);
+  // автооткрытие дивана — настройка хранится на ПК
+  const swAuto = $('swCouchAuto');
+  let couchAuto = true;
+  setSwitch(swAuto, couchAuto);
+  swAuto.parentElement.onclick = async () => {
+    couchAuto = !couchAuto; setSwitch(swAuto, couchAuto); vib(10);
+    const d = await api('/api/couch/settings', { autostart: couchAuto });
+    if (d) toast(couchAuto ? 'Диван будет открываться сам' : 'Автооткрытие выключено');
+  };
+  // через сколько после «Погасить» уходить в настоящий сон (хранится на ПК)
+  const dBox = $('dozeChips');
+  let dozeMin = 360;
+  const paintDoze = () => dBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('sel', String(dozeMin) === c.dataset.v));
+  dBox.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    dozeMin = +c.dataset.v; paintDoze(); vib(10);
+    if (hostPort()) fetchT('/api/couch/settings', { method: 'POST', body: JSON.stringify({ doze_minutes: dozeMin }) }, 4000).catch(() => {});
+  });
+  paintDoze();
+  window.loadCouchSettings = async () => {
+    const d = await apiGet('/api/couch/settings');
+    if (d && d.ok) {
+      couchAuto = !!d.autostart; setSwitch(swAuto, couchAuto);
+      if (d.doze_minutes !== undefined) { dozeMin = d.doze_minutes; paintDoze(); }
+    }
+  };
+  setKbMode(S.kbMode);
+  applyKeepOn();
+  let ver = 'GameMaster · PC to console edition';
+  if (NATIVE && window.Android.getAppVersion) ver += ' · ' + window.Android.getAppVersion();
+  $('aboutInfo').textContent = ver + (NATIVE ? '' : ' (браузер)');
+  if (!NATIVE || !window.Android.isBatteryOptimized || !window.Android.isBatteryOptimized()) $('battBtn').style.display = 'none';
+}
+function applyKeepOn() { if (NATIVE && window.Android.keepScreenOn) window.Android.keepScreenOn(!!S.keepOn); }
+
+window.onAppResume = function () {
+  checkConnection(); updateAudioUi(); refreshVolume();
+  if (NATIVE && window.Android.isBatteryOptimized) $('battBtn').style.display = window.Android.isBatteryOptimized() ? '' : 'none';
+};
+window.onAndroidBack = function () {
+  if ($('sheet').classList.contains('show')) { closeSheet(); return true; }
+  if ($('kbPanel').classList.contains('show')) { hideKeyboard(); return true; }
+  if (!$('page-couch').classList.contains('active')) { showTab('couch'); return true; }
+  return false;
+};
+
+// ====================================================================== старт
+initSettings();
+greet();
+paintVolume();
+const savedTab = LS.get('tab', 'couch');
+showTab(savedTab === 'more' ? 'couch' : savedTab);
+updateConnUi();
+checkConnection();
+connectWS();
+setLogos();
+setInterval(() => { if (!document.hidden) checkConnection(); }, 3000);
+setInterval(updateAudioUi, 1000);
+setInterval(greet, 60000);
+updateAudioUi();
+</script>
+</body>
+</html>

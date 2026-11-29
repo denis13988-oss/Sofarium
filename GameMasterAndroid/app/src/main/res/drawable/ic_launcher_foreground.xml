@@ -1,0 +1,29 @@
+<!-- GameMaster: белый геймпад с голубыми кнопками (в безопасной зоне адаптивной иконки) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- корпус -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M41,40 h26 a12,12 0 0 1 12,12 v5 a12,12 0 0 1 -12,12 h-26 a12,12 0 0 1 -12,-12 v-5 a12,12 0 0 1 12,-12 z" />
+    <!-- ручки -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M27,62 a8.5,8.5 0 1,0 17,0 a8.5,8.5 0 1,0 -17,0 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,62 a8.5,8.5 0 1,0 17,0 a8.5,8.5 0 1,0 -17,0 z" />
+    <!-- крестовина -->
+    <path
+        android:fillColor="#0B1A2E"
+        android:pathData="M37,52.5 h11 v4.5 h-11 z M40.25,49.25 h4.5 v11 h-4.5 z" />
+    <!-- кнопки -->
+    <path
+        android:fillColor="#00C2FF"
+        android:pathData="M63.4,51 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0 z" />
+    <path
+        android:fillColor="#00C2FF"
+        android:pathData="M68.9,56.5 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0 z" />
+</vector>

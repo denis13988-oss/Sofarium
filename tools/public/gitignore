@@ -1,0 +1,31 @@
+# личное и секретное: никогда не публиковать
+release_key/
+config.json
+config.json.tmp
+*_state.json
+update_result.json
+*.log
+*.log.1
+backups/
+logs/
+_update/
+
+# окружение и сборка
+.venv/
+runtime/
+dist/
+__pycache__/
+*.pyc
+*.apk
+GameMasterAndroid/.gradle/
+GameMasterAndroid/.kotlin/
+GameMasterAndroid/local.properties
+GameMasterAndroid/**/build/
+*.keystore
+*.jks
+
+# свои картинки
+web/avatars/
+web/wallpapers/
+web/backgrounds/
+web/chars/
