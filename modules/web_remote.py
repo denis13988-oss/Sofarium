@@ -4,6 +4,8 @@ import ctypes
 import ipaddress
 import json
 import os
+import re
+import secrets
 import socket
 import threading
 import time
@@ -15,8 +17,8 @@ from modules import appconfig, audio_output, couch, display_scale, i18n, spotify
 from modules.pin_guard import PinGuard, from_home
 from modules.actions import clip, media, system, tv, windows, winput
 
-VERSION = "3.4"
-APK_VERSION = "4.4"      # версия приложения для телефона (versionName в build.gradle.kts): сборка сверяет
+VERSION = "3.5"
+APK_VERSION = "4.5"      # версия приложения для телефона (versionName в build.gradle.kts): сборка сверяет
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX_HTML_PATH = os.path.join(ROOT_DIR, "GameMasterAndroid", "app", "src", "main", "assets", "index.html")
 COUCH_HTML_PATH = os.path.join(ROOT_DIR, "web", "couch.html")
@@ -153,7 +155,13 @@ def _save_couch_state(st: dict):
 
 # Эндпоинты, доступные без PIN
 PUBLIC_PATHS = {"/", "/i18n.js", "/manifest.json", "/sw.js", "/gamemaster.png", "/download/gamemaster.apk",
-                "/jarvis.png", "/download/jarvis.apk", "/api/status"}   # старые адреса — для уже установленных телефонов
+                "/jarvis.png", "/download/jarvis.apk", "/api/status",   # старые адреса — для уже установленных телефонов
+                "/api/pair", "/api/pair/status"}   # подключение без PIN: телефон просит, на ПК жмут «Да»
+PAIR_TTL = 60.0          # столько ждём ответа на компьютере
+PAIR_DENY_PAUSE = 300.0  # после «Нет» этот телефон 5 минут не может спросить снова (чтобы не засыпали окнами)
+PAIR_RETRY_PAUSE = 15.0  # после «не ответили» — новая просьба не раньше чем через 15 с
+PAIR_TITLE = {"ru": "Sofarium — подключение телефона", "uk": "Sofarium — підключення телефону",
+              "en": "Sofarium — phone connection"}
 # Статичные картинки (логотипы Steam/Xbox, фоны дивана): приложение грузит их тегом <img> — без заголовка
 # с PIN-кодом, и раньше каждое подключение телефона выглядело для ПК как «чужой» и всплывало окно с PIN.
 # Своё (аватарка, обои) сюда не входит: личные картинки — только самому компьютеру и телефону с PIN.
@@ -255,6 +263,7 @@ class WebRemoteServer:
         self._move_log = collections.deque(maxlen=8000)   # когда приходили движения тачпада с телефона (диагностика лагов)
         self.trusted_phones = self._load_trusted()
         self.guard.trusted = self.trusted_phones
+        self._pairs, self._pair_cool, self._pair_lock = {}, {}, threading.Lock()   # просьбы телефонов о подключении
         self.couch_sockets = set()   # открытые диванные экраны
         self.remote_count = 0        # подключённые телефоны (WS пульта)
         self.input_sockets = set()   # те же соединения — чтобы ПК мог дать телефону команду
@@ -401,6 +410,135 @@ class WebRemoteServer:
         except Exception as e:
             print(f"[Auth] Не удалось сохранить телефон: {e}")
 
+    # ---------- подключение без ввода PIN: телефон просит, на компьютере отвечают «Да» (геймпадом на диване или в окне)
+    # PIN отдаётся телефону только после «Да» на самом компьютере, так что чужой в той же сети без разрешения не войдёт.
+    # Защита от подбора PIN (pin_guard) остаётся как была.
+    def _pair_gc(self, now: float):
+        for pid, p in list(self._pairs.items()):
+            if p["state"] == "wait" and now - p["at"] > PAIR_TTL:
+                p["state"] = "expired"
+                self._pair_cool[p["src"]] = max(self._pair_cool.get(p["src"], 0.0), now + PAIR_RETRY_PAUSE)
+                self._pair_closed(pid)
+            if now - p["at"] > PAIR_TTL + 120:
+                self._pairs.pop(pid, None)            # телефон так и не забрал ответ
+        for src, until in list(self._pair_cool.items()):
+            if until < now:
+                self._pair_cool.pop(src, None)
+
+    def _pair_closed(self, pid: str):
+        """Ответили (или время вышло): закрыть окно на диване и окно Windows, если оно ещё висит."""
+        if getattr(self, "_loop", None):
+            asyncio.run_coroutine_threadsafe(self._couch_broadcast({"type": "pair_done", "id": pid}), self._loop)
+        title = PAIR_TITLE.get(i18n.lang(), PAIR_TITLE["en"])
+        u = ctypes.windll.user32
+        hwnd = u.FindWindowW("#32770", title)
+        pid_out = ctypes.c_ulong(0)
+        if hwnd:
+            u.GetWindowThreadProcessId(hwnd, ctypes.byref(pid_out))
+            if pid_out.value == os.getpid():
+                u.PostMessageW(hwnd, 0x0111, 7, 0)    # WM_COMMAND «Нет»: ответ уже записан, этот нажим ничего не изменит
+
+    def pair_answer(self, pid: str, yes: bool, how: str = "") -> bool:
+        with self._pair_lock:
+            p = self._pairs.get(pid)
+            if not p or p["state"] != "wait":
+                return False
+            now = time.time()
+            if now - p["at"] > PAIR_TTL:
+                return False
+            p["state"] = "yes" if yes else "no"
+            if yes:
+                if not p["usb"]:
+                    self._trust(p["ip"])
+            else:
+                self._pair_cool[p["src"]] = now + PAIR_DENY_PAUSE
+        print(f"[Auth] Телефон «{p['device']}» ({p['ip']}): {'разрешено' if yes else 'отказано'}{' — ' + how if how else ''}.")
+        self._pair_closed(pid)
+        return True
+
+    def _pair_dialog(self, pid: str, device: str, ip: str):
+        """Окно Windows «Подключить телефон?» — когда экран дивана не впереди (игра, рабочий стол, сайт).
+        По умолчанию выбрано «Нет»: случайный Enter не пустит чужого."""
+        text = {"ru": f"Телефон «{device}» ({ip}) просит подключиться к Sofarium.\n\n"
+                      f"Подключить? После этого он сможет управлять компьютером и слушать его звук.",
+                "uk": f"Телефон «{device}» ({ip}) просить підключитися до Sofarium.\n\n"
+                      f"Підключити? Після цього він зможе керувати комп'ютером і слухати його звук.",
+                "en": f"The phone “{device}” ({ip}) wants to connect to Sofarium.\n\n"
+                      f"Allow it? It will be able to control this PC and hear its sound."}[i18n.lang()]
+        title = PAIR_TITLE.get(i18n.lang(), PAIR_TITLE["en"])
+        flags = 0x4 | 0x20 | 0x100 | 0x40000   # Да/Нет · вопрос · «Нет» по умолчанию · поверх окон (фокус у игры не отбирает)
+
+        def run():
+            u = ctypes.windll.user32
+            try:
+                r = u.MessageBoxTimeoutW(0, text, title, flags, 0, int(PAIR_TTL * 1000))
+            except Exception:
+                r = u.MessageBoxW(0, text, title, flags)
+            if r in (6, 7):
+                self.pair_answer(pid, r == 6, "в окне Windows")
+
+        threading.Thread(target=run, daemon=True).start()
+
+    async def handle_pair(self, request):
+        """Телефон просит подключения. Ответ: id просьбы; дальше телефон спрашивает /api/pair/status."""
+        if not self.pin:
+            return web.json_response({"ok": True, "state": "yes", "pin": "", "pc": self.hostname})
+        ip, ch = self._auth_id(request)
+        if not ip or (ip in ("127.0.0.1", "::1") and not ch):
+            return web.json_response({"ok": False, "state": "no"}, status=403)
+        if self._pin_locked(request):
+            return web.json_response({"ok": False, "state": "locked"})
+        body = await self._body(request)
+        device = re.sub(r"[^\w .,()+\-]", "", str(body.get("device") or ""))[:40].strip() or ip
+        src, now = ch + ip, time.time()
+        with self._pair_lock:
+            self._pair_gc(now)
+            for pid, p in self._pairs.items():
+                if p["src"] == src and p["state"] == "wait":
+                    return web.json_response({"ok": True, "id": pid, "state": "wait", "ttl": PAIR_TTL})
+            wait = self._pair_cool.get(src, 0.0) - now
+            if wait > 0:
+                return web.json_response({"ok": False, "state": "denied", "wait": int(wait) + 1})
+            if any(p["state"] == "wait" for p in self._pairs.values()):
+                return web.json_response({"ok": False, "state": "busy"})   # на ПК уже висит другая просьба
+            pid = secrets.token_urlsafe(18)
+            self._pairs[pid] = {"src": src, "ip": ip, "usb": bool(ch), "device": device, "state": "wait", "at": now}
+        print(f"[Auth] Телефон «{device}» ({ip}) просит подключения — спрашиваю на компьютере.")
+        await self._couch_broadcast({"type": "pair", "id": pid, "device": device, "ttl": PAIR_TTL})
+        couch_front = False
+        try:
+            home = couch.find_couch_window()
+            couch_front = bool(home) and int(home) == int(windows.user32.GetForegroundWindow() or 0)
+        except Exception:
+            pass
+        if not couch_front:
+            self._pair_dialog(pid, device, ip)
+        return web.json_response({"ok": True, "id": pid, "state": "wait", "ttl": PAIR_TTL})
+
+    async def handle_pair_status(self, request):
+        ip, ch = self._auth_id(request)
+        pid = str((await self._body(request)).get("id") or "")
+        with self._pair_lock:
+            self._pair_gc(time.time())
+            p = self._pairs.get(pid)
+            if not p or p["src"] != ch + ip:
+                return web.json_response({"ok": False, "state": "gone"})
+            if p["state"] == "wait":
+                return web.json_response({"ok": True, "state": "wait"})
+            self._pairs.pop(pid, None)                # ответ отдаём один раз
+        if p["state"] == "yes":
+            return web.json_response({"ok": True, "state": "yes", "pin": self.pin, "pc": self.hostname})
+        return web.json_response({"ok": False, "state": p["state"],
+                                  "wait": int(PAIR_DENY_PAUSE) if p["state"] == "no" else int(PAIR_RETRY_PAUSE)})
+
+    async def handle_couch_pair(self, request):
+        """Ответ с экрана дивана (A — да, B — нет). Только с самого компьютера."""
+        if not self._is_local(request):
+            return web.json_response({"ok": False}, status=403)
+        body = await self._body(request)
+        ok = await self._run(self.pair_answer, str(body.get("id") or ""), bool(body.get("yes")), "на экране дивана")
+        return web.json_response({"ok": ok})
+
     @web.middleware
     async def cors_middleware(self, request, handler):
         if not from_home(request.remote):                   # не из своей сети — не отвечаем даже «нужен PIN»
@@ -425,7 +563,7 @@ class WebRemoteServer:
             response.headers["X-Content-Type-Options"] = "nosniff"
             response.headers["Referrer-Policy"] = "no-referrer"
             response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
-            response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Jarvis-Pin"
+            response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Jarvis-Pin, X-Sofarium-Pair"
         return response
 
     @web.middleware
@@ -443,7 +581,8 @@ class WebRemoteServer:
             return web.json_response({"ok": False, "auth": False, "message": "Нужен PIN-код."}, status=401)
         # Окно с PIN — только нашему приложению (оно всегда шлёт заголовок X-Jarvis-Pin, пусть и пустой) и не с самого ПК:
         # иначе его вызывал бы любой сканер сети или значок сайта в браузере. И не чаще раза в 2 минуты.
-        from_app = "X-Jarvis-Pin" in request.headers or "pin" in request.query
+        # Новое приложение (X-Sofarium-Pair) само просит подключения через /api/pair — окно с PIN ему не нужно.
+        from_app = ("X-Jarvis-Pin" in request.headers or "pin" in request.query) and "X-Sofarium-Pair" not in request.headers
         if from_app and ip not in ("127.0.0.1", "::1") and now - self._last_pin_popup > 120:
             self._last_pin_popup = now
             print(f"[Auth] Телефон {ip} без PIN — показываю PIN на экране ПК.")
@@ -486,6 +625,9 @@ class WebRemoteServer:
         r.add_get("/jarvis.png", self.handle_icon)
         r.add_get("/download/jarvis.apk", self.handle_download_apk)
         r.add_get("/api/status", self.handle_status)
+        r.add_post("/api/pair", self.handle_pair)
+        r.add_post("/api/pair/status", self.handle_pair_status)
+        r.add_post("/api/couch/pair", self.handle_couch_pair)
         r.add_post("/api/command", self.handle_command)
 
         # ТВ и экраны
@@ -643,6 +785,7 @@ class WebRemoteServer:
             "auth_required": bool(self.pin),
             "authorized": authorized,
             "locked": self._pin_locked(request),
+            "pair": True,       # умеет подключать телефон по «Да» на компьютере, без ввода PIN
             "apk": APK_VERSION,
         }
         if authorized:      # имя, MAC, состояние звука и экрана — только своим

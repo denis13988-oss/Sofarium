@@ -317,7 +317,7 @@ body.kb-open .toast { bottom: 12px; }
       <b>Sofarium</b>
       <div class="brand-sub">PC to console edition</div>
     </div>
-    <button class="conn-chip tap" onclick="showTab('more')"><i class="dot" id="dot"></i><span id="connText">Поиск…</span></button>
+    <button class="conn-chip tap" onclick="showTab('more'); if (!authorized && canPair) startPair(true)"><i class="dot" id="dot"></i><span id="connText">Поиск…</span></button>
     <button class="hbtn tap" onclick="openKeyboard()" aria-label="Клавиатура"><svg class="ic"><use href="#i-kb"/></svg></button>
   </header>
 
@@ -532,6 +532,7 @@ body.kb-open .toast { bottom: 12px; }
             <input class="inp" id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN с экрана ПК" maxlength="8">
             <button class="sbtn tap" onclick="saveConn()">Сохранить</button>
           </div>
+          <button class="sbtn tap" id="pairBtn" style="display:none;width:100%" onclick="startPair(true)">📱 Подключиться — подтвердить на компьютере</button>
           <div id="pcPick" style="display:none;flex-direction:column;gap:8px"></div>
           <button class="sbtn tap" id="appUpd" style="display:none;width:100%" onclick="openAppUpdate()">Обновить приложение</button>
           <div class="muted" id="findHelp" style="display:none;font-size:13px;line-height:1.45">
@@ -726,6 +727,7 @@ function wifiIp() { return wifiHostPort().split(':')[0]; }
 
 let online = false, authorized = true, pcName = '', userName = '', failCount = 0, discovering = false, pinLocked = false;
 let discoverManual = false, discoverMisses = 0, lastAutoDiscover = 0;
+let canPair = false, pairing = false, pairPauseUntil = 0;   // подключение по «Да» на компьютере
 let couchOpen = false;
 
 // PIN у каждого компьютера свой: чужой PIN на другой компьютер не отправляем
@@ -778,7 +780,8 @@ async function fetchT(path, opts, timeout) {
   const ctl = new AbortController();
   const tm = setTimeout(() => ctl.abort(), timeout || 4000);
   try {
-    const headers = Object.assign({ 'Content-Type': 'application/json', 'X-Jarvis-Pin': S.pin || '' }, (opts && opts.headers) || {});
+    // X-Sofarium-Pair: «я сам попрошу подключения» — компьютер не показывает окно с PIN, а спрашивает «Подключить?»
+    const headers = Object.assign({ 'Content-Type': 'application/json', 'X-Jarvis-Pin': S.pin || '', 'X-Sofarium-Pair': '1' }, (opts && opts.headers) || {});
     return await fetch(url(path), Object.assign({}, opts, { headers, signal: ctl.signal }));
   } finally { clearTimeout(tm); }
 }
@@ -803,9 +806,54 @@ function apiGet(path) { return fetchT(path, { method: 'GET' }, 5000).then(r => r
 function onAuthFail() {
   authorized = false;
   updateConnUi();
+  if (canPair && !pinLocked) { startPair(false); return; }   // новый ПК: просим «Да» на компьютере, PIN вводить не нужно
   toast(pinLocked ? 'Слишком много неверных PIN — подожди минуту' : 'Введите PIN: на ПК открой Sofarium → ⚙ Настройки → Телефон', true);
   showTab('more');
   setTimeout(() => $('pinInput').focus(), 200);
+}
+
+// ---------- подключение без PIN: телефон просит, на компьютере жмут «Да» (A на геймпаде или кнопка в окне)
+function deviceName() {
+  try { if (NATIVE && window.Android.getDeviceName) return window.Android.getDeviceName(); } catch (e) {}
+  const m = navigator.userAgent.match(/Android [\d.]+; ([^;)]+?)(?: Build|\))/);
+  return m ? m[1] : 'Android';
+}
+async function startPair(manual) {
+  if (pairing || !hostPort()) return;
+  if (!manual && Date.now() < pairPauseUntil) return;
+  pairing = true; updateConnUi();
+  try {
+    let r = await (await fetchT('/api/pair', { method: 'POST', body: JSON.stringify({ device: deviceName() }) }, 5000)).json();
+    if (r.state === 'wait') {
+      toast('Подтверди подключение на компьютере');
+      const until = Date.now() + ((r.ttl || 60) + 5) * 1000;
+      const id = r.id;
+      while (Date.now() < until) {
+        await new Promise(ok => setTimeout(ok, 1000));
+        try { r = await (await fetchT('/api/pair/status', { method: 'POST', body: JSON.stringify({ id }) }, 4000)).json(); }
+        catch (e) { continue; }
+        if (r.state !== 'wait') break;
+      }
+    }
+    if (r.state === 'yes') {
+      S.pin = r.pin || ''; LS.set('pin', S.pin); $('pinInput').value = S.pin;
+      if (r.pc) pinWorks(r.pc);
+      pairPauseUntil = 0;
+      toast('Подключено: ' + (r.pc || 'компьютер'));
+      pairing = false;
+      reconnectAll();
+      return;
+    }
+    pairPauseUntil = Date.now() + ((r.wait || 15) * 1000);
+    if (r.state === 'no' || r.state === 'denied') toast('На компьютере отказали в подключении', true);
+    else if (r.state === 'busy') toast('На компьютере уже ждёт ответа другой телефон — попробуй чуть позже', true);
+    else if (r.state === 'locked') toast('Слишком много неверных PIN — подожди минуту', true);
+    else if (manual || r.state === 'expired' || r.state === 'wait') toast('На компьютере не ответили. Нажми «Подключиться», чтобы спросить ещё раз', true);
+  } catch (e) {
+    pairPauseUntil = Date.now() + 15000;
+    if (manual) toast('Нет связи с компьютером', true);
+  }
+  pairing = false; updateConnUi();
 }
 
 async function probeUsb() {
@@ -842,6 +890,8 @@ async function checkConnection() {
     }
     checkAppUpdate(st.apk);
     pinLocked = !!st.locked;
+    canPair = !!st.pair;
+    if (!authorized && st.auth_required && canPair && !pinLocked) startPair(false);
     pcName = st.pc || '';
     $('findHelp').style.display = 'none';
     if (st.user && userName !== st.user) { userName = st.user; greet(); }
@@ -849,7 +899,9 @@ async function checkConnection() {
     $('pcName').textContent = st.pc || 'Компьютер';
     if (st.pc && authorized) LS.set('pcName', st.pc);
     $('connInfo').innerHTML = `${esc(st.ip || hostIp())} · Sofarium ${esc(st.version || '?')}` +
-      (!authorized && st.auth_required ? '<br><b style="color:#ff8e9b">' + (pinLocked ? 'Слишком много неверных PIN — подожди минуту' : 'Нужен PIN: на ПК Sofarium → ⚙ → Телефон') + '</b>' : '');
+      (!authorized && st.auth_required ? '<br><b style="color:#ff8e9b">' + (pinLocked ? 'Слишком много неверных PIN — подожди минуту'
+        : canPair ? 'Нажми «Подключиться» и подтверди на компьютере' : 'Нужен PIN: на ПК Sofarium → ⚙ → Телефон') + '</b>' : '');
+    $('pairBtn').style.display = !authorized && st.auth_required && canPair ? '' : 'none';
     $('usbInfo').innerHTML = usbStatusText(st.usb);
     if (st.couch) renderCouch(!!st.couch.open);
     if (st.tiles) paintApps(st.tiles);
@@ -867,7 +919,7 @@ function updateConnUi() {
   const dot = $('dot'), txt = $('connText');
   if (!hostPort()) { dot.className = 'dot'; txt.textContent = 'Найти ПК'; return; }
   if (!online) { dot.className = 'dot'; txt.textContent = 'Нет связи'; return; }
-  if (!authorized) { dot.className = 'dot warn'; txt.textContent = 'Нужен PIN'; return; }
+  if (!authorized) { dot.className = 'dot warn'; txt.textContent = pairing ? 'Жду «Да» на ПК' : canPair ? 'Подключиться' : 'Нужен PIN'; return; }
   dot.className = 'dot on';
   txt.textContent = !wsOk() ? 'Подключаюсь' : usbOk ? 'Кабель' : 'Wi-Fi';
 }
@@ -955,7 +1007,7 @@ function usePc(pc, manual) {
     if (pc.name) usePin(pc.name);
     toast('Найден компьютер: ' + (pc.name || pc.ip));
     reconnectAll();
-    if (!S.pin) setTimeout(() => { if (!authorized) { showTab('more'); $('pinInput').focus(); } }, 1500);
+    if (!S.pin) setTimeout(() => { if (!authorized && !canPair) { showTab('more'); $('pinInput').focus(); } }, 1500);
   } else if (manual) toast('Это тот же компьютер: ' + (pc.name || pc.ip));
 }
 function saveConn() {

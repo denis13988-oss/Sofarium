@@ -118,6 +118,13 @@ class MainActivity : Activity() {
         @JavascriptInterface fun getAppVersion(): String =
             try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (_: Exception) { "" }
 
+        /** Имя телефона для окна «Подключить телефон?» на компьютере, например «Samsung SM-S918B». */
+        @JavascriptInterface fun getDeviceName(): String {
+            val maker = Build.MANUFACTURER.orEmpty().replaceFirstChar { it.uppercase() }
+            val model = Build.MODEL.orEmpty()
+            return if (model.startsWith(maker, ignoreCase = true)) model else "$maker $model".trim()
+        }
+
         /** Открыть ссылку в браузере (скачать новую версию приложения с ПК). Только http/https. */
         @JavascriptInterface fun openUrl(url: String) = runOnUiThread {
             if (url.startsWith("http://") || url.startsWith("https://")) {

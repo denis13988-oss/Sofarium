@@ -1,13 +1,2 @@
 aiohttp==3.14.3
-psutil==7.2.2
-comtypes==1.4.16
-pycaw==20260927
-websocket-client==1.9.2
 Pillow==12.3.0
-PyAudioWPatch==0.2.12.9
-numpy==2.4.6
-winrt-runtime==3.2.1
-winrt-Windows.Globalization==3.2.1
-winrt-Windows.Graphics.Imaging==3.2.1
-winrt-Windows.Media.Ocr==3.2.1
-winrt-Windows.Storage.Streams==3.2.1

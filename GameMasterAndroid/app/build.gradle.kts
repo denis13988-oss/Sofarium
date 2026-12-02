@@ -1,4 +1,4 @@
-﻿plugins {
+plugins {
     alias(libs.plugins.android.application)
 }
 
@@ -9,8 +9,8 @@ android {
         applicationId = "com.example.jarvis"
         minSdk = 24
         targetSdk = 36
-        versionCode = 24
-        versionName = "4.4"
+        versionCode = 25
+        versionName = "4.5"
     }
 
     // Ключ подписи — копия прежнего отладочного (release_key, вне сборки): новая версия ставится поверх старых без удаления

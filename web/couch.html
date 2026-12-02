@@ -1061,7 +1061,7 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
     <ol class="phsteps">
       <li>Поставь на телефон приложение <b>Sofarium</b> (файл APK). Нет файла — открой в браузере телефона адрес ниже, скачается с этого компьютера.</li>
       <li>Открой приложение: компьютер найдётся сам. Не нашёлся — введи адрес вручную во вкладке «Настройки».</li>
-      <li>Введи PIN — и готово: пульт, тачпад, клавиатура и звук компьютера на телефон.</li>
+      <li>На этом экране появится «Подключить телефон?» — нажми A, и готово: пульт, тачпад, клавиатура и звук компьютера на телефон. PIN ниже нужен, только если подключаешь вручную.</li>
     </ol>
     <div class="phgrid">
       <div class="phcell"><small>PIN</small><b class="phpin" id="phPin">—</b></div>
@@ -1127,6 +1127,15 @@ try { const a = localStorage.getItem('gmAccent'); if (a) { document.body.dataset
       <button class="mbtn2 pwb" data-act="close">Отмена</button>
     </div>
     <p class="powhint"><b class="kb">≡</b> Start или <b class="kb">B</b> — закрыть</p>
+  </div>
+</div>
+<!-- Телефон просит подключения: A — да, B — нет (ввод PIN больше не нужен) -->
+<div class="modal" id="pairModal">
+  <div class="mbox pairbox">
+    <h3>📱 Подключить телефон?</h3>
+    <p class="gsub"><b id="pairDev" translate="no"></b> просит подключиться. После этого он сможет управлять компьютером и слушать его звук.</p>
+    <div class="mbtns"><button class="mbtn2 prb" data-yes="0">✋ Нет</button><button class="mbtn2 yes prb" data-yes="1">✅ Подключить</button></div>
+    <p class="powhint"><b class="kb">A</b> — подключить · <b class="kb">B</b> — отказать · <span id="pairLeft"></span></p>
   </div>
 </div>
 <!-- Профиль: аватар, ник, «сообщения от игроков» -->
@@ -2227,6 +2236,42 @@ document.querySelectorAll('#powModal .pwb').forEach(b => {
   b.addEventListener('click', () => pressPow(b));
 });
 
+// ---------------------------------------------------------------- телефон просит подключения (A — да, B — нет)
+let pairId = '', pairSel = 1, pairTimer = null, pairUntil = 0;
+function pairOpen() { return $('pairModal').classList.contains('show'); }
+function pairBtns() { return Array.from(document.querySelectorAll('#pairModal .prb')); }
+function paintPair(i) { pairSel = (i + 2) % 2; pairBtns().forEach((b, k) => b.classList.toggle('sel', k === pairSel)); }
+function pairTick() {
+  const s = Math.max(0, Math.round((pairUntil - Date.now()) / 1000));
+  $('pairLeft').textContent = '⏱ ' + s;
+  if (!s) closePair();
+}
+function showPair(m) {
+  pairId = m.id; pairUntil = Date.now() + (m.ttl || 60) * 1000;
+  $('pairDev').textContent = m.device || 'Телефон';
+  $('pairModal').classList.add('show');
+  paintPair(1); pairTick();
+  clearInterval(pairTimer); pairTimer = setInterval(pairTick, 1000);
+  SFX('open'); sfxDone = true;
+}
+function closePair(id) {
+  if (id && id !== pairId) return;
+  $('pairModal').classList.remove('show'); clearInterval(pairTimer); pairId = '';
+}
+async function answerPair(yes) {
+  const id = pairId; closePair();
+  SFX(yes ? 'select' : 'back'); sfxDone = true;
+  if (!id) return;
+  try {
+    const r = await (await fetch('/api/couch/pair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, yes }) })).json();
+    toast(r.ok ? (yes ? '📱 Телефон подключён' : 'Телефону отказано') : 'Просьба уже не действует');
+  } catch (e) { toast('Нет связи с Sofarium'); }
+}
+pairBtns().forEach((b, k) => {
+  b.addEventListener('mouseenter', () => paintPair(k));
+  b.addEventListener('click', () => answerPair(b.dataset.yes === '1'));
+});
+
 // ---------------------------------------------------------------- свои кнопки (⚙ → Управление → Кнопки)
 const BIND_DEF = { menu: 9, guide: 3, music: 8, prev: 4, next: 5, overlay: [4, 5, 9] };
 let binds = JSON.parse(JSON.stringify(BIND_DEF));
@@ -2808,6 +2853,12 @@ function ovlPress() {
 }
 
 function nav(dir) {
+  if (pairOpen()) {   // телефон просит подключения — важнее всего остального
+    if (dir === 'left' || dir === 'right') paintPair(pairSel + 1);
+    else if (dir === 'ok') answerPair(pairSel === 1);
+    else if (dir === 'back') answerPair(false);
+    return;
+  }
   if (ovlOpen()) {   // мини-экран поверх игры
     if (dir === 'left') paintOvl(osel - 1);
     else if (dir === 'right') paintOvl(osel + 1);
@@ -3184,6 +3235,8 @@ function connect() {
     else if (m.type === 'binds') loadFps();
     else if (m.type === 'wallpaper') { applyWallpaper(m.file); loadFps(); }
     else if (m.type === 'hdr') { hdrInfo = { supported: m.supported, on: m.on }; paintHdr(); }
+    else if (m.type === 'pair') showPair(m);
+    else if (m.type === 'pair_done') closePair(m.id);
   };
 }
 let lastVol = null;

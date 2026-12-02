@@ -45,7 +45,7 @@ Open the **[latest release](https://github.com/denis13988-oss/Sofarium/releases/
 
 **2. Phone.** Open `Sofarium.apk` and allow installing from this source. The phone and the PC must be on the same Wi-Fi network.
 
-**3. Pair.** Open the app, and it finds the PC by itself. Enter the PIN shown on the PC in **Sofarium → ⚙ Settings → Phone**. You only do this once per PC.
+**3. Pair.** Open the app, and it finds the PC by itself; the PC then asks “Connect the phone?”. Press **A** on the gamepad or “Yes” in the window. You only do this once per PC, no PIN to type.
 
 ## Features
 
@@ -103,7 +103,7 @@ Usually it is 2.4 GHz Wi-Fi: use a 5 GHz network or a cable. For sound, try **Se
 
 <details><summary><b>Is it safe?</b></summary>
 
-- Only a phone with the right PIN can control the PC, and guessing the PIN is blocked.
+- Only a phone you allowed on the PC itself can control it, and guessing the PIN is blocked.
 - The PC answers only devices on its own network, and requests from other websites are rejected.
 - Updates are signed: a replaced file will not install.
 - **Important:** traffic between the phone and the PC is **not encrypted**. Use it at home, and don't type passwords from the remote on someone else's Wi-Fi.

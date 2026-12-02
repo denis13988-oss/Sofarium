@@ -15,9 +15,14 @@
 
 1. Запусти **Sofarium-Setup.exe**. На синее окно Windows ответь «Подробнее → Выполнить в любом случае»: у программы нет платной подписи Microsoft.
 2. Установи **Sofarium.apk** на телефон в той же сети Wi-Fi.
-3. Введи в приложении PIN: на компьютере **Sofarium → ⚙ Настройки → Телефон**.
+3. Открой приложение: на компьютере появится «Подключить телефон?». Нажми **A** на геймпаде или «Да» в окне. PIN вводить не нужно.
 
 ## Что нового в @VERSION@
+
+- **Подключение без PIN**: телефон сам просит подключения, на компьютере жмёшь «Да» (A на геймпаде на экране Sofarium или кнопку в окне Windows). Чужой телефон без твоего «Да» не подключится
+- Приложение 4.5: кнопка «Подключиться». Старые версии приложения подключаются по PIN, как раньше
+
+## Что нового в 3.4
 
 - Новое имя: программа называлась GameMaster, теперь **Sofarium**. Настройки, PIN и обновления сохраняются
 - Исправлено: на английской и украинской Windows программа не узнавала своё окно
@@ -43,6 +48,6 @@
 
 ---
 
-**Українська.** Для комп'ютера — **Sofarium-Setup.exe**, для телефона — **Sofarium.apk**. Решта файлів потрібна лише для автооновлення. PIN: Sofarium → ⚙ Налаштування → Телефон. [Докладніше](https://github.com/denis13988-oss/Sofarium/blob/main/README.uk.md)
+**Українська.** Для комп'ютера — **Sofarium-Setup.exe**, для телефона — **Sofarium.apk**. Решта файлів потрібна лише для автооновлення. Нове в @VERSION@: телефон підключається без PIN — на комп'ютері натисни «Так» (A на геймпаді). [Докладніше](https://github.com/denis13988-oss/Sofarium/blob/main/README.uk.md)
 
-**English.** Get **Sofarium-Setup.exe** for the PC and **Sofarium.apk** for the phone. The other files are only used by the auto-updater. PIN: Sofarium → ⚙ Settings → Phone. [Read more](https://github.com/denis13988-oss/Sofarium/blob/main/README.en.md)
+**English.** Get **Sofarium-Setup.exe** for the PC and **Sofarium.apk** for the phone. The other files are only used by the auto-updater. New in @VERSION@: the phone connects without a PIN — just press “Yes” on the PC (A on the gamepad). [Read more](https://github.com/denis13988-oss/Sofarium/blob/main/README.en.md)
